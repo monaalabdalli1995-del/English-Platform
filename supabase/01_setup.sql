@@ -144,3 +144,7 @@ revoke all on function start_test(text, text)         from public;
 revoke all on function submit_test(text, text, jsonb) from public;
 grant execute on function start_test(text, text)         to anon, authenticated;
 grant execute on function submit_test(text, text, jsonb) to anon, authenticated;
+
+-- Lecturer access through the dashboard (row rules above still limit it to the lecturer)
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
