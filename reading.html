@@ -133,7 +133,15 @@ var REASONS={not_on_list:"This student ID is not on the class list. Check your I
  too_late:"The entry time has closed. You can no longer start this test.",
  no_test:"This test does not exist."};
 
-fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+function loadDoc(id){
+  return fetch("tests/"+encodeURIComponent(id)+".json").then(function(r){
+    if(r.ok)return r.json();
+    // a preview test reuses the real test's content file
+    if(/-preview$/.test(id))return loadDoc(id.replace(/-preview$/,""));
+    throw 0;
+  });
+}
+loadDoc(testId).then(function(d){
   T=d;DUR=T.duration||3600;document.title=T.title;
   $("title").textContent=T.title;
   $("meta").textContent=T.questions.length+" questions · "+T.passages.length+" passages · "+T.max_mark+" marks · "+Math.round(DUR/60)+" minutes";
