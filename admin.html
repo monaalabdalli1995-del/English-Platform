@@ -68,13 +68,13 @@ $("bUp").onclick=async function(){$("lmsg").textContent="…";var {error}=await 
 $("bOut").onclick=async function(){await sb.auth.signOut();init()};
 
 async function loadTests(){
-  var {data:tests,error}=await sb.from("tests").select("id,title,course_id,is_open,created_at").order("created_at",{ascending:false});
+  var {data:tests,error}=await sb.from("tests").select("id,title,course_id,is_open,created_at,player").order("created_at",{ascending:false});
   var tb=$("tTests").tBodies[0];tb.innerHTML="";
   if(error){tb.innerHTML="<tr><td class=err colspan=6>"+esc(error.message)+"</td></tr>";return}
   var {data:subs}=await sb.from("submissions").select("test_id");
   var cnt={};(subs||[]).forEach(function(s){cnt[s.test_id]=(cnt[s.test_id]||0)+1});
   tests.forEach(function(t){
-    var link=base()+"test.html?t="+encodeURIComponent(t.id);
+    var link=base()+(t.player||"test.html")+"?t="+encodeURIComponent(t.id);
     var tr=document.createElement("tr");
     tr.innerHTML="<td><b>"+esc(t.title)+"</b></td><td>"+esc(t.course_id)+"</td><td><span class='pill "+(t.is_open?"open'>OPEN":"closed'>CLOSED")+"</span></td><td>"+(cnt[t.id]||0)+"</td><td><button class=alt data-c>Copy link</button></td><td><button "+(t.is_open?"class=red":"class=green")+" data-o>"+(t.is_open?"Close":"Open")+"</button> <button class=alt data-v>Results</button></td>";
     tr.querySelector("[data-c]").onclick=function(){navigator.clipboard.writeText(link).then(function(){alert("Copied:\n"+link)},function(){prompt("Copy this link:",link)})};

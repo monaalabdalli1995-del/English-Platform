@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Test</title>
+<style>
+:root{--ink:#16213a;--mut:#5b6478;--line:#d9dde6;--bg:#f4f5f8;--acc:#1f3a8a;--warn:#b42318;--ok:#0f7a4a}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+#top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:9px 14px;display:none}
+#top .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+#clock{font-variant-numeric:tabular-nums;font-size:17px;font-weight:800}
+#clock.low{color:#ffb4b4}
+#bar{height:4px;background:rgba(255,255,255,.2);margin-top:7px;border-radius:2px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#7fb0ff;transition:width .4s linear}
+#tabs{position:sticky;top:0;z-index:4;display:none;background:#fff;border-bottom:1px solid var(--line)}
+#tabs .in{max-width:760px;margin:0 auto;display:flex}
+#tabs button{flex:1;border:0;background:none;padding:11px 6px;font-size:14px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent}
+#tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 6px}h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+ul.rules{margin:8px 0 14px;padding-left:20px;font-size:15px}ul.rules li{margin:5px 0}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text]{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);font-family:inherit}
+button.big{width:100%;margin-top:16px;font-size:17px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--acc);color:#fff}
+button.big:disabled{background:#aab3c9}
+button.send{background:var(--ok)}
+.psg{background:#fffdf7;border:1px solid #e6e0cd;border-radius:10px;padding:16px;margin:0 0 14px}
+.psg h3{font-size:19px;text-align:center;margin:0 0 4px;letter-spacing:.2px}
+.psg .src{text-align:center;color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.psg p{margin:0 0 12px;font-size:16.5px;text-align:justify;hyphens:auto}
+.psg p .L{font-weight:800;color:var(--acc);margin-right:7px}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.sec:first-child{border-top:0;padding-top:0;margin-top:0}
+.srange{font-weight:800;color:var(--acc);font-size:15px}
+.sinstr{font-size:14.5px;color:var(--ink);margin:4px 0 10px}
+.bank{background:#f3f5fb;border:1px solid #dbe1f0;border-radius:9px;padding:11px 13px;margin:0 0 12px;font-size:15px}
+.bank div{margin:4px 0}.bank b{color:var(--acc);display:inline-block;min-width:26px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}.q:first-of-type{border-top:0}
+.qn{display:inline-block;min-width:26px;font-weight:800;color:var(--acc)}
+.qt{font-size:16.5px;margin:0 0 8px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:9px;font-size:16px;cursor:pointer;background:#fff}
+.opt input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--acc)}
+.opt.on{border-color:var(--acc);background:#eef2ff}
+.opt b{color:var(--acc);margin-right:2px}
+select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit}
+.wait{text-align:center;padding:28px 10px}.big-n{font-size:44px;font-weight:800;color:var(--acc);margin:6px 0}
+.err{color:var(--warn);font-size:14.5px;margin-top:10px;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px;margin:10px 0}
+.grid a{display:block;text-align:center;padding:9px 0;border:1.5px solid var(--line);border-radius:8px;font-size:14px;font-weight:700;color:var(--mut);text-decoration:none;background:#fff}
+.grid a.done{border-color:var(--ok);color:var(--ok);background:#effaf4}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+@media (min-width:860px){.psg{max-height:none}}
+</style>
+</head>
+<body>
+<div id="top"><div class="row"><span id="who"></span><span id="clock">60:00</span></div><div id="bar"><i id="barI"></i></div></div>
+<div id="tabs"><div class="in">
+  <button data-go="p1">Passage 1</button><button data-go="p2">Passage 2</button><button data-go="rev">Send</button>
+</div></div>
+<main>
+  <section id="s-start"><div class="card">
+    <h1 id="title">Loading…</h1>
+    <p class="sub" id="meta"></p>
+    <ul class="rules">
+      <li>You have <b>60 minutes</b> from the moment you press Start. The clock does not stop.</li>
+      <li><b>One attempt only</b>, on any device.</li>
+      <li>Answer all 26 questions. There is no penalty for a wrong answer.</li>
+      <li>For written answers use <b>no more than three words</b> from the passage. Spelling matters.</li>
+      <li>Do not close or refresh this page. Stay in this browser.</li>
+      <li>When you finish, press <b>Send to Dr. Mona</b>. Your mark is calculated and recorded automatically.</li>
+    </ul>
+    <label class="f" for="sid">Student ID (رقم القيد)</label>
+    <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="10">
+    <button class="big" id="go" disabled>Start the test</button>
+    <div class="err" id="err1"></div>
+  </div></section>
+
+  <section id="s-p1" style="display:none"><div id="box1"></div></section>
+  <section id="s-p2" style="display:none"><div id="box2"></div></section>
+
+  <section id="s-rev" style="display:none"><div class="card">
+    <h2>Before you send</h2>
+    <p class="sub" id="revS"></p>
+    <div class="grid" id="revG"></div>
+    <p class="note">Tap a number to go back to that question. Once you send, you cannot change anything.</p>
+    <button class="big send" id="sendBtn">Send to Dr. Mona</button>
+    <div class="err" id="err2"></div>
+  </div></section>
+
+  <section id="s-send" style="display:none"><div class="card wait"><h2>Sending your answers…</h2><p class="sub" id="sendP">Please wait. Do not close this page.</p><button class="big" id="retry" style="display:none">Try again</button></div></section>
+
+  <section id="s-done" style="display:none"><div class="card wait">
+    <h2>Test finished ✅</h2><p class="sub" id="dN"></p>
+    <div class="big-n" id="dS"></div><p class="sub" id="dC"></p>
+    <p class="sub">Your answers have been received by Dr. Mona. You can close this page.</p>
+  </div></section>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var testId=new URLSearchParams(location.search).get("t")||"";
+var T=null, st=null, finished=false, tick=null, DUR=3600;
+var LS="ep_"+testId;
+
+function rpc(fn,body){
+  return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",
+    headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify(body)})
+   .then(function(r){if(!r.ok)throw new Error("net");return r.json()});
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+var SECTS=["s-start","s-p1","s-p2","s-rev","s-send","s-done"];
+function show(id){SECTS.forEach(function(s){$(s).style.display=s===id?"block":"none"})}
+
+// stable per-student shuffle
+function seedOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",
+ already_submitted:"You have already sent this test. You cannot take it again.",
+ already_started:"You already started this test earlier or on another device.",
+ closed:"This test is not open now.",
+ too_early:"The test has not opened yet. Wait for the start time.",
+ too_late:"The entry time has closed. You can no longer start this test.",
+ no_test:"This test does not exist."};
+
+fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  T=d;DUR=T.duration||3600;document.title=T.title;
+  $("title").textContent=T.title;
+  $("meta").textContent=T.questions.length+" questions · "+T.passages.length+" passages · "+T.max_mark+" marks · "+Math.round(DUR/60)+" minutes";
+  var prev=load();
+  if(prev&&prev.done){st=prev;showDone();return}
+  if(prev&&prev.sid){$("sid").value=prev.sid}
+  chk();
+}).catch(function(){$("title").textContent="Test not found";$("meta").textContent="Check the link Dr. Mona sent you."});
+
+function chk(){$("go").disabled=!(T&&$("sid").value.replace(/\D/g,"").length>=6)}
+$("sid").addEventListener("input",chk);
+
+$("go").addEventListener("click",function(){
+  var sid=$("sid").value.replace(/\D/g,"");
+  $("go").disabled=true;$("err1").style.display="none";
+  rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
+    if(!r.ok){var e=$("err1");e.textContent=REASONS[r.reason]||"Error. Try again.";e.style.display="block";$("go").disabled=false;return}
+    var prev=load();
+    if(prev&&prev.sid===sid){st=prev}else{st={sid:sid,ans:{},order:{}}}
+    st.name=r.name;st.grp=r.grp;
+    st.startedAt=Date.now()-Math.round((r.elapsed||0)*1000);
+    if(!st.order||!Object.keys(st.order).length){
+      var rr=rng(seedOf(sid));st.order={};
+      T.questions.forEach(function(q){if(q.t==="mc"&&q.shuffle)st.order[q.n]=shuf(q.o,rr)});
+    }
+    save();begin();
+  }).catch(function(){var e=$("err1");e.textContent="No internet connection. Check your connection and tap again.";e.style.display="block";$("go").disabled=false});
+});
+
+function left(){return Math.max(0,DUR-Math.floor((Date.now()-st.startedAt)/1000))}
+function two(n){return(n<10?"0":"")+n}
+
+function begin(){
+  $("top").style.display="block";$("tabs").style.display="block";
+  $("who").textContent=(st.name||"")+" · "+st.sid;
+  render(1);render(2);go("p1");
+  tick=setInterval(beat,500);beat();
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
+}
+function beat(){
+  if(finished)return;
+  var s=left();
+  $("clock").textContent=Math.floor(s/60)+":"+two(s%60);
+  if(s<=300)$("clock").className="low";
+  $("barI").style.width=(100-s/DUR*100)+"%";
+  if(s<=0){clearInterval(tick);autoSend()}
+}
+
+function go(id){
+  show("s-"+id);
+  var bs=$("tabs").getElementsByTagName("button");
+  for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute("data-go")===id?"on":"");
+  if(id==="rev")review();
+  window.scrollTo(0,0);
+}
+(function(){var bs=$("tabs").getElementsByTagName("button");
+ for(var i=0;i<bs.length;i++)(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})})(bs[i])})();
+
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+function render(pn){
+  var box=$("box"+pn);box.innerHTML="";
+  var P=T.passages[pn-1];
+  var pc=el("div","psg");
+  pc.appendChild(el("h3",null,"READING PASSAGE "+pn));
+  pc.appendChild(el("p","src","<b style='font-size:17px;color:#16213a'>"+P.title+"</b>"));
+  P.paras.forEach(function(p){
+    if(P.lettered){pc.appendChild(el("p",null,"<span class='L'>"+p[0]+"</span>"+p[1]));}
+    else {pc.appendChild(el("p",null,p));}
+  });
+  box.appendChild(pc);
+
+  var qc=el("div","card");
+  T.sections.filter(function(S){return S.p===pn}).forEach(function(S){
+    var sec=el("div","sec");
+    sec.appendChild(el("div","srange",S.range+" — "+S.title));
+    sec.appendChild(el("div","sinstr",S.instr));
+    var bankName=null;
+    T.questions.forEach(function(q){if(q.n>=S.from&&q.n<=S.to&&q.t==="bank")bankName=q.bank});
+    if(bankName){
+      var bk=el("div","bank");
+      bk.appendChild(el("div",null,"<b></b><i>"+(bankName==="headings"?"List of Headings":"List of Endings")+"</i>"));
+      T[bankName].forEach(function(x){bk.appendChild(el("div",null,"<b>"+x[0]+"</b> "+x[1]))});
+      sec.appendChild(bk);
+    }
+    T.questions.filter(function(q){return q.n>=S.from&&q.n<=S.to}).forEach(function(q){
+      sec.appendChild(qnode(q,bankName));
+    });
+    qc.appendChild(sec);
+  });
+  box.appendChild(qc);
+
+  var nav=el("div","card wait");
+  if(pn===1){var b=el("button","big","Go to Passage 2 →");b.addEventListener("click",function(){go("p2")});nav.appendChild(b)}
+  else{var b2=el("button","big","Review and send →");b2.addEventListener("click",function(){go("rev")});nav.appendChild(b2)}
+  box.appendChild(nav);
+}
+
+function qnode(q,bankName){
+  var d=el("div","q");d.id="q"+q.n;
+  d.appendChild(el("p","qt","<span class='qn'>"+q.n+"</span>"+q.q));
+  if(q.t==="text"){
+    var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";
+    inp.placeholder="Your answer";inp.maxLength=40;
+    inp.value=st.ans[q.n]||"";
+    inp.addEventListener("input",function(){st.ans[q.n]=inp.value;save()});
+    d.appendChild(inp);
+  }else if(q.t==="bank"){
+    var sel=document.createElement("select");
+    sel.appendChild(new Option("— choose —",""));
+    T[q.bank].forEach(function(x){
+      var o=new Option(x[0]+"  "+(x[1].length>58?x[1].slice(0,56)+"…":x[1]),x[0]);
+      sel.appendChild(o);
+    });
+    sel.value=st.ans[q.n]||"";
+    sel.addEventListener("change",function(){st.ans[q.n]=sel.value;save()});
+    d.appendChild(sel);
+  }else{
+    var opts=(q.shuffle?(st.order[q.n]||q.o):q.o);
+    opts.forEach(function(o,i){
+      var l=el("label","opt"+(st.ans[q.n]===o?" on":""));
+      var r=document.createElement("input");r.type="radio";r.name="q"+q.n;r.checked=st.ans[q.n]===o;
+      r.addEventListener("change",function(){
+        st.ans[q.n]=o;save();
+        var sibs=d.getElementsByClassName("opt");
+        for(var k=0;k<sibs.length;k++)sibs[k].className="opt";
+        l.className="opt on";
+      });
+      var s=el("span",null,(q.shuffle?"<b>"+String.fromCharCode(65+i)+"</b>  ":"")+o);
+      l.appendChild(r);l.appendChild(s);d.appendChild(l);
+    });
+  }
+  return d;
+}
+
+function review(){
+  var done=0,g=$("revG");g.innerHTML="";
+  T.questions.forEach(function(q){
+    var has=(st.ans[q.n]||"").toString().trim()!=="";
+    if(has)done++;
+    var a=document.createElement("a");a.href="#";a.textContent=q.n;a.className=has?"done":"";
+    a.addEventListener("click",function(e){e.preventDefault();go(q.p===1?"p1":"p2");
+      setTimeout(function(){var t=$("q"+q.n);if(t)t.scrollIntoView({block:"center"})},60)});
+    g.appendChild(a);
+  });
+  $("revS").textContent="You have answered "+done+" of "+T.questions.length+" questions. Green = answered.";
+}
+
+$("sendBtn").addEventListener("click",function(){send(false)});
+function autoSend(){finished=true;send(true)}
+
+function send(auto){
+  if(st.done){showDone();return}
+  show("s-send");$("retry").style.display="none";
+  $("sendP").textContent=auto?"Time is up. Sending your answers…":"Please wait. Do not close this page.";
+  var answers={};T.questions.forEach(function(q){answers[q.n]=(st.ans[q.n]||"").toString()});
+  rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
+    if(r.ok){finished=true;clearInterval(tick);st.done=true;st.mark=r.mark;st.correct=r.correct;st.total=r.total;save();showDone()}
+    else if(r.reason==="already_submitted"){finished=true;st.done=true;save();showDone()}
+    else{$("sendP").textContent="Error: "+(REASONS[r.reason]||r.reason)+". Tap Try again.";$("retry").style.display="block"}
+  }).catch(function(){
+    $("sendP").textContent="No internet connection. Your answers are saved on this phone. Connect to the internet and tap Try again.";
+    $("retry").style.display="block";
+  });
+}
+$("retry").addEventListener("click",function(){send(false)});
+
+function showDone(){
+  finished=true;if(tick)clearInterval(tick);
+  $("top").style.display="none";$("tabs").style.display="none";
+  $("dN").textContent=(st.name||"")+" · "+(st.sid||"");
+  $("dS").textContent=st.mark!=null?(st.mark+" / "+(T?T.max_mark:10)):"Received";
+  $("dC").textContent=st.correct!=null?(st.correct+" of "+st.total+" questions correct"):"";
+  show("s-done");
+}
+
+window.addEventListener("beforeunload",function(e){if(st&&!st.done&&!finished){e.preventDefault();e.returnValue=""}});
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
+document.addEventListener("copy",function(e){e.preventDefault()});
+document.addEventListener("cut",function(e){e.preventDefault()});
+})();
+</script>
+</body>
+</html>
