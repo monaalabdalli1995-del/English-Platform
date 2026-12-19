@@ -82,7 +82,7 @@ function show(id){["s-start","s-wait","s-part","s-send","s-done"].forEach(functi
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function err(m){var e=$("err1");e.textContent=m;e.style.display="block"}
 
-var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",already_submitted:"You have already submitted this test. You cannot take it again.",already_started:"You already started this test on another device or earlier. You cannot start it again.",closed:"This test is not open now.",no_test:"This test does not exist."};
+var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",already_submitted:"You have already submitted this test. You cannot take it again.",already_started:"You already started this test on another device or earlier. You cannot start it again.",closed:"This test is not open now.",too_early:"The recording has not finished yet. Wait until the end",no_test:"This test does not exist."};
 
 fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   T=d;document.title=T.title;$("title").textContent=T.title;
@@ -111,7 +111,27 @@ $("go").addEventListener("click",function(){
   }).catch(function(){err("No internet connection. Check your connection and tap again.");$("go").disabled=false});
 });
 
+function lockControls(){
+  try{
+    if("mediaSession" in navigator){
+      var noop=function(){};
+      ["seekto","seekbackward","seekforward","previoustrack","nexttrack","skipad","stop"].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,noop)}catch(e){}});
+      try{navigator.mediaSession.setActionHandler("pause",function(){try{au.play()}catch(e){}})}catch(e){}
+      try{navigator.mediaSession.setActionHandler("play",function(){try{au.play()}catch(e){}})}catch(e){}
+    }
+  }catch(e){}
+}
+function expected(){return Math.min((Date.now()-st.startedAt)/1000,T.end)}
+// keep the recording on the real clock: any jump forward or back is undone
+function guard(){
+  if(!started||finished)return;
+  var exp=expected();
+  if(Math.abs((au.currentTime||0)-exp)>2.5){try{au.currentTime=Math.min(exp,T.end-0.5)}catch(e){}}
+}
+au.addEventListener("seeked",guard);
+au.addEventListener("ratechange",function(){if(au.playbackRate!==1)au.playbackRate=1});
 function begin(at){
+  lockControls();
   started=true;$("top").style.display="block";show("s-wait");
   try{if(at>0)au.currentTime=at;var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
@@ -144,6 +164,7 @@ function renderPart(P){
 
 function update(){
   if(!started||finished)return;
+  guard();
   var t=au.currentTime||0;$("barI").style.width=Math.min(100,t/T.end*100)+"%";
   var open=0;T.parts.forEach(function(P){if(t>=P.show&&t<P.lock)open=P.n});
   if(open!==cur){cur=open;
@@ -153,9 +174,9 @@ function update(){
       else{$("waitH").textContent="Part closed";$("waitP").textContent="Listen: the next part is starting."}
       show("s-wait")}
   }
-  if(t>=T.end-0.3||au.ended)finish();
+  if(expected()>=T.end-0.3)finish();
 }
-au.addEventListener("ended",function(){if(started)finish()});
+au.addEventListener("ended",function(){if(started&&expected()>=T.end-1)finish();else guard()});
 au.addEventListener("pause",function(){if(started&&!finished&&!au.ended){try{var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}}});
 au.addEventListener("playing",function(){$("over").style.display="none";$("liveTxt").textContent="Recording playing"});
 au.addEventListener("waiting",function(){$("liveTxt").textContent="Loading…"});
