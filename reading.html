@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading Test</title>
 <style>
 :root{--ink:#16213a;--mut:#5b6478;--line:#d9dde6;--bg:#f4f5f8;--acc:#1f3a8a;--warn:#b42318;--ok:#0f7a4a}
 *{box-sizing:border-box}html,body{margin:0}
+body.notranslate{}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-user-select:none;user-select:none}
 input{-webkit-user-select:text;user-select:text}
 #top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:9px 14px;display:none}
@@ -56,7 +59,7 @@ select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line
 @media (min-width:860px){.psg{max-height:none}}
 </style>
 </head>
-<body>
+<body class="notranslate">
 <div id="top"><div class="row"><span id="who"></span><span id="clock">60:00</span></div><div id="bar"><i id="barI"></i></div></div>
 <div id="tabs"><div class="in">
   <button data-go="p1">Passage 1</button><button data-go="p2">Passage 2</button><button data-go="rev">Send</button>
@@ -107,6 +110,7 @@ select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line
 var $=function(i){return document.getElementById(i)};
 var testId=new URLSearchParams(location.search).get("t")||"";
 var T=null, st=null, finished=false, tick=null, DUR=3600;
+var away=0, awaySec=0, leftAt=0;
 var LS="ep_"+testId;
 
 function rpc(fn,body){
@@ -160,7 +164,7 @@ $("go").addEventListener("click",function(){
   rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
     if(!r.ok){var e=$("err1");e.textContent=REASONS[r.reason]||"Error. Try again.";e.style.display="block";$("go").disabled=false;return}
     var prev=load();
-    if(prev&&prev.sid===sid){st=prev}else{st={sid:sid,ans:{},order:{}}}
+    if(prev&&prev.sid===sid){st=prev;away=st.away||0;awaySec=st.awaySec||0}else{st={sid:sid,ans:{},order:{}}}
     st.name=r.name;st.grp=r.grp;
     st.startedAt=Date.now()-Math.round((r.elapsed||0)*1000);
     if(!st.order||!Object.keys(st.order).length){
@@ -247,6 +251,8 @@ function qnode(q,bankName){
     var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";
     inp.placeholder="Your answer";inp.maxLength=40;
     inp.value=st.ans[q.n]||"";
+    inp.addEventListener("paste",function(e){e.preventDefault()});
+    inp.addEventListener("drop",function(e){e.preventDefault()});
     inp.addEventListener("input",function(){st.ans[q.n]=inp.value;save()});
     d.appendChild(inp);
   }else if(q.t==="bank"){
@@ -297,7 +303,9 @@ function send(auto){
   if(st.done){showDone();return}
   show("s-send");$("retry").style.display="none";
   $("sendP").textContent=auto?"Time is up. Sending your answers…":"Please wait. Do not close this page.";
+  back();
   var answers={};T.questions.forEach(function(q){answers[q.n]=(st.ans[q.n]||"").toString()});
+  answers._meta={away:away,awaySec:awaySec};
   rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
     if(r.ok){finished=true;clearInterval(tick);st.done=true;st.mark=r.mark;st.correct=r.correct;st.total=r.total;save();showDone()}
     else if(r.reason==="already_submitted"){finished=true;st.done=true;save();showDone()}
@@ -317,6 +325,15 @@ function showDone(){
   $("dC").textContent=st.correct!=null?(st.correct+" of "+st.total+" questions correct"):"";
   show("s-done");
 }
+
+// record every time the student leaves this page
+function gone(){ if(!st||st.done||finished||leftAt)return; leftAt=Date.now(); away++; }
+function back(){ if(!leftAt)return; awaySec+=Math.round((Date.now()-leftAt)/1000); leftAt=0;
+  if(st){st.away=away;st.awaySec=awaySec;save()} }
+document.addEventListener("visibilitychange",function(){document.hidden?gone():back()});
+window.addEventListener("blur",gone);
+window.addEventListener("focus",back);
+window.addEventListener("pagehide",gone);
 
 window.addEventListener("beforeunload",function(e){if(st&&!st.done&&!finished){e.preventDefault();e.returnValue=""}});
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
