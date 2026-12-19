@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecturer dashboard</title>
+<style>
+:root{--ink:#16213a;--mut:#5b6478;--line:#d9dde6;--bg:#f4f5f8;--acc:#1f3a8a;--ok:#0f7a4a;--warn:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 8px}.sub{color:var(--mut);font-size:14px}
+input,select{font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px;width:100%;margin:4px 0 10px}
+button{font-size:15px;font-weight:700;padding:10px 14px;border:0;border-radius:9px;background:var(--acc);color:#fff;cursor:pointer;margin:2px}
+button.alt{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}button.red{background:var(--warn)}button.green{background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{background:#f8f9fb;position:sticky;top:0}.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.open{background:#dcfce7;color:#166534}.closed{background:#fee2e2;color:#991b1b}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.err{color:var(--warn)}.scroll{max-height:60vh;overflow:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lecturer dashboard</h1>
+  <p class="sub" id="who"></p>
+
+  <section id="login" class="card" style="display:none">
+    <h2>Sign in</h2>
+    <input id="em" type="email" placeholder="Email" value="mona.alabdalli1995@gmail.com">
+    <input id="pw" type="password" placeholder="Password">
+    <div class="row"><button id="bIn">Sign in</button><button class="alt" id="bUp">Create my lecturer account (first time only)</button></div>
+    <p class="sub" id="lmsg"></p>
+  </section>
+
+  <section id="app" style="display:none">
+    <div class="card">
+      <h2>Tests</h2>
+      <div class="scroll"><table id="tTests"><thead><tr><th>Test</th><th>Course</th><th>Status</th><th>Submitted</th><th>Student link</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card" id="detail" style="display:none">
+      <div class="row" style="justify-content:space-between"><h2 id="dTitle"></h2>
+        <div class="row"><button class="alt" id="bCsv">Download Excel (CSV)</button><button class="alt" id="bRef">Refresh</button></div></div>
+      <p class="sub" id="dStats"></p>
+      <div class="scroll"><table id="tSubs"><thead><tr><th>#</th><th>Name</th><th>ID</th><th>Group</th><th>Mark /5</th><th>Correct</th><th>Time</th></tr></thead><tbody></tbody></table></div>
+      <h2 style="margin-top:16px">Not submitted yet</h2>
+      <div class="scroll"><table id="tMiss"><thead><tr><th>#</th><th>Name</th><th>ID</th><th>Group</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <button class="alt" id="bOut">Sign out</button>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+var sb=supabase.createClient(APP.SUPABASE_URL,APP.SUPABASE_KEY);
+var $=function(i){return document.getElementById(i)};
+var curTest=null,lastRows=[];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function base(){return location.href.replace(/admin\.html.*$/,"")}
+
+async function init(){
+  var {data}=await sb.auth.getSession();
+  if(data.session){$("who").textContent="Signed in as "+data.session.user.email;$("login").style.display="none";$("app").style.display="block";loadTests()}
+  else{$("login").style.display="block";$("app").style.display="none"}
+}
+$("bIn").onclick=async function(){$("lmsg").textContent="…";var {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});$("lmsg").textContent=error?("Error: "+error.message):"";if(!error)init()};
+$("bUp").onclick=async function(){$("lmsg").textContent="…";var {error}=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value});$("lmsg").textContent=error?("Error: "+error.message):"Account created. Check your email and click the confirmation link, then come back and press Sign in."};
+$("bOut").onclick=async function(){await sb.auth.signOut();init()};
+
+async function loadTests(){
+  var {data:tests,error}=await sb.from("tests").select("id,title,course_id,is_open,created_at").order("created_at",{ascending:false});
+  var tb=$("tTests").tBodies[0];tb.innerHTML="";
+  if(error){tb.innerHTML="<tr><td class=err colspan=6>"+esc(error.message)+"</td></tr>";return}
+  var {data:subs}=await sb.from("submissions").select("test_id");
+  var cnt={};(subs||[]).forEach(function(s){cnt[s.test_id]=(cnt[s.test_id]||0)+1});
+  tests.forEach(function(t){
+    var link=base()+"test.html?t="+encodeURIComponent(t.id);
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td><b>"+esc(t.title)+"</b></td><td>"+esc(t.course_id)+"</td><td><span class='pill "+(t.is_open?"open'>OPEN":"closed'>CLOSED")+"</span></td><td>"+(cnt[t.id]||0)+"</td><td><button class=alt data-c>Copy link</button></td><td><button "+(t.is_open?"class=red":"class=green")+" data-o>"+(t.is_open?"Close":"Open")+"</button> <button class=alt data-v>Results</button></td>";
+    tr.querySelector("[data-c]").onclick=function(){navigator.clipboard.writeText(link).then(function(){alert("Copied:\n"+link)},function(){prompt("Copy this link:",link)})};
+    tr.querySelector("[data-o]").onclick=async function(){await sb.from("tests").update({is_open:!t.is_open}).eq("id",t.id);loadTests()};
+    tr.querySelector("[data-v]").onclick=function(){showTest(t)};
+    tb.appendChild(tr);
+  });
+}
+
+async function showTest(t){
+  curTest=t;$("detail").style.display="block";$("dTitle").textContent=t.title;
+  var [{data:subs},{data:studs},{data:atts}]=await Promise.all([
+    sb.from("submissions").select("*").eq("test_id",t.id).order("created_at"),
+    sb.from("students").select("*").eq("course_id",t.course_id).order("grp").order("full_name"),
+    sb.from("attempts").select("*").eq("test_id",t.id)]);
+  subs=subs||[];studs=studs||[];atts=atts||[];lastRows=subs;
+  var done={};subs.forEach(function(s){done[s.student_id]=1});var st={};atts.forEach(function(a){st[a.student_id]=a.started_at});
+  var tb=$("tSubs").tBodies[0];tb.innerHTML="";
+  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>")});
+  var miss=studs.filter(function(s){return !done[s.student_id]});
+  var mb=$("tMiss").tBodies[0];mb.innerHTML="";
+  miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted":"Not started")+"</td></tr>")});
+  var avg=subs.length?(subs.reduce(function(a,s){return a+Number(s.mark)},0)/subs.length).toFixed(2):"–";
+  $("dStats").textContent=subs.length+" of "+studs.length+" students submitted · average mark "+avg+" / 5";
+  $("detail").scrollIntoView({behavior:"smooth"});
+}
+$("bRef").onclick=function(){if(curTest)showTest(curTest);loadTests()};
+$("bCsv").onclick=function(){
+  if(!curTest)return;
+  var n=0;lastRows.forEach(function(s){n=Math.max(n,Object.keys(s.answers||{}).length)});
+  var head=["Name","ID","Group","Mark /5","Correct","Total","Time"];for(var i=1;i<=n;i++)head.push("Q"+i);
+  var lines=[head];
+  lastRows.forEach(function(s){var r=[s.full_name,s.student_id,s.grp,s.mark,s.correct,s.total,new Date(s.created_at).toLocaleString()];for(var i=1;i<=n;i++)r.push((s.answers||{})[i]||"");lines.push(r)});
+  var csv="\ufeff"+lines.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=curTest.id+"-results.csv";document.body.appendChild(a);a.click();a.remove();
+};
+init();
+})();
+</script>
+</body>
+</html>

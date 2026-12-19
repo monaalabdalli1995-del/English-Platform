@@ -1,0 +1,250 @@
+{
+ "id": "alh-e2-listening-1",
+ "title": "English 2 – Listening Test",
+ "course": "English 2",
+ "audio": "audio/alh-e2-listening-1.mp3",
+ "end": 642.4,
+ "parts": [
+  {
+   "n": 1,
+   "show": 16.8,
+   "lock": 192.8,
+   "range": "Questions 1–5",
+   "intro": "You will hear a student talking to a lab assistant."
+  },
+  {
+   "n": 2,
+   "show": 192.8,
+   "lock": 316.7,
+   "range": "Questions 6–10",
+   "intro": "You will hear the lab technician talking to new students."
+  },
+  {
+   "n": 3,
+   "show": 316.7,
+   "lock": 481.9,
+   "range": "Questions 11–15",
+   "intro": "You will hear a teacher talking to two IT students about a project."
+  },
+  {
+   "n": 4,
+   "show": 481.9,
+   "lock": 639.2,
+   "range": "Questions 16–20",
+   "intro": "You will hear an IT teacher giving a short talk about computer safety."
+  }
+ ],
+ "example": "First name: <b>Maryam</b>",
+ "questions": [
+  {
+   "p": 1,
+   "n": 1,
+   "t": "text",
+   "q": "Surname:"
+  },
+  {
+   "p": 1,
+   "n": 2,
+   "t": "mc",
+   "q": "What is Maryam's nationality?",
+   "o": [
+    "Libyan",
+    "Tunisian",
+    "Jordanian"
+   ]
+  },
+  {
+   "p": 1,
+   "n": 3,
+   "t": "mc",
+   "q": "What day is her class?",
+   "o": [
+    "Sunday",
+    "Tuesday",
+    "Thursday"
+   ]
+  },
+  {
+   "p": 1,
+   "n": 4,
+   "t": "mc",
+   "q": "What time is her class?",
+   "o": [
+    "8:15",
+    "9:15",
+    "8:45"
+   ]
+  },
+  {
+   "p": 1,
+   "n": 5,
+   "t": "mc",
+   "q": "What does she need for her class?",
+   "o": [
+    "a laptop",
+    "a monitor",
+    "a scanner"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 6,
+   "t": "mc",
+   "q": "What time does the lab open?",
+   "o": [
+    "8:00",
+    "7:30",
+    "8:30"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 7,
+   "t": "mc",
+   "q": "Where do students save their work?",
+   "o": [
+    "on USB drives",
+    "in their emails",
+    "in a folder on the server"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 8,
+   "t": "mc",
+   "q": "What do students never do?",
+   "o": [
+    "use the printer",
+    "share their password",
+    "eat in the café"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 9,
+   "t": "mc",
+   "q": "The printer in the lab is",
+   "o": [
+    "old and slow.",
+    "new and fast.",
+    "new and slow."
+   ]
+  },
+  {
+   "p": 2,
+   "n": 10,
+   "t": "mc",
+   "q": "When is the technician in the lab?",
+   "o": [
+    "on Sunday only",
+    "every day",
+    "in the afternoon only"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 11,
+   "t": "text",
+   "q": "The students will interview Mr. …"
+  },
+  {
+   "p": 3,
+   "n": 12,
+   "t": "mc",
+   "q": "Where does Mr. Barouni work?",
+   "o": [
+    "at a hospital",
+    "at a phone company",
+    "at a bank"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 13,
+   "t": "mc",
+   "q": "What is his job?",
+   "o": [
+    "a programmer",
+    "a network technician",
+    "a help desk technician"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 14,
+   "t": "mc",
+   "q": "Which day can the students visit him?",
+   "o": [
+    "Thursday",
+    "Monday",
+    "Wednesday"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 15,
+   "t": "mc",
+   "q": "What must the students bring?",
+   "o": [
+    "a camera",
+    "a USB drive",
+    "a notebook"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 16,
+   "t": "mc",
+   "q": "How many characters does a good password have?",
+   "o": [
+    "six or more",
+    "eight or more",
+    "ten or more"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 17,
+   "t": "mc",
+   "q": "How often should you change your password?",
+   "o": [
+    "every three months",
+    "every month",
+    "every week"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 18,
+   "t": "mc",
+   "q": "When does the teacher back up her files?",
+   "o": [
+    "every day",
+    "every month",
+    "every Friday"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 19,
+   "t": "mc",
+   "q": "Never open an attachment from",
+   "o": [
+    "a person you don't know.",
+    "your teacher.",
+    "your company."
+   ]
+  },
+  {
+   "p": 4,
+   "n": 20,
+   "t": "mc",
+   "q": "Your computer is very slow. What should you do first?",
+   "o": [
+    "call the help desk",
+    "restart it",
+    "buy a new computer"
+   ]
+  }
+ ]
+}

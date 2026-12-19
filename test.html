@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Test</title>
+<style>
+:root{--ink:#16213a;--mut:#5b6478;--line:#d9dde6;--bg:#f4f5f8;--acc:#1f3a8a;--warn:#b42318;--ok:#0f7a4a}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+#top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 14px;display:none}
+#top .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5d5d;margin-right:6px;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+#bar{height:4px;background:rgba(255,255,255,.2);margin-top:8px;border-radius:2px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#7fb0ff}
+main{max-width:620px;margin:0 auto;padding:16px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 4px}.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+ul.rules{margin:8px 0 14px;padding-left:20px;font-size:15px}ul.rules li{margin:5px 0}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text]{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink)}
+button.big{width:100%;margin-top:16px;font-size:17px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--acc);color:#fff}button.big:disabled{background:#aab3c9}
+.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.qn{font-weight:700;color:var(--acc);margin-right:6px}.qt{font-size:16.5px;font-weight:600;margin:0 0 8px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:9px;font-size:16px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--acc)}.opt.on{border-color:var(--acc);background:#eef2ff}
+.ex{background:#f8f9fb;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;font-size:14.5px;color:var(--mut)}
+.wait{text-align:center;padding:30px 10px}.big-n{font-size:44px;font-weight:800;color:var(--acc);margin:6px 0}
+.err{color:var(--warn);font-size:14.5px;margin-top:10px;display:none}
+#over{position:fixed;inset:0;background:rgba(15,23,42,.92);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:20}
+#over button{margin-top:16px;font-size:17px;font-weight:700;padding:13px 22px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="top"><div class="row"><span><span class="dot"></span><span id="liveTxt">Recording playing</span></span><span id="partTxt"></span></div><div id="bar"><i id="barI"></i></div></div>
+<main>
+  <section id="s-start"><div class="card">
+    <h1 id="title">Loading…</h1>
+    <p class="sub" id="meta"></p>
+    <ul class="rules">
+      <li>The recording plays <b>once</b>. You cannot pause, replay or go back.</li>
+      <li>The questions for each part appear when that part starts and close when it ends.</li>
+      <li>You have <b>one attempt only</b>, on any device.</li>
+      <li>Use headphones or turn the volume up. Do not close or refresh this page.</li>
+      <li>Your answers are sent to your teacher <b>automatically</b> at the end.</li>
+    </ul>
+    <label class="f" for="sid">Student ID (رقم القيد)</label>
+    <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="10">
+    <button class="big" id="go" disabled>Start the test</button>
+    <div class="err" id="err1"></div>
+  </div></section>
+
+  <section id="s-wait" style="display:none"><div class="card wait"><h2 id="waitH">Listen to the instructions</h2><p class="sub" id="waitP">The questions for Part 1 will appear when the recording says “Part 1”.</p></div></section>
+  <section id="s-part" style="display:none"><div class="card"><h2 id="pH"></h2><p class="sub" id="pS"></p><div id="qs"></div></div></section>
+  <section id="s-send" style="display:none"><div class="card wait"><h2>Sending your answers…</h2><p class="sub" id="sendP">Please wait. Do not close this page.</p><button class="big" id="retry" style="display:none">Try again</button></div></section>
+  <section id="s-done" style="display:none"><div class="card wait">
+    <h2>Test finished ✅</h2><p class="sub" id="dN"></p>
+    <div class="big-n" id="dS"></div><p class="sub" id="dC"></p>
+    <p class="sub">Your answers have been received by your teacher. You can close this page.</p>
+  </div></section>
+</main>
+<div id="over"><div><h2>The recording stopped</h2><p>Tap to continue. The recording will continue from the correct place.</p><button id="ovB">Continue</button></div></div>
+<audio id="au" preload="auto" playsinline></audio>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var testId=new URLSearchParams(location.search).get("t")||"";
+var T=null, au=$("au"), st=null, cur=-1, started=false, finished=false, tick=null;
+var LS="ep_"+testId;
+
+function rpc(fn,body){
+  return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})
+   .then(function(r){if(!r.ok)throw new Error("net");return r.json()});
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+function show(id){["s-start","s-wait","s-part","s-send","s-done"].forEach(function(s){$(s).style.display=s===id?"block":"none"})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function err(m){var e=$("err1");e.textContent=m;e.style.display="block"}
+
+var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",already_submitted:"You have already submitted this test. You cannot take it again.",already_started:"You already started this test on another device or earlier. You cannot start it again.",closed:"This test is not open now.",no_test:"This test does not exist."};
+
+fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  T=d;document.title=T.title;$("title").textContent=T.title;
+  $("meta").textContent=T.questions.length+" questions · "+T.parts.length+" parts · 5 marks · about "+Math.round(T.end/60)+" minutes";
+  au.src=T.audio;
+  var prev=load();
+  if(prev&&prev.done){st=prev;showDone();return}
+  if(prev&&prev.sid){$("sid").value=prev.sid}
+  chk();
+}).catch(function(){$("title").textContent="Test not found";});
+
+function chk(){$("go").disabled=!(T&&$("sid").value.replace(/\D/g,"").length>=6)}
+$("sid").addEventListener("input",chk);
+
+$("go").addEventListener("click",function(){
+  var sid=$("sid").value.replace(/\D/g,"");
+  $("go").disabled=true;$("err1").style.display="none";
+  // unlock audio inside the tap
+  try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}
+  rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
+    if(!r.ok){err(REASONS[r.reason]||"Error. Try again.");$("go").disabled=false;return}
+    var prev=load();
+    if(prev&&prev.sid===sid){st=prev}else{st={sid:sid,ans:{},order:{}};T.questions.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuffle(q.o)})}
+    st.name=r.name;st.grp=r.grp;st.startedAt=Date.now()-Math.round((r.elapsed||0)*1000);save();
+    begin(Math.min(r.elapsed||0,T.end-1));
+  }).catch(function(){err("No internet connection. Check your connection and tap again.");$("go").disabled=false});
+});
+
+function begin(at){
+  started=true;$("top").style.display="block";show("s-wait");
+  try{if(at>0)au.currentTime=at;var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
+  tick=setInterval(update,200);
+}
+
+function renderPart(P){
+  $("pH").textContent="Part "+P.n;$("pS").textContent=P.range+" · "+P.intro;
+  var box=$("qs");box.innerHTML="";
+  if(P.n===1&&T.example){var ex=document.createElement("div");ex.className="ex";ex.innerHTML="<b>Example</b> — "+T.example;box.appendChild(ex)}
+  T.questions.filter(function(q){return q.p===P.n}).forEach(function(q){
+    var d=document.createElement("div");d.className="q";
+    var t=document.createElement("p");t.className="qt";var n=document.createElement("span");n.className="qn";n.textContent=q.n;
+    t.appendChild(n);t.appendChild(document.createTextNode(q.q));d.appendChild(t);
+    if(q.t==="text"){
+      var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.placeholder="WRITE IN CAPITAL LETTERS";inp.maxLength=25;inp.style.textTransform="uppercase";
+      inp.value=st.ans[q.n]||"";inp.addEventListener("input",function(){st.ans[q.n]=inp.value;save()});d.appendChild(inp);
+    }else{
+      (st.order[q.n]||q.o).forEach(function(o,i){
+        var l=document.createElement("label");l.className="opt"+(st.ans[q.n]===o?" on":"");
+        var r=document.createElement("input");r.type="radio";r.name="q"+q.n;r.checked=st.ans[q.n]===o;
+        r.addEventListener("change",function(){st.ans[q.n]=o;save();d.querySelectorAll(".opt").forEach(function(x){x.className="opt"});l.className="opt on"});
+        var s=document.createElement("span");s.textContent=String.fromCharCode(65+i)+"  "+o;l.appendChild(r);l.appendChild(s);d.appendChild(l);
+      });
+    }
+    box.appendChild(d);
+  });
+  window.scrollTo(0,0);
+}
+
+function update(){
+  if(!started||finished)return;
+  var t=au.currentTime||0;$("barI").style.width=Math.min(100,t/T.end*100)+"%";
+  var open=0;T.parts.forEach(function(P){if(t>=P.show&&t<P.lock)open=P.n});
+  if(open!==cur){cur=open;
+    if(open){renderPart(T.parts[open-1]);show("s-part");$("partTxt").textContent="Part "+open+" of "+T.parts.length}
+    else{$("partTxt").textContent="";
+      if(t<T.parts[0].show){$("waitH").textContent="Listen to the instructions";$("waitP").textContent="The questions for Part 1 will appear when the recording says “Part 1”."}
+      else{$("waitH").textContent="Part closed";$("waitP").textContent="Listen: the next part is starting."}
+      show("s-wait")}
+  }
+  if(t>=T.end-0.3||au.ended)finish();
+}
+au.addEventListener("ended",function(){if(started)finish()});
+au.addEventListener("pause",function(){if(started&&!finished&&!au.ended){try{var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}}});
+au.addEventListener("playing",function(){$("over").style.display="none";$("liveTxt").textContent="Recording playing"});
+au.addEventListener("waiting",function(){$("liveTxt").textContent="Loading…"});
+$("ovB").addEventListener("click",function(){var el=Math.min((Date.now()-st.startedAt)/1000,T.end-1);try{au.currentTime=el;au.play()}catch(e){}$("over").style.display="none"});
+window.addEventListener("beforeunload",function(e){if(started&&!finished){e.preventDefault();e.returnValue=""}});
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
+
+function finish(){
+  if(finished)return;finished=true;started=false;clearInterval(tick);try{au.pause()}catch(e){}
+  $("top").style.display="none";send();
+}
+function send(){
+  show("s-send");$("retry").style.display="none";$("sendP").textContent="Please wait. Do not close this page.";
+  var answers={};T.questions.forEach(function(q){answers[q.n]=st.ans[q.n]||""});
+  rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
+    if(r.ok){st.done=true;st.mark=r.mark;st.correct=r.correct;st.total=r.total;save();showDone()}
+    else if(r.reason==="already_submitted"){st.done=true;save();showDone()}
+    else{$("sendP").textContent="Error: "+(REASONS[r.reason]||r.reason)+". Tap Try again.";$("retry").style.display="block"}
+  }).catch(function(){$("sendP").textContent="No internet connection. Your answers are saved on this phone. Connect to the internet and tap Try again.";$("retry").style.display="block"});
+}
+$("retry").addEventListener("click",send);
+function showDone(){
+  $("dN").textContent=(st.name||"")+" · "+(st.sid||"");
+  $("dS").textContent=st.mark!=null?(st.mark+" / 5"):"Received";
+  $("dC").textContent=st.correct!=null?(st.correct+" of "+st.total+" questions correct"):"";
+  show("s-done");
+}
+// a test that was interrupted on this phone: resume sending
+var p0=null;try{p0=JSON.parse(localStorage.getItem("ep_"+testId)||"null")}catch(e){}
+})();
+</script>
+</body>
+</html>
