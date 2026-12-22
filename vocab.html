@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c31">
+<title>Vocabulary Test</title>
+<style>
+:root{--felt:#123c31;--felt2:#0c2b23;--card:#fffdf7;--ink:#1d2321;--mut:#5d6661;--line:#d8d3c4;--red:#a3212b;--blk:#1d2321;--gold:#d9b978;--pick:#123c31;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--felt2);background:radial-gradient(130% 90% at 50% 20%,#1a5243 0,var(--felt) 45%,var(--felt2) 100%) fixed;line-height:1.5;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input{-webkit-user-select:text;user-select:text}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:480px;margin:0 auto;padding:16px 16px 28px}
+#top{position:sticky;top:0;z-index:5;background:var(--felt2);color:#fff;display:none}
+#top .row{max-width:480px;margin:0 auto;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#d5e2dc}
+#clock{font-variant-numeric:tabular-nums;font-size:19px;font-weight:700}
+#clock.low{color:#ffb9a8}
+#bar{height:3px;background:rgba(255,255,255,.14)}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+.sheet{background:var(--card);border-radius:16px;padding:22px 20px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+h1{font-family:var(--serif);font-size:27px;line-height:1.2;margin:0 0 4px;font-weight:700}
+h2{font-family:var(--serif);font-size:23px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 12px}
+.opens{font-weight:600;font-size:15px;margin:0 0 12px}
+ul.rules{margin:0 0 16px;padding-left:20px;font-size:15.5px}ul.rules li{margin:6px 0}
+label.f{display:block;font-weight:600;font-size:15px;margin:0 0 5px}
+input[type=text]{width:100%;font-size:20px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;color:var(--ink);background:#fff;font-family:inherit}
+button.big{width:100%;margin-top:14px;font-size:18px;font-weight:700;padding:15px;border:0;border-radius:12px;background:var(--felt);color:#fff}
+button.big:disabled{background:#9aa9a2;cursor:default}
+.err{color:var(--red);font-size:15px;margin-top:10px;display:none}
+/* the deck */
+#deck{position:relative;perspective:1400px;margin-bottom:28px}
+#deck .under{position:absolute;inset:0;transform-origin:50% 100%;border-radius:16px;background:var(--card);border:1px solid #cfc8b4}
+#deck .u1{transform:translateY(8px) scale(.965)}#deck .u2{transform:translateY(16px) scale(.93);filter:brightness(.88)}
+#deck.l1 .u1,#deck.l1 .u2,#deck.l2 .u2{display:none}
+#flip{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.face{position:relative;background:var(--card);border-radius:16px;min-height:418px;padding:14px 18px 54px;box-shadow:0 8px 24px rgba(0,0,0,.32);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.back{position:absolute;inset:0;border-radius:16px;background:var(--card);padding:10px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back i{display:block;height:100%;border-radius:9px;border:2px solid var(--felt);background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,255,255,.2) 9px 10px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(255,255,255,.2) 9px 10px),var(--felt)}
+.deal{animation:deal .46s cubic-bezier(.3,.7,.3,1)}
+.undo{animation:undo .28s ease-out}
+@keyframes deal{0%{transform:translateY(10px) rotateY(180deg)}100%{transform:none}}
+@keyframes undo{0%{transform:translateX(-46px) rotate(-3deg);opacity:.3}100%{transform:none;opacity:1}}
+.ix{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1;text-align:center;width:30px}
+.ix svg{display:block;width:15px;height:15px;margin:4px auto 0;fill:currentColor}
+.ix.lo{position:absolute;right:12px;bottom:13px;transform:rotate(180deg)}
+.sA{color:var(--red)}.sB{color:var(--blk)}
+.hd{display:flex;align-items:flex-start;gap:10px}
+.hd p{margin:1px 0 0;font-size:14px;color:var(--mut);flex:1;text-align:right;line-height:1.35}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0 8px}
+.ins{font-size:15px;color:var(--mut);margin:0 0 10px}
+.qt{font-family:var(--serif);font-size:23px;line-height:1.42;margin:0 0 18px;overflow-wrap:break-word}
+.gap{display:inline-block;min-width:4.2em;border-bottom:2.5px solid currentColor;text-align:center;line-height:1.15;color:var(--ink)}
+.gap.in{font-weight:700;color:var(--pick);min-width:0;padding:0 .15em;animation:drop .2s ease-out}
+@keyframes drop{from{transform:translateY(12px);opacity:.2}to{transform:none;opacity:1}}
+.wrong{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px;font-weight:700}
+.base{display:inline-block;font-weight:700;letter-spacing:.06em;font-size:18px;border:1.5px solid var(--ink);border-radius:6px;padding:3px 11px;margin:0 0 14px;align-self:flex-start}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:56px;padding:9px 10px;border:1.5px solid #b9b39f;border-radius:10px;background:#fff;font-family:var(--serif);font-size:19px;line-height:1.2;text-align:center;box-shadow:0 2px 0 #cfc8b4;transition:transform .12s,background .12s;min-width:0;overflow-wrap:anywhere}
+.opt.on{background:var(--pick);border-color:var(--pick);color:#fff;box-shadow:none;transform:translateY(-3px)}
+.nav{display:flex;gap:12px}
+.nav button{flex:1;font-size:17px;font-weight:700;padding:14px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff}
+.nav button.pri{flex:1.6;background:var(--gold);border-color:var(--gold);color:#22190a}
+.nav button:disabled{opacity:.35;cursor:default}
+.hand{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:18px}
+.hand button{padding:0;height:36px;border-radius:5px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#cfe0d9;font-family:var(--serif);font-size:15px;font-weight:700}
+.hand button.a{background:var(--card);border-color:var(--card)}
+.hand button.a.sA{color:var(--red)}.hand button.a.sB{color:var(--blk)}
+.hand button.c{outline:2.5px solid var(--gold);outline-offset:1.5px}
+#revG{grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0 4px}
+#revG button{height:58px;font-size:20px;border:1.5px dashed #a49d88;color:var(--mut)}
+#revG button.a.sA{color:var(--red)}#revG button.a.sB{color:var(--blk)}
+#revG button.a{border:1.5px solid #b9b39f;background:#fff;box-shadow:0 2px 0 #cfc8b4}
+.wait{text-align:center;padding:34px 20px}
+.mark{font-family:var(--serif);font-size:58px;font-weight:700;line-height:1.1;margin:12px 0 4px}
+.note{font-size:15px;color:var(--mut);margin:12px 0 0}
+@media (max-width:340px){.qt{font-size:21px}.opt{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.deal,.undo,.gap.in{animation:none}.opt{transition:none}}
+</style>
+</head>
+<body class="notranslate">
+<div id="top"><div class="row"><span id="who" dir="auto"></span><span id="clock" aria-label="Time left">30:00</span></div><div id="bar"><i id="barI"></i></div></div>
+<main>
+  <section id="s-start"><div class="sheet">
+    <h1 id="title">Loading…</h1>
+    <p class="sub" id="meta"></p>
+    <p class="opens" id="opens"></p>
+    <ul class="rules" id="rules"></ul>
+    <label class="f" for="sid">Student ID (رقم القيد)</label>
+    <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="10">
+    <button class="big" id="go" disabled>Start</button>
+    <div class="err" id="err1" role="alert"></div>
+  </div></section>
+
+  <section id="s-q" style="display:none">
+    <div id="deck"><div class="under u2"></div><div class="under u1"></div><div id="flip"><div class="face" id="face"></div><div class="back" aria-hidden="true"><i></i></div></div></div>
+    <div class="nav"><button type="button" id="bk">Back</button><button type="button" class="pri" id="nx">Next card</button></div>
+    <div class="hand" id="hand"></div>
+  </section>
+
+  <section id="s-rev" style="display:none"><div class="sheet">
+    <h2>Before you send</h2>
+    <p class="sub" id="revS" style="margin:0"></p>
+    <div class="hand" id="revG"></div>
+    <p class="note">Tap a card to go back to it. After you send, you cannot change anything.</p>
+    <button class="big" id="sendBtn" style="background:#0f7a4a">Send to Dr. Mona</button>
+  </div></section>
+
+  <section id="s-send" style="display:none"><div class="sheet wait"><h2>Sending your answers…</h2><p class="sub" id="sendP">Please wait. Do not close this page.</p><button class="big" id="retry" style="display:none">Try again</button></div></section>
+
+  <section id="s-done" style="display:none"><div class="sheet wait">
+    <h2>Test finished</h2><p class="sub" id="dN" dir="auto"></p>
+    <div class="mark" id="dS"></div><p class="sub" id="dC"></p>
+    <p class="note">Dr. Mona has received your answers. You can close this page.</p>
+  </div></section>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var testId=new URLSearchParams(location.search).get("t")||"";
+var preview=/-preview$/.test(testId);
+var T=null,Q=[],st=null,finished=false,sending=false,tick=null,DUR=1800;
+var away=0,awaySec=0,leftAt=0,cur=0;
+var LS="ep_"+testId;
+var PIP={A:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 10 10 20 2 10z"/></svg>',
+         B:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C12 4 19 8 19 12.6a4.3 4.3 0 0 1-7.6 2.8C11.600 17.500 12.500 19 14 20H6c1.500-1 2.400-2.500 2.600-4.600A4.300 4.300 0 0 1 1 12.600C1 8 8 4 10 0z"/></svg>'};
+
+function rpc(fn,body){
+  return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",
+    headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})
+   .then(function(r){if(!r.ok)throw new Error("net");return r.json()});
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+var SECTS=["s-start","s-q","s-rev","s-send","s-done"];
+function show(id){SECTS.forEach(function(s){$(s).style.display=s===id?"block":"none"});window.scrollTo(0,0)}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+// each student sees the options in her or his own order; the order of the questions never changes
+function seedOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",
+ already_submitted:"You have already sent this test. You cannot take it again.",
+ already_started:"You already started this test earlier or on another device, and the time has finished.",
+ closed:"This test is not open now.",
+ too_early:"The test has not opened yet. Wait for the start time, then press Start again.",
+ too_late:"The entry time has closed. You can no longer start this test.",
+ no_test:"This test does not exist."};
+function fail(m){var e=$("err1");e.textContent=m;e.style.display="block";$("go").disabled=false}
+
+fetch("tests/"+encodeURIComponent(testId.replace(/-preview$/,""))+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  T=d;DUR=T.duration;document.title=T.title;
+  var mins=Math.round(DUR/60);
+  $("title").textContent=T.title;
+  $("meta").textContent=T.course+(preview?" · preview":"");
+  $("opens").textContent=preview?"":T.opens;
+  $("rules").innerHTML=
+    "<li>There are <b>"+T.count+" cards</b>. Each card has one question. The test is worth "+T.max_mark+" marks.</li>"+
+    "<li>You have <b>"+mins+" minutes</b> from the moment you press Start.</li>"+
+    "<li>Tap a word to put it in the sentence. You can change it, and you can go back to any card.</li>"+
+    "<li>On three cards you type one word. Capital letters do not matter.</li>"+
+    "<li>Answer every card. A wrong answer does not lose marks.</li>"+
+    "<li><b>One attempt only.</b> Stay on this page: leaving it is recorded.</li>"+
+    "<li>At the end, press <b>Send to Dr. Mona</b>.</li>";
+  var prev=load();
+  if(prev&&prev.done&&!preview){st=prev;showDone();return}
+  if(prev&&prev.sid&&!prev.done){
+    $("sid").value=prev.sid;
+    // the phone switched off or the page closed, and the time ended meanwhile: send what was saved
+    if(prev.qs&&prev.startedAt&&Date.now()-prev.startedAt>DUR*1000){st=prev;Q=st.qs;away=st.away||0;awaySec=st.awaySec||0;autoSend();return}
+  }
+  chk();
+}).catch(function(){$("title").textContent="Test not found";$("meta").textContent="Check your internet connection and the link Dr. Mona sent you."});
+
+function chk(){$("go").disabled=!(T&&$("sid").value.replace(/\D/g,"").length>=6)}
+$("sid").addEventListener("input",chk);
+$("sid").addEventListener("keydown",function(e){if(e.key==="Enter"&&!$("go").disabled)$("go").click()});
+
+$("go").addEventListener("click",function(){
+  var sid=$("sid").value.replace(/[^0-9]/g,""),R=null;
+  $("go").disabled=true;$("err1").style.display="none";
+  rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
+    if(!r.ok){fail(REASONS[r.reason]||"Error. Try again.");return null}
+    R=r;return rpc("get_questions",{p_test:testId,p_student:sid});
+  }).then(function(g){
+    if(!g)return;
+    if(!g.ok){fail("The questions did not load. Press Start again.");return}
+    var prev=load();
+    if(prev&&prev.sid===sid&&!prev.done){st=prev;away=st.away||0;awaySec=st.awaySec||0;cur=st.cur||0}else{st={sid:sid,ans:{}}}
+    st.name=R.name;st.qs=Q=g.questions;st.startedAt=Date.now()-Math.round((R.elapsed||0)*1000);
+    var rr=rng(seedOf(sid+testId.replace(/-preview$/,"")));st.order={};
+    Q.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuf(q.o,rr)});
+    save();begin();
+  }).catch(function(){fail("No internet connection. Check your connection and press Start again.")});
+});
+
+function left(){return Math.max(0,DUR-Math.floor((Date.now()-st.startedAt)/1000))}
+function begin(){
+  $("top").style.display="block";$("who").textContent=st.name||st.sid;
+  show("s-q");draw("deal");tick=setInterval(beat,500);beat();
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
+}
+function beat(){
+  if(finished)return;var s=left();
+  $("clock").textContent=Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60;
+  if(s<=300)$("clock").className="low";
+  $("barI").style.width=(100-s/DUR*100)+"%";
+  if(s<=0){clearInterval(tick);autoSend()}
+}
+function suit(q){return q.part.indexOf("Part B")===0?"B":"A"}
+function has(n){return (st.ans[n]||"").toString().trim()!==""}
+
+function sentence(q){
+  var a=st.ans[q.n]||"",h=esc(q.q).replace(/\*(.+?)\*/,"<span class='wrong'>$1</span>");
+  var p=h.split("___");if(p.length<2)return h;
+  // keep the full stop on the same line as the word before it
+  var m=p[1].match(/^[.,:;?!]/),tail=m?m[0]:"";
+  return p[0]+"<span style='white-space:nowrap'><span class='gap"+(a?" in":"")+"'>"+(a?esc(a):"&nbsp;")+"</span>"+tail+"</span>"+p[1].slice(tail.length);
+}
+function draw(anim){
+  var q=Q[cur],s=suit(q),f=$("face");f.innerHTML="";
+  var hd=el("div","hd");hd.appendChild(el("div","ix s"+s,q.n+PIP[s]));hd.appendChild(el("p",null,esc(q.part)));f.appendChild(hd);
+  var mid=el("div","mid");mid.appendChild(el("p","ins",esc(q.ins)));
+  var qt=el("p","qt",sentence(q));mid.appendChild(qt);
+  if(q.base)mid.appendChild(el("div","base",esc(q.base)));
+  if(q.t==="text"){
+    var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.setAttribute("autocapitalize","none");inp.setAttribute("autocorrect","off");
+    inp.setAttribute("spellcheck","false");inp.setAttribute("aria-label","Your answer");inp.placeholder="Type one word";inp.maxLength=30;inp.value=st.ans[q.n]||"";
+    ["paste","drop"].forEach(function(v){inp.addEventListener(v,function(e){e.preventDefault()})});
+    inp.addEventListener("input",function(){st.ans[q.n]=inp.value;save();qt.innerHTML=sentence(q);hand()});
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){inp.blur();next()}});
+    mid.appendChild(inp);
+  }else{
+    var o=st.order[q.n],box=el("div","opts"+(o.every(function(x){return x.length<=14})?" two":""));
+    o.forEach(function(w){
+      var b=el("button","opt"+(st.ans[q.n]===w?" on":""),esc(w));b.type="button";b.setAttribute("aria-pressed",st.ans[q.n]===w);
+      b.addEventListener("click",function(){
+        st.ans[q.n]=w;save();qt.innerHTML=sentence(q);
+        [].forEach.call(box.children,function(c){c.className="opt"+(c===b?" on":"");c.setAttribute("aria-pressed",c===b)});hand();
+      });
+      box.appendChild(b);
+    });
+    mid.appendChild(box);
+  }
+  f.appendChild(mid);f.appendChild(el("div","ix lo s"+s,q.n+PIP[s]));
+  var rest=Q.length-cur;$("deck").className=rest<=1?"l1":rest===2?"l2":"";
+  $("bk").disabled=cur===0;$("nx").textContent=cur===Q.length-1?"Check and send":"Next card";
+  var fl=$("flip");fl.className="";if(anim){void fl.offsetWidth;fl.className=anim}
+  hand();window.scrollTo(0,0);st.cur=cur;save();
+}
+function cards(box,onlyMark){
+  box.innerHTML="";
+  Q.forEach(function(q,i){
+    var h=has(q.n),b=el("button",(h?"a s"+suit(q):"")+(!onlyMark&&i===cur?" c":""),String(q.n));b.type="button";
+    b.setAttribute("aria-label","Card "+q.n+(h?", answered":", not answered"));
+    b.addEventListener("click",function(){var d=i<cur?"undo":"deal";cur=i;show("s-q");draw(d)});
+    box.appendChild(b);
+  });
+}
+function hand(){cards($("hand"))}
+function next(){if(cur===Q.length-1){show("s-rev");review()}else{cur++;draw("deal")}}
+$("nx").addEventListener("click",next);
+$("bk").addEventListener("click",function(){if(cur>0){cur--;draw("undo")}});
+
+function review(){
+  var m=Q.filter(function(q){return !has(q.n)}).map(function(q){return q.n});
+  cards($("revG"),true);
+  $("revS").textContent=m.length?("You have not answered card"+(m.length>1?"s ":" ")+m.join(", ")+"."):"You have answered all "+Q.length+" cards.";
+}
+$("sendBtn").addEventListener("click",function(){send(false)});
+$("retry").addEventListener("click",function(){send(false)});
+function autoSend(){finished=true;send(true)}
+
+function send(auto){
+  if(st.done){showDone();return}
+  if(sending)return;sending=true;
+  show("s-send");$("retry").style.display="none";
+  $("sendP").textContent=auto?"Time is up. Sending your answers…":"Please wait. Do not close this page.";
+  back();
+  var answers={};Q.forEach(function(q){answers[q.n]=(st.ans[q.n]||"").toString()});
+  answers._meta={away:away,awaySec:awaySec};
+  rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
+    sending=false;
+    if(r.ok){st.mark=r.mark;st.correct=r.correct;st.total=r.total}
+    if(r.ok||r.reason==="already_submitted"){finished=true;clearInterval(tick);st.done=true;save();showDone()}
+    else{$("sendP").textContent=(REASONS[r.reason]||"Error: "+r.reason)+" Press Try again.";$("retry").style.display="block"}
+  }).catch(function(){
+    sending=false;
+    $("sendP").textContent="No internet connection. Your answers are saved on this phone. Connect to the internet, then press Try again.";
+    $("retry").style.display="block";
+  });
+}
+function showDone(){
+  finished=true;if(tick)clearInterval(tick);$("top").style.display="none";
+  $("dN").textContent=(st.name||"")+" · "+(st.sid||"");
+  $("dS").textContent=st.mark!=null?(+st.mark+" / "+T.max_mark):"Received";
+  $("dC").textContent=st.correct!=null?(st.correct+" of "+st.total+" cards correct"):"";
+  show("s-done");
+}
+
+// every time the student leaves this page is counted and timed
+function gone(){if(!st||st.done||finished||leftAt)return;leftAt=Date.now();away++;st.away=away;save()}
+function back(){if(!leftAt)return;awaySec+=Math.round((Date.now()-leftAt)/1000);leftAt=0;if(st){st.away=away;st.awaySec=awaySec;save()}}
+document.addEventListener("visibilitychange",function(){document.hidden?gone():back()});
+window.addEventListener("blur",gone);window.addEventListener("focus",back);window.addEventListener("pagehide",gone);
+window.addEventListener("beforeunload",function(e){if(st&&!st.done&&!finished){e.preventDefault();e.returnValue=""}});
+["contextmenu","copy","cut"].forEach(function(v){document.addEventListener(v,function(e){e.preventDefault()})});
+})();
+</script>
+</body>
+</html>
