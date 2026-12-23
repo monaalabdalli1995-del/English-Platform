@@ -10,7 +10,7 @@
 <style>
 :root{--felt:#123c31;--felt2:#0c2b23;--card:#fffdf7;--ink:#1d2321;--mut:#5d6661;--line:#d8d3c4;--red:#a3212b;--blk:#1d2321;--gold:#d9b978;--pick:#123c31;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{font-family:var(--sans);color:var(--ink);background:var(--felt2);background:radial-gradient(130% 90% at 50% 20%,#1a5243 0,var(--felt) 45%,var(--felt2) 100%) fixed;line-height:1.5;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);color:var(--ink);background:var(--felt2);background:radial-gradient(130% 90% at 50% 20%,#1a5243 0,var(--felt) 45%,var(--felt2) 100%) fixed;line-height:1.5;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 button{font-family:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -48,7 +48,7 @@ button.big:disabled{background:#9aa9a2;cursor:default}
 .ix{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1;text-align:center;width:30px}
 .ix svg{display:block;width:15px;height:15px;margin:4px auto 0;fill:currentColor}
 .ix.lo{position:absolute;right:12px;bottom:13px;transform:rotate(180deg)}
-.sA{color:var(--red)}.sB{color:var(--blk)}
+.s1,.s3{color:var(--red)}.s2{color:var(--blk)}
 .hd{display:flex;align-items:flex-start;gap:10px}
 .hd p{margin:1px 0 0;font-size:14px;color:var(--mut);flex:1;text-align:right;line-height:1.35}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0 8px}
@@ -67,23 +67,27 @@ button.big:disabled{background:#9aa9a2;cursor:default}
 .nav button.pri{flex:1.6;background:var(--gold);border-color:var(--gold);color:#22190a}
 .nav button:disabled{opacity:.35;cursor:default}
 .hand{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:18px}
-.hand button{padding:0;height:36px;border-radius:5px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#cfe0d9;font-family:var(--serif);font-size:15px;font-weight:700}
-.hand button.a{background:var(--card);border-color:var(--card)}
-.hand button.a.sA{color:var(--red)}.hand button.a.sB{color:var(--blk)}
-.hand button.c{outline:2.5px solid var(--gold);outline-offset:1.5px}
-#revG{grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0 4px}
-#revG button{height:58px;font-size:20px;border:1.5px dashed #a49d88;color:var(--mut)}
-#revG button.a.sA{color:var(--red)}#revG button.a.sB{color:var(--blk)}
-#revG button.a{border:1.5px solid #b9b39f;background:#fff;box-shadow:0 2px 0 #cfc8b4}
+.hand i{display:flex;align-items:center;justify-content:center;font-style:normal;height:36px;border-radius:5px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#cfe0d9;font-family:var(--serif);font-size:15px;font-weight:700}
+.hand i.a{background:var(--card);border-color:var(--card)}
+.hand i.a.s1,.hand i.a.s3{color:var(--red)}.hand i.a.s2{color:var(--blk)}
+.hand i.c{outline:2.5px solid var(--gold);outline-offset:1.5px}
+
 .wait{text-align:center;padding:34px 20px}
 .mark{font-family:var(--serif);font-size:58px;font-weight:700;line-height:1.1;margin:12px 0 4px}
 .note{font-size:15px;color:var(--mut);margin:12px 0 0}
 @media (max-width:340px){.qt{font-size:21px}.opt{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.deal,.undo,.gap.in{animation:none}.opt{transition:none}}
+.hd p b{font-variant-numeric:tabular-nums;color:var(--ink)}.hd p b.low{color:var(--red)}
+#ctime{position:absolute;left:18px;right:18px;top:0;height:4px;overflow:hidden}#ctime i{display:block;height:100%;background:var(--gold);transform-origin:0 0}
+.face{background-size:250px 120px}
+.warn{color:var(--red);font-size:15px;font-weight:600;margin:12px 0 0}
+#cover{position:fixed;inset:0;z-index:50;background:var(--felt2);display:none;align-items:center;justify-content:center;padding:20px}
+#cover .sheet{max-width:420px;width:100%}
+@media print{body *{display:none!important}}
 </style>
 </head>
 <body class="notranslate">
-<div id="top"><div class="row"><span id="who" dir="auto"></span><span id="clock" aria-label="Time left">30:00</span></div><div id="bar"><i id="barI"></i></div></div>
+<div id="top"><div class="row"><span id="who" dir="auto"></span><span id="clock" aria-label="Time left">30:00</span></div></div>
 <main>
   <section id="s-start"><div class="sheet">
     <h1 id="title">Loading…</h1>
@@ -98,17 +102,9 @@ button.big:disabled{background:#9aa9a2;cursor:default}
 
   <section id="s-q" style="display:none">
     <div id="deck"><div class="under u2"></div><div class="under u1"></div><div id="flip"><div class="face" id="face"></div><div class="back" aria-hidden="true"><i></i></div></div></div>
-    <div class="nav"><button type="button" id="bk">Back</button><button type="button" class="pri" id="nx">Next card</button></div>
+    <div class="nav"><button type="button" class="pri" id="nx">Next card</button></div>
     <div class="hand" id="hand"></div>
   </section>
-
-  <section id="s-rev" style="display:none"><div class="sheet">
-    <h2>Before you send</h2>
-    <p class="sub" id="revS" style="margin:0"></p>
-    <div class="hand" id="revG"></div>
-    <p class="note">Tap a card to go back to it. After you send, you cannot change anything.</p>
-    <button class="big" id="sendBtn" style="background:#0f7a4a">Send to Dr. Mona</button>
-  </div></section>
 
   <section id="s-send" style="display:none"><div class="sheet wait"><h2>Sending your answers…</h2><p class="sub" id="sendP">Please wait. Do not close this page.</p><button class="big" id="retry" style="display:none">Try again</button></div></section>
 
@@ -118,6 +114,7 @@ button.big:disabled{background:#9aa9a2;cursor:default}
     <p class="note">Dr. Mona has received your answers. You can close this page.</p>
   </div></section>
 </main>
+<div id="cover" role="alertdialog"><div class="sheet"><h2 id="cvH"></h2><p class="sub" id="cvP"></p><button class="big" type="button" id="cvB">Continue</button></div></div>
 
 <script src="config.js"></script>
 <script>
@@ -128,9 +125,10 @@ var testId=new URLSearchParams(location.search).get("t")||"";
 var preview=/-preview$/.test(testId);
 var T=null,Q=[],st=null,finished=false,sending=false,tick=null,DUR=1800;
 var away=0,awaySec=0,leftAt=0,cur=0;
-var LS="ep_"+testId;
-var PIP={A:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 10 10 20 2 10z"/></svg>',
-         B:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C12 4 19 8 19 12.6a4.3 4.3 0 0 1-7.6 2.8C11.600 17.500 12.500 19 14 20H6c1.500-1 2.400-2.500 2.600-4.600A4.300 4.300 0 0 1 1 12.600C1 8 8 4 10 0z"/></svg>'};
+var LS="ep3_"+testId,CARD=90,GRACE=5,cardAt=0,drawn=0,hid=false,blank=false,seen="";
+var PIP={1:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 10 10 20 2 10z"/></svg>',
+         2:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C12 4 19 8 19 12.6a4.3 4.3 0 0 1-7.6 2.8C11.600 17.500 12.500 19 14 20H6c1.500-1 2.400-2.500 2.600-4.600A4.300 4.300 0 0 1 1 12.600C1 8 8 4 10 0z"/></svg>',
+         3:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 19C4 14 0 10.500 0 6a5 5 0 0 1 10-1.500A5 5 0 0 1 20 6c0 4.500-4 8-10 13z"/></svg>'};
 
 function rpc(fn,body){
   return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",
@@ -139,12 +137,12 @@ function rpc(fn,body){
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
-var SECTS=["s-start","s-q","s-rev","s-send","s-done"];
+var SECTS=["s-start","s-q","s-send","s-done"];
 function show(id){SECTS.forEach(function(s){$(s).style.display=s===id?"block":"none"});window.scrollTo(0,0)}
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 
-// each student sees the options in her or his own order; the order of the questions never changes
+// every student gets the cards and the options in a different order; the cards always go from Level 1 to Level 3
 function seedOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuf(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -165,13 +163,15 @@ fetch("tests/"+encodeURIComponent(testId.replace(/-preview$/,""))+".json",{cache
   $("meta").textContent=T.course+(preview?" · preview":"");
   $("opens").textContent=preview?"":T.opens;
   $("rules").innerHTML=
-    "<li>There are <b>"+T.count+" cards</b>. Each card has one question. The test is worth "+T.max_mark+" marks.</li>"+
-    "<li>You have <b>"+mins+" minutes</b> from the moment you press Start.</li>"+
-    "<li>Tap a word to put it in the sentence. You can change it, and you can go back to any card.</li>"+
+    "<li>There are <b>"+T.count+" cards</b> in three levels, from easy to difficult. The test is worth "+T.max_mark+" marks.</li>"+
+    "<li>You have <b>"+mins+" minutes</b>, and at most <b>"+CARD+" seconds for each card</b>.</li>"+
+    "<li>Tap a word to put it in the sentence. You can change it before you press Next card.</li>"+
+    "<li><b>You cannot go back</b> to a card after you leave it.</li>"+
     "<li>On three cards you type one word. Capital letters do not matter.</li>"+
-    "<li>Answer every card. A wrong answer does not lose marks.</li>"+
-    "<li><b>One attempt only.</b> Stay on this page: leaving it is recorded.</li>"+
-    "<li>At the end, press <b>Send to Dr. Mona</b>.</li>";
+    "<li>A wrong answer does not lose marks, so answer every card.</li>"+
+    "<li><b>Do not leave this page.</b> Every exit is recorded. If you are away for more than "+GRACE+" seconds, the card closes.</li>"+
+    "<li>Your name and student ID are printed on every card. Translation is blocked.</li>"+
+    "<li>Every student has a different order. <b>One attempt only.</b></li>";
   var prev=load();
   if(prev&&prev.done&&!preview){st=prev;showDone();return}
   if(prev&&prev.sid&&!prev.done){
@@ -189,16 +189,24 @@ $("sid").addEventListener("keydown",function(e){if(e.key==="Enter"&&!$("go").dis
 $("go").addEventListener("click",function(){
   var sid=$("sid").value.replace(/[^0-9]/g,""),R=null;
   $("go").disabled=true;$("err1").style.display="none";
-  rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
+  (preview?rpc("reset_preview",{p_test:testId}):Promise.resolve()).then(function(){
+    if(preview)try{localStorage.removeItem(LS)}catch(e){}
+    return rpc("start_test",{p_test:testId,p_student:sid})}).then(function(r){
     if(!r.ok){fail(REASONS[r.reason]||"Error. Try again.");return null}
     R=r;return rpc("get_questions",{p_test:testId,p_student:sid});
   }).then(function(g){
     if(!g)return;
     if(!g.ok){fail("The questions did not load. Press Start again.");return}
     var prev=load();
-    if(prev&&prev.sid===sid&&!prev.done){st=prev;away=st.away||0;awaySec=st.awaySec||0;cur=st.cur||0}else{st={sid:sid,ans:{}}}
+    if(prev&&prev.sid===sid&&!prev.done){st=prev;away=st.away||0;awaySec=st.awaySec||0;cur=st.cur||0}else{st={sid:sid,ans:{}};away=0;awaySec=0;cur=0}
     st.name=R.name;st.qs=Q=g.questions;st.startedAt=Date.now()-Math.round((R.elapsed||0)*1000);
+    if(st.leftAt){awaySec+=Math.round((Date.now()-st.leftAt)/1000);st.awaySec=awaySec;st.leftAt=0}
+    // cards already closed stay closed, on this phone or on another one
+    for(var k in g.answers)st.ans[k]=g.answers[k];
+    if((g.pos||0)>cur){cur=g.pos;st.cardAt=0}
     var rr=rng(seedOf(sid+testId.replace(/-preview$/,"")));st.order={};
+    var by={};Q.forEach(function(q){(by[q.lv]=by[q.lv]||[]).push(q)});
+    Q=[];Object.keys(by).sort().forEach(function(l){Q=Q.concat(shuf(by[l],rr))});st.qs=Q;
     Q.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuf(q.o,rr)});
     save();begin();
   }).catch(function(){fail("No internet connection. Check your connection and press Start again.")});
@@ -207,17 +215,27 @@ $("go").addEventListener("click",function(){
 function left(){return Math.max(0,DUR-Math.floor((Date.now()-st.startedAt)/1000))}
 function begin(){
   $("top").style.display="block";$("who").textContent=st.name||st.sid;
-  show("s-q");draw("deal");tick=setInterval(beat,500);beat();
+  if(cur>=Q.length){send(false);return}
+  mark();show("s-q");draw("deal");tick=setInterval(beat,250);beat();
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
 }
 function beat(){
   if(finished)return;var s=left();
   $("clock").textContent=Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60;
   if(s<=300)$("clock").className="low";
-  $("barI").style.width=(100-s/DUR*100)+"%";
-  if(s<=0){clearInterval(tick);autoSend()}
+  if(s<=0){clearInterval(tick);autoSend();return}
+  var c=Math.max(0,CARD-(Date.now()-cardAt)/1000),b=$("csec");
+  if(b){b.textContent=Math.ceil(c)+" s";b.className=c<=15?"low":"";$("cbar").style.transform="scaleX("+c/CARD+")"}
+  if(c<=0){close();return}
+  // a translator changes the text of the card: put the original back and record it
+  if(seen&&words()!==seen){count();draw();cover("Translation is not allowed","This attempt has been recorded. Turn off translation, then continue.")}
 }
-function suit(q){return q.part.indexOf("Part B")===0?"B":"A"}
+function words(){return $("face").querySelector(".mid").textContent}
+function mark(){
+  var t=esc((st.name||"")+"  "+st.sid),v="<svg xmlns='http://www.w3.org/2000/svg' width='250' height='120'><text x='125' y='66' text-anchor='middle' transform='rotate(-20 125 60)' font-family='sans-serif' font-size='14' fill='#123c31' fill-opacity='.13'>"+t+"</text></svg>";
+  $("face").style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(v)+'")';
+}
+function suit(q){return q.lv||1}
 function has(n){return (st.ans[n]||"").toString().trim()!==""}
 
 function sentence(q){
@@ -229,7 +247,7 @@ function sentence(q){
 }
 function draw(anim){
   var q=Q[cur],s=suit(q),f=$("face");f.innerHTML="";
-  var hd=el("div","hd");hd.appendChild(el("div","ix s"+s,q.n+PIP[s]));hd.appendChild(el("p",null,esc(q.part)));f.appendChild(hd);
+  var hd=el("div","hd");hd.appendChild(el("div","ix s"+s,(cur+1)+PIP[s]));hd.appendChild(el("p",null,"Level "+s+" of 3 · <b id='csec'></b>"));f.appendChild(el("div",null,"<i id='cbar'></i>")).id="ctime";f.appendChild(hd);
   var mid=el("div","mid");mid.appendChild(el("p","ins",esc(q.ins)));
   var qt=el("p","qt",sentence(q));mid.appendChild(qt);
   if(q.base)mid.appendChild(el("div","base",esc(q.base)));
@@ -237,7 +255,7 @@ function draw(anim){
     var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.setAttribute("autocapitalize","none");inp.setAttribute("autocorrect","off");
     inp.setAttribute("spellcheck","false");inp.setAttribute("aria-label","Your answer");inp.placeholder="Type one word";inp.maxLength=30;inp.value=st.ans[q.n]||"";
     ["paste","drop"].forEach(function(v){inp.addEventListener(v,function(e){e.preventDefault()})});
-    inp.addEventListener("input",function(){st.ans[q.n]=inp.value;save();qt.innerHTML=sentence(q);hand()});
+    inp.addEventListener("input",function(){st.ans[q.n]=inp.value;save();qt.innerHTML=sentence(q);seen=words();blank=false;label();hand()});
     inp.addEventListener("keydown",function(e){if(e.key==="Enter"){inp.blur();next()}});
     mid.appendChild(inp);
   }else{
@@ -246,50 +264,53 @@ function draw(anim){
       var b=el("button","opt"+(st.ans[q.n]===w?" on":""),esc(w));b.type="button";b.setAttribute("aria-pressed",st.ans[q.n]===w);
       b.addEventListener("click",function(){
         st.ans[q.n]=w;save();qt.innerHTML=sentence(q);
-        [].forEach.call(box.children,function(c){c.className="opt"+(c===b?" on":"");c.setAttribute("aria-pressed",c===b)});hand();
+        [].forEach.call(box.children,function(c){c.className="opt"+(c===b?" on":"");c.setAttribute("aria-pressed",c===b)});seen=words();blank=false;label();hand();
       });
       box.appendChild(b);
     });
     mid.appendChild(box);
   }
-  f.appendChild(mid);f.appendChild(el("div","ix lo s"+s,q.n+PIP[s]));
+  f.appendChild(mid);f.appendChild(el("div","ix lo s"+s,(cur+1)+PIP[s]));
   var rest=Q.length-cur;$("deck").className=rest<=1?"l1":rest===2?"l2":"";
-  $("bk").disabled=cur===0;$("nx").textContent=cur===Q.length-1?"Check and send":"Next card";
+  seen=words();blank=false;label();
+  drawn=Date.now();
+  if(!st.cardAt||st.cardNo!==cur){st.cardAt=Date.now();st.cardNo=cur}cardAt=st.cardAt;
   var fl=$("flip");fl.className="";if(anim){void fl.offsetWidth;fl.className=anim}
   hand();window.scrollTo(0,0);st.cur=cur;save();
 }
-function cards(box,onlyMark){
-  box.innerHTML="";
-  Q.forEach(function(q,i){
-    var h=has(q.n),b=el("button",(h?"a s"+suit(q):"")+(!onlyMark&&i===cur?" c":""),String(q.n));b.type="button";
-    b.setAttribute("aria-label","Card "+q.n+(h?", answered":", not answered"));
-    b.addEventListener("click",function(){var d=i<cur?"undo":"deal";cur=i;show("s-q");draw(d)});
-    box.appendChild(b);
-  });
+function hand(){
+  var h=$("hand");h.innerHTML="";
+  Q.forEach(function(q,i){h.appendChild(el("i",(i<cur?"a s"+suit(q):"")+(i===cur?" c":""),String(i+1)))});
 }
-function hand(){cards($("hand"))}
-function next(){if(cur===Q.length-1){show("s-rev");review()}else{cur++;draw("deal")}}
+function label(){
+  var last=cur===Q.length-1,n=$("nx"),w=$("wn");
+  n.textContent=blank?(last?"Send without an answer":"Leave this card empty"):last?"Send to Dr. Mona":"Next card";
+  n.style.cssText=last?"background:#0f7a4a;border-color:#0f7a4a;color:#fff":"";
+  if(w)w.remove();
+  if(blank)$("face").querySelector(".mid").insertAdjacentHTML("afterend","<p class='warn' id='wn'>You have not answered. You cannot come back to this card.</p>");
+}
+function next(){if(Date.now()-drawn<450)return;if(!has(Q[cur].n)&&!blank){blank=true;label();return}close()}
+// a card that is closed is saved on the server and cannot be opened again
+function close(){
+  cur++;st.cur=cur;st.cardAt=0;save();
+  var a={};Q.slice(0,cur).forEach(function(q){a[q.n]=(st.ans[q.n]||"").toString()});
+  if(cur>=Q.length){send(false);return}
+  rpc("save_cards",{p_test:testId,p_student:st.sid,p_pos:cur,p_answers:a}).catch(function(){});
+  draw("deal");
+}
 $("nx").addEventListener("click",next);
-$("bk").addEventListener("click",function(){if(cur>0){cur--;draw("undo")}});
-
-function review(){
-  var m=Q.filter(function(q){return !has(q.n)}).map(function(q){return q.n});
-  cards($("revG"),true);
-  $("revS").textContent=m.length?("You have not answered card"+(m.length>1?"s ":" ")+m.join(", ")+"."):"You have answered all "+Q.length+" cards.";
-}
-$("sendBtn").addEventListener("click",function(){send(false)});
 $("retry").addEventListener("click",function(){send(false)});
 function autoSend(){finished=true;send(true)}
 
 function send(auto){
   if(st.done){showDone();return}
-  if(sending)return;sending=true;
+  if(sending)return;sending=true;finished=true;clearInterval(tick);$("cover").style.display="none";
   show("s-send");$("retry").style.display="none";
   $("sendP").textContent=auto?"Time is up. Sending your answers…":"Please wait. Do not close this page.";
   back();
   var answers={};Q.forEach(function(q){answers[q.n]=(st.ans[q.n]||"").toString()});
   answers._meta={away:away,awaySec:awaySec};
-  rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
+  rpc("submit_cards",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
     sending=false;
     if(r.ok){st.mark=r.mark;st.correct=r.correct;st.total=r.total}
     if(r.ok||r.reason==="already_submitted"){finished=true;clearInterval(tick);st.done=true;save();showDone()}
@@ -308,13 +329,24 @@ function showDone(){
   show("s-done");
 }
 
-// every time the student leaves this page is counted and timed
-function gone(){if(!st||st.done||finished||leftAt)return;leftAt=Date.now();away++;st.away=away;save()}
-function back(){if(!leftAt)return;awaySec+=Math.round((Date.now()-leftAt)/1000);leftAt=0;if(st){st.away=away;st.awaySec=awaySec;save()}}
+// every time the student leaves this page is counted and timed; the card is covered meanwhile
+function live(){return st&&Q.length&&!st.done&&!finished&&$("s-q").style.display==="block"}
+function count(){away++;st.away=away;save()}
+function cover(h,p){$("cvH").textContent=h;$("cvP").textContent=p;$("cover").style.display="flex"}
+function gone(){if(document.hidden)hid=true;if(!live()||leftAt)return;leftAt=st.leftAt=Date.now();count();cover("You left the test page","This is recorded. Return to the test.")}
+function back(){
+  if(!leftAt)return;var s=Math.round((Date.now()-leftAt)/1000),h=hid;leftAt=0;hid=false;if(!st)return;
+  awaySec+=s;st.leftAt=0;st.awaySec=awaySec;save();if(!live())return;
+  var shut=h&&s>=GRACE;if(shut)close();if(finished)return;
+  cover("You left the test page","This is recorded: "+away+(away===1?" exit":" exits")+", "+awaySec+" seconds."+(shut?" The card you left is closed.":""));
+}
+$("cvB").addEventListener("click",function(){back();$("cover").style.display="none"});
 document.addEventListener("visibilitychange",function(){document.hidden?gone():back()});
 window.addEventListener("blur",gone);window.addEventListener("focus",back);window.addEventListener("pagehide",gone);
+document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"&&live()){count();cover("Screenshots are not allowed","This attempt has been recorded.");try{navigator.clipboard.writeText("")}catch(x){}}});
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&/^[acpsux]$/i.test(e.key))e.preventDefault()});
 window.addEventListener("beforeunload",function(e){if(st&&!st.done&&!finished){e.preventDefault();e.returnValue=""}});
-["contextmenu","copy","cut"].forEach(function(v){document.addEventListener(v,function(e){e.preventDefault()})});
+["contextmenu","copy","cut","dragstart"].forEach(function(v){document.addEventListener(v,function(e){e.preventDefault()})});
 })();
 </script>
 </body>
