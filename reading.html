@@ -170,6 +170,22 @@ $("go").addEventListener("click",function(){
     if(!st.order||!Object.keys(st.order).length){
       var rr=rng(seedOf(sid));st.order={};
       T.questions.forEach(function(q){if(q.t==="mc"&&q.shuffle)st.order[q.n]=shuf(q.o,rr)});
+      // each student sees the same list of headings/endings under DIFFERENT
+      // letters, so "14 = iii" means nothing to anyone else
+      st.bank={};
+      ["headings","endings"].forEach(function(bn){
+        if(!T[bn])return;
+        var labels=T[bn].map(function(x){return x[0]});
+        var texts=shuf(T[bn].map(function(x){return x[1]}),rr);
+        var realOf={}, shown=[];
+        texts.forEach(function(tx,i){
+          var orig=null;
+          T[bn].forEach(function(y){if(y[1]===tx&&orig===null)orig=y[0]});
+          realOf[labels[i]]=orig;
+          shown.push([labels[i],tx]);
+        });
+        st.bank[bn]={shown:shown,realOf:realOf};
+      });
     }
     save();begin();
   }).catch(function(){var e=$("err1");e.textContent="No internet connection. Check your connection and tap again.";e.style.display="block";$("go").disabled=false});
@@ -204,6 +220,14 @@ function go(id){
 (function(){var bs=$("tabs").getElementsByTagName("button");
  for(var i=0;i<bs.length;i++)(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})})(bs[i])})();
 
+function bankList(bn){
+  return (st && st.bank && st.bank[bn] && st.bank[bn].shown) ? st.bank[bn].shown : (T[bn]||[]);
+}
+function realLabel(bn,shownLabel){
+  if(st && st.bank && st.bank[bn] && st.bank[bn].realOf && st.bank[bn].realOf[shownLabel])
+    return st.bank[bn].realOf[shownLabel];
+  return shownLabel;
+}
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 
 function render(pn){
@@ -228,7 +252,7 @@ function render(pn){
     if(bankName){
       var bk=el("div","bank");
       bk.appendChild(el("div",null,"<b></b><i>"+(bankName==="headings"?"List of Headings":"List of Endings")+"</i>"));
-      T[bankName].forEach(function(x){bk.appendChild(el("div",null,"<b>"+x[0]+"</b> "+x[1]))});
+      bankList(bankName).forEach(function(x){bk.appendChild(el("div",null,"<b>"+x[0]+"</b> "+x[1]))});
       sec.appendChild(bk);
     }
     T.questions.filter(function(q){return q.n>=S.from&&q.n<=S.to}).forEach(function(q){
@@ -258,7 +282,7 @@ function qnode(q,bankName){
   }else if(q.t==="bank"){
     var sel=document.createElement("select");
     sel.appendChild(new Option("— choose —",""));
-    T[q.bank].forEach(function(x){
+    bankList(q.bank).forEach(function(x){
       var o=new Option(x[0]+"  "+(x[1].length>58?x[1].slice(0,56)+"…":x[1]),x[0]);
       sel.appendChild(o);
     });
@@ -304,7 +328,11 @@ function send(auto){
   show("s-send");$("retry").style.display="none";
   $("sendP").textContent=auto?"Time is up. Sending your answers…":"Please wait. Do not close this page.";
   back();
-  var answers={};T.questions.forEach(function(q){answers[q.n]=(st.ans[q.n]||"").toString()});
+  var answers={};T.questions.forEach(function(q){
+    var v=(st.ans[q.n]||"").toString();
+    if(q.t==="bank"&&v)v=realLabel(q.bank,v);
+    answers[q.n]=v;
+  });
   answers._meta={away:away,awaySec:awaySec};
   rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
     if(r.ok){finished=true;clearInterval(tick);st.done=true;st.mark=r.mark;st.correct=r.correct;st.total=r.total;save();showDone()}
