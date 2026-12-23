@@ -125,7 +125,7 @@ var testId=new URLSearchParams(location.search).get("t")||"";
 var preview=/-preview$/.test(testId);
 var T=null,Q=[],st=null,finished=false,sending=false,tick=null,DUR=1800;
 var away=0,awaySec=0,leftAt=0,cur=0;
-var LS="ep3_"+testId,CARD=90,GRACE=5,cardAt=0,drawn=0,hid=false,blank=false,seen="";
+var LS="ep3_"+testId,CARD=90,TYPED=150,GRACE=5,cardAt=0,drawn=0,hid=false,blank=false,seen="";
 var PIP={1:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 10 10 20 2 10z"/></svg>',
          2:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C12 4 19 8 19 12.6a4.3 4.3 0 0 1-7.6 2.8C11.600 17.500 12.500 19 14 20H6c1.500-1 2.400-2.500 2.600-4.600A4.300 4.300 0 0 1 1 12.600C1 8 8 4 10 0z"/></svg>',
          3:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 19C4 14 0 10.500 0 6a5 5 0 0 1 10-1.500A5 5 0 0 1 20 6c0 4.500-4 8-10 13z"/></svg>'};
@@ -167,7 +167,7 @@ fetch("tests/"+encodeURIComponent(testId.replace(/-preview$/,""))+".json",{cache
     "<li>You have <b>"+mins+" minutes</b>, and at most <b>"+CARD+" seconds for each card</b>.</li>"+
     "<li>Tap a word to put it in the sentence. You can change it before you press Next card.</li>"+
     "<li><b>You cannot go back</b> to a card after you leave it.</li>"+
-    "<li>On three cards you type one word. Capital letters do not matter.</li>"+
+    "<li>On three cards you type one word. These cards have <b>"+TYPED+" seconds</b>. Capital letters do not matter.</li>"+
     "<li>A wrong answer does not lose marks, so answer every card.</li>"+
     "<li><b>Do not leave this page.</b> Every exit is recorded. If you are away for more than "+GRACE+" seconds, the card closes.</li>"+
     "<li>Your name and student ID are printed on every card. Translation is blocked.</li>"+
@@ -224,8 +224,8 @@ function beat(){
   $("clock").textContent=Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60;
   if(s<=300)$("clock").className="low";
   if(s<=0){clearInterval(tick);autoSend();return}
-  var c=Math.max(0,CARD-(Date.now()-cardAt)/1000),b=$("csec");
-  if(b){b.textContent=Math.ceil(c)+" s";b.className=c<=15?"low":"";$("cbar").style.transform="scaleX("+c/CARD+")"}
+  var lim=Q[cur].t==="text"?TYPED:CARD,c=Math.max(0,lim-(Date.now()-cardAt)/1000),b=$("csec");
+  if(b){b.textContent=Math.ceil(c)+" s";b.className=c<=15?"low":"";$("cbar").style.transform="scaleX("+c/lim+")"}
   if(c<=0){close();return}
   // a translator changes the text of the card: put the original back and record it
   if(seen&&words()!==seen){count();draw();cover("Translation is not allowed","This attempt has been recorded. Turn off translation, then continue.")}
