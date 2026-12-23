@@ -200,7 +200,8 @@ $("go").addEventListener("click",function(){
     var prev=load();
     if(prev&&prev.sid===sid&&!prev.done){st=prev;away=st.away||0;awaySec=st.awaySec||0;cur=st.cur||0}else{st={sid:sid,ans:{}};away=0;awaySec=0;cur=0}
     st.name=R.name;st.qs=Q=g.questions;st.startedAt=Date.now()-Math.round((R.elapsed||0)*1000);
-    if(st.leftAt){awaySec+=Math.round((Date.now()-st.leftAt)/1000);st.awaySec=awaySec;st.leftAt=0}
+    if(st.leftAt){var gap=Math.round((Date.now()-st.leftAt)/1000);awaySec+=gap;st.awaySec=awaySec;st.leftAt=0;if(st.log&&st.log.length)st.log[st.log.length-1].s=gap}
+    logs();
     // cards already closed stay closed, on this phone or on another one
     for(var k in g.answers)st.ans[k]=g.answers[k];
     if((g.pos||0)>cur){cur=g.pos;st.cardAt=0}
@@ -228,7 +229,7 @@ function beat(){
   if(b){b.textContent=Math.ceil(c)+" s";b.className=c<=15?"low":"";$("cbar").style.transform="scaleX("+c/lim+")"}
   if(c<=0){close();return}
   // a translator changes the text of the card: put the original back and record it
-  if(seen&&words()!==seen){count();draw();cover("Translation is not allowed","This attempt has been recorded. Turn off translation, then continue.")}
+  if(seen&&words()!==seen){count("translate");draw();cover("Translation is not allowed","This attempt has been recorded. Turn off translation, then continue.")}
 }
 function words(){return $("face").querySelector(".mid").textContent}
 function mark(){
@@ -296,6 +297,7 @@ function close(){
   var a={};Q.slice(0,cur).forEach(function(q){a[q.n]=(st.ans[q.n]||"").toString()});
   if(cur>=Q.length){send(false);return}
   rpc("save_cards",{p_test:testId,p_student:st.sid,p_pos:cur,p_answers:a}).catch(function(){});
+  if(st.log&&st.log.length)logs();
   draw("deal");
 }
 $("nx").addEventListener("click",next);
@@ -331,19 +333,30 @@ function showDone(){
 
 // every time the student leaves this page is counted and timed; the card is covered meanwhile
 function live(){return st&&Q.length&&!st.done&&!finished&&$("s-q").style.display==="block"}
-function count(){away++;st.away=away;save()}
+// each exit is stored with the card, the question, the moment it began and its length
+function logs(){
+  if(!st.log||!st.log.length)return;
+  try{fetch(APP.SUPABASE_URL+"/rest/v1/rpc/log_exits",{method:"POST",keepalive:true,headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({p_test:testId,p_student:st.sid,p_events:st.log})}).catch(function(){})}catch(e){}
+}
+function count(kind){
+  away++;st.away=away;(st.log=st.log||[]);
+  if(st.log.length<200)st.log.push({k:kind,c:cur+1,n:Q[cur]?Q[cur].n:null,at:Math.round((Date.now()-st.startedAt)/1000),s:kind==="left"?null:0});
+  save();logs();
+}
 function cover(h,p){$("cvH").textContent=h;$("cvP").textContent=p;$("cover").style.display="flex"}
-function gone(){if(document.hidden)hid=true;if(!live()||leftAt)return;leftAt=st.leftAt=Date.now();count();cover("You left the test page","This is recorded. Return to the test.")}
+function gone(){if(document.hidden)hid=true;if(!live()||leftAt)return;leftAt=st.leftAt=Date.now();count("left");cover("You left the test page","This is recorded. Return to the test.")}
 function back(){
   if(!leftAt)return;var s=Math.round((Date.now()-leftAt)/1000),h=hid;leftAt=0;hid=false;if(!st)return;
-  awaySec+=s;st.leftAt=0;st.awaySec=awaySec;save();if(!live())return;
+  awaySec+=s;st.leftAt=0;st.awaySec=awaySec;
+  if(st.log&&st.log.length)st.log[st.log.length-1].s=s;save();logs();if(!live())return;
   var shut=h&&s>=GRACE;if(shut)close();if(finished)return;
   cover("You left the test page","This is recorded: "+away+(away===1?" exit":" exits")+", "+awaySec+" seconds."+(shut?" The card you left is closed.":""));
 }
 $("cvB").addEventListener("click",function(){back();$("cover").style.display="none"});
 document.addEventListener("visibilitychange",function(){document.hidden?gone():back()});
 window.addEventListener("blur",gone);window.addEventListener("focus",back);window.addEventListener("pagehide",gone);
-document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"&&live()){count();cover("Screenshots are not allowed","This attempt has been recorded.");try{navigator.clipboard.writeText("")}catch(x){}}});
+document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"&&live()){count("screenshot");cover("Screenshots are not allowed","This attempt has been recorded.");try{navigator.clipboard.writeText("")}catch(x){}}});
 document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&/^[acpsux]$/i.test(e.key))e.preventDefault()});
 window.addEventListener("beforeunload",function(e){if(st&&!st.done&&!finished){e.preventDefault();e.returnValue=""}});
 ["contextmenu","copy","cut","dragstart"].forEach(function(v){document.addEventListener(v,function(e){e.preventDefault()})});

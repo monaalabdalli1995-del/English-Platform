@@ -98,6 +98,16 @@ function awayCell(s){
   }
   return head;
 }
+// card tests: one line for each exit, with clock time, length, card and question
+var KIND={left:"left the page",translate:"tried to translate",screenshot:"pressed the screenshot key"};
+function exitLines(L,Q){
+  if(!L||!L.length)return "";
+  return "<div style='font-size:13px;margin-top:5px;line-height:1.5;text-align:left'>"+L.map(function(e){
+    var q=(Q||[]).filter(function(x){return x.n===e.question})[0];
+    return "<div style='margin-bottom:5px'><b>"+new Date(e.left_at).toLocaleTimeString("en-GB",{timeZone:"Africa/Tripoli"})+"</b> &middot; "+(KIND[e.kind]||esc(e.kind))+
+      (e.kind==="left"?" &middot; <b style='color:#b42318'>"+(e.seconds==null?"did not return":dur(e.seconds))+"</b>":"")+" &middot; card "+esc(e.card)+
+      (q?"<br><span style='color:#555'>"+esc(q.q.replace(/\*/g,""))+(q.base?" ("+esc(q.base)+")":"")+"</span>":"")+"</div>"}).join("")+"</div>";
+}
 async function showTest(t){
   curTest=t;$("detail").style.display="block";$("dTitle").textContent=t.title;
   var [{data:subs},{data:studs},{data:atts}]=await Promise.all([
@@ -105,12 +115,17 @@ async function showTest(t){
     sb.from("students").select("*").eq("course_id",t.course_id).order("grp").order("full_name"),
     sb.from("attempts").select("*").eq("test_id",t.id)]);
   subs=subs||[];studs=studs||[];atts=atts||[];lastRows=subs;
+  var X={},QS=[];
+  if(t.player==="vocab.html"){
+    var ex=await sb.from("exit_log").select("*").eq("test_id",t.id).order("seq"),qq=await sb.from("tests").select("questions").eq("id",t.id).single();
+    (ex.data||[]).forEach(function(e){(X[e.student_id]=X[e.student_id]||[]).push(e)});QS=(qq.data&&qq.data.questions)||[];
+  }
   var done={};subs.forEach(function(s){done[s.student_id]=1});var st={};atts.forEach(function(a){st[a.student_id]=a.started_at});
   var tb=$("tSubs").tBodies[0];tb.innerHTML="";
-  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+awayCell(s)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>")});
+  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+awayCell(s)+exitLines(X[s.student_id],QS)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>")});
   var miss=studs.filter(function(s){return !done[s.student_id]});
   var mb=$("tMiss").tBodies[0];mb.innerHTML="";
-  miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted":"Not started")+"</td></tr>")});
+  miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted":"Not started")+exitLines(X[s.student_id],QS)+"</td></tr>")});
   var avg=subs.length?(subs.reduce(function(a,s){return a+Number(s.mark)},0)/subs.length).toFixed(2):"–";
   $("dStats").textContent=subs.length+" of "+studs.length+" students submitted · average mark "+avg+" / "+(t.max_mark||5);
   $("detail").scrollIntoView({behavior:"smooth"});
