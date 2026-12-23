@@ -114,7 +114,7 @@ select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line
 var $=function(i){return document.getElementById(i)};
 var testId=new URLSearchParams(location.search).get("t")||"";
 var T=null, st=null, finished=false, tick=null, DUR=3600;
-var away=0, awaySec=0, leftAt=0;
+var away=0, awaySec=0, leftAt=0, leftQ=0, awayLog=[];
 var LS="ep_"+testId;
 
 function rpc(fn,body){
@@ -168,7 +168,7 @@ $("go").addEventListener("click",function(){
   rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
     if(!r.ok){var e=$("err1");e.textContent=REASONS[r.reason]||"Error. Try again.";e.style.display="block";$("go").disabled=false;return}
     var prev=load();
-    if(prev&&prev.sid===sid){st=prev;away=st.away||0;awaySec=st.awaySec||0}else{st={sid:sid,ans:{},order:{}}}
+    if(prev&&prev.sid===sid){st=prev;away=st.away||0;awaySec=st.awaySec||0;awayLog=st.awayLog||[]}else{st={sid:sid,ans:{},order:{}}}
     st.name=r.name;st.grp=r.grp;
     st.startedAt=Date.now()-Math.round((r.elapsed||0)*1000);
     if(!st.order||!Object.keys(st.order).length){
@@ -337,7 +337,7 @@ function send(auto){
     if(q.t==="bank"&&v)v=realLabel(q.bank,v);
     answers[q.n]=v;
   });
-  answers._meta={away:away,awaySec:awaySec};
+  answers._meta={away:away,awaySec:awaySec,log:awayLog};
   rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
     if(r.ok){finished=true;clearInterval(tick);st.done=true;st.mark=r.mark;st.correct=r.correct;st.total=r.total;save();showDone()}
     else if(r.reason==="already_submitted"){finished=true;st.done=true;save();showDone()}
@@ -358,10 +358,30 @@ function showDone(){
   show("s-done");
 }
 
+// which question is in the middle of the screen right now
+function currentQ(){
+  var best=0, bestD=1e9, mid=window.innerHeight/2;
+  var nodes=document.querySelectorAll(".q");
+  for(var i=0;i<nodes.length;i++){
+    var r=nodes[i].getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight) continue;
+    var d=Math.abs((r.top+r.bottom)/2-mid);
+    if(d<bestD){bestD=d;best=parseInt(nodes[i].id.slice(1),10)||0}
+  }
+  return best;
+}
+function elapsedMin(){return Math.round((Date.now()-st.startedAt)/60000)}
+
 // record every time the student leaves this page
-function gone(){ if(!st||st.done||finished||leftAt)return; leftAt=Date.now(); away++; }
-function back(){ if(!leftAt)return; awaySec+=Math.round((Date.now()-leftAt)/1000); leftAt=0;
-  if(st){st.away=away;st.awaySec=awaySec;save()} }
+function gone(){ if(!st||st.done||finished||leftAt)return;
+  leftAt=Date.now(); away++; leftQ=currentQ(); }
+function back(){ if(!leftAt)return;
+  var secs=Math.round((Date.now()-leftAt)/1000);
+  awaySec+=secs;
+  awayLog.push({q:leftQ, min:elapsedMin(), sec:secs});
+  if(awayLog.length>60)awayLog.shift();
+  leftAt=0;
+  if(st){st.away=away;st.awaySec=awaySec;st.awayLog=awayLog;save()} }
 document.addEventListener("visibilitychange",function(){document.hidden?gone():back()});
 window.addEventListener("blur",gone);
 window.addEventListener("focus",back);

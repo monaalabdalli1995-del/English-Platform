@@ -84,10 +84,19 @@ async function loadTests(){
   });
 }
 
+function dur(x){var m=Math.floor(x/60),ss=x%60;return m?(m+"m "+ss+"s"):(ss+"s")}
 function awayCell(s){
   if(s.away_count==null)return "–";
   if(s.away_count===0)return "<span style='color:#0f7a4a'>stayed</span>";
-  return "<span style='color:#b42318;font-weight:700'>left "+s.away_count+"\u00d7 ("+(s.away_seconds||0)+"s)</span>";
+  var head="<span style='color:#b42318;font-weight:700'>left "+s.away_count+"\u00d7 ("+dur(s.away_seconds||0)+")</span>";
+  var L=s.away_log;
+  if(L&&L.length){
+    var parts=L.map(function(e){
+      return "Q"+(e.q||"?")+" &middot; "+dur(e.sec||0)+" <span style='color:#888'>(at "+(e.min||0)+" min)</span>";
+    });
+    head+="<div style='font-size:12px;color:#b42318;margin-top:3px;line-height:1.5'>"+parts.join("<br>")+"</div>";
+  }
+  return head;
 }
 async function showTest(t){
   curTest=t;$("detail").style.display="block";$("dTitle").textContent=t.title;
