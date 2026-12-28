@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Online Examination</title>
 <style>
@@ -38,7 +39,7 @@ button.big{width:100%;margin-top:14px;font-size:17px;font-weight:700;padding:13p
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
-<body>
+<body translate="no" class="notranslate">
 <div id="top"><div class="row"><span id="who"></span><span>⏱ <span id="timer">--:--</span></span></div></div>
 <main>
   <section id="s-start"><div class="card">
@@ -50,6 +51,7 @@ button.big{width:100%;margin-top:14px;font-size:17px;font-weight:700;padding:13p
       <li><b>Do not leave this page.</b> If you switch to another app, another tab or the home screen, the question on your screen is <b>locked and scores zero</b>, and your teacher sees which question and for how long.</li>
       <li>After <b>3 exits</b>, the exam ends and your answers are sent automatically.</li>
       <li>Copying, pasting and screenshots of the questions are not allowed.</li>
+      <li><b>Translating the page is cheating.</b> If the page is translated, the exam ends immediately.</li>
       <li>When the time ends, your answers are sent automatically.</li>
     </ul>
     <label class="f" for="nm">Full name</label>
@@ -214,6 +216,18 @@ function logExits(){
   var ev=st.events.filter(function(e){return e.type==="left"}).map(function(e){return {k:"left",n:e.shown,at:e.at,s:Math.round(e.away)}});
   try{fetch(APP.SUPABASE_URL+"/rest/v1/rpc/log_exits",{method:"POST",keepalive:true,headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_test:testId,p_student:st.sid,p_events:ev})}).catch(function(){})}catch(e){}
 }
+// ---------- translation = cheating ----------
+var trDone=false;
+function checkTr(){
+  if(!running)return;var h=document.documentElement;
+  var bad=/translated/.test(h.className)||(h.lang&&h.lang.slice(0,2)!=="en")||document.querySelector("font[style*='vertical-align'],.goog-te-banner-frame,#goog-gt-tt,[_msttexthash],[_mstmutation]");
+  if(!bad||trDone)return;trDone=true;
+  var q=st.order[cur];st.exits=Math.max(st.exits,2)+1;if(q!=="W")st.zero[q]=1;
+  st.events.push({type:"left",q:q==="W"?"W":String(q),shown:cur+1,at:Math.round(T.minutes*60-(st.deadline-Date.now())/1000),away:99,why:"translate"});
+  save();logExits();finish("translate");
+}
+new MutationObserver(checkTr).observe(document.documentElement,{attributes:true,attributeFilter:["class","lang"],subtree:false});
+new MutationObserver(checkTr).observe(document.body,{childList:true,subtree:true});
 // ---------- finish ----------
 function finish(why){
   if(finished)return;finished=true;running=false;clearInterval(tick);
