@@ -1,0 +1,370 @@
+{
+ "id": "alh-e2-midterm-makeup",
+ "title": "English 2 – Midterm Examination (Make-up)",
+ "course": "English 2",
+ "minutes": 60,
+ "sections": {
+  "V": "Section 1 · Vocabulary",
+  "G": "Section 2 · Grammar",
+  "R": "Section 3 · Reading",
+  "W": "Section 4 · Writing (bonus)"
+ },
+ "passage": {
+  "title": "Better Wi-Fi for a Small Hotel",
+  "p": [
+   "Nadia Omar manages a small hotel in Zuwara. The hotel has twenty rooms and a café on the ground floor. Last summer, many guests complained about the Wi-Fi. The connection was very slow in the evening, and some guests could not join their video meetings.",
+   "Nadia called her ISP. A technician came the next morning and checked the network. He said that the hotel had only one wireless router for the whole building, and the bandwidth was too small for forty guests. He installed three new routers, one on every floor, and Nadia upgraded to a faster broadband package.",
+   "The new package costs more money, but Nadia thinks it is worth it. Now guests can watch videos and make calls in their rooms without problems. Next month, she will open a hotspot in the café for visitors. “Good Wi-Fi is now as important as a clean room,” she says."
+  ]
+ },
+ "writing": {
+  "q": "An email to the Help Desk about a problem",
+  "task": "Your Internet or your laptop is not working. Write an email to the Help Desk. Say who you are and what the problem is, when it started and what you did, and ask for help. Write 60–80 words."
+ },
+ "items": [
+  {
+   "n": 1,
+   "sec": "V",
+   "t": "mc",
+   "q": "The fastest and most powerful type of computer.",
+   "o": [
+    "supercomputer",
+    "mainframe",
+    "desktop computer",
+    "handheld PC"
+   ]
+  },
+  {
+   "n": 2,
+   "sec": "V",
+   "t": "mc",
+   "q": "A public place where you can use Wi-Fi.",
+   "o": [
+    "hotspot",
+    "ISP",
+    "bandwidth",
+    "server"
+   ]
+  },
+  {
+   "n": 3,
+   "sec": "V",
+   "t": "mc",
+   "q": "My laptop has 8 ____ of RAM.",
+   "o": [
+    "gigabytes",
+    "hotspots",
+    "servers",
+    "modems"
+   ]
+  },
+  {
+   "n": 4,
+   "sec": "V",
+   "t": "mc",
+   "q": "You can carry a ____ and use it on the bus.",
+   "o": [
+    "laptop",
+    "mainframe",
+    "server",
+    "supercomputer"
+   ]
+  },
+  {
+   "n": 5,
+   "sec": "V",
+   "t": "mc",
+   "q": "The amount of data that a connection can carry in one second.",
+   "o": [
+    "bandwidth",
+    "broadband",
+    "byte",
+    "hotspot"
+   ]
+  },
+  {
+   "n": 6,
+   "sec": "V",
+   "t": "mc",
+   "q": "Space on the hard drive that the computer uses when RAM is full.",
+   "o": [
+    "virtual memory",
+    "motherboard",
+    "bandwidth",
+    "broadband"
+   ]
+  },
+  {
+   "n": 7,
+   "sec": "V",
+   "t": "mc",
+   "q": "The memory module fits on the ____.",
+   "o": [
+    "motherboard",
+    "hotspot",
+    "ISP",
+    "modem"
+   ]
+  },
+  {
+   "n": 8,
+   "sec": "V",
+   "t": "mc",
+   "q": "____ is a fast Internet connection that can carry a lot of data.",
+   "o": [
+    "Broadband",
+    "A modem",
+    "A byte",
+    "A PDA"
+   ]
+  },
+  {
+   "n": 9,
+   "sec": "V",
+   "t": "mc",
+   "q": "Which word is an adjective?",
+   "o": [
+    "new",
+    "install",
+    "quickly",
+    "network"
+   ]
+  },
+  {
+   "n": 10,
+   "sec": "V",
+   "t": "mc",
+   "q": "Which word is a preposition?",
+   "o": [
+    "next to",
+    "and",
+    "quickly",
+    "they"
+   ]
+  },
+  {
+   "n": 11,
+   "sec": "G",
+   "t": "mc",
+   "q": "My brother ____ in a bank.",
+   "o": [
+    "works",
+    "work",
+    "working",
+    "are work"
+   ]
+  },
+  {
+   "n": 12,
+   "sec": "G",
+   "t": "mc",
+   "q": "Yesterday I ____ my router twice.",
+   "o": [
+    "restarted",
+    "restart",
+    "restarts",
+    "am restarting"
+   ]
+  },
+  {
+   "n": 13,
+   "sec": "G",
+   "t": "mc",
+   "q": "A technician ____ you tomorrow.",
+   "o": [
+    "will visit",
+    "visits",
+    "visited",
+    "is visit"
+   ]
+  },
+  {
+   "n": 14,
+   "sec": "G",
+   "t": "mc",
+   "q": "____ your laptop have a webcam?",
+   "o": [
+    "Does",
+    "Do",
+    "Is",
+    "Are"
+   ]
+  },
+  {
+   "n": 15,
+   "sec": "G",
+   "t": "mc",
+   "q": "At the moment, our engineers ____ the routers.",
+   "o": [
+    "are upgrading",
+    "upgrade",
+    "upgraded",
+    "is upgrading"
+   ]
+  },
+  {
+   "n": 16,
+   "sec": "G",
+   "t": "mc",
+   "q": "I restarted the router, ____ it still does not work.",
+   "o": [
+    "but",
+    "because",
+    "so",
+    "than"
+   ]
+  },
+  {
+   "n": 17,
+   "sec": "G",
+   "t": "err",
+   "q": "Each sentence has ONE mistake. Choose the wrong part.",
+   "o": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "s": "Broadband allow you to watch videos online.",
+   "parts": [
+    "Broadband",
+    "allow",
+    "you to watch",
+    "videos online"
+   ]
+  },
+  {
+   "n": 18,
+   "sec": "G",
+   "t": "err",
+   "q": "Each sentence has ONE mistake. Choose the wrong part.",
+   "o": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "s": "Look! The technician checks the cables now.",
+   "parts": [
+    "Look!",
+    "The technician",
+    "checks",
+    "the cables now"
+   ]
+  },
+  {
+   "n": 19,
+   "sec": "G",
+   "t": "text",
+   "q": "I ____ at home tomorrow afternoon.",
+   "h": "be",
+   "instr": "Write the correct form of the verb in brackets."
+  },
+  {
+   "n": 20,
+   "sec": "G",
+   "t": "text",
+   "q": "Right now we ____ for the technician.",
+   "h": "wait",
+   "instr": "Write the correct form of the verb in brackets."
+  },
+  {
+   "n": 21,
+   "sec": "R",
+   "t": "mc",
+   "q": "The hotel has twenty rooms.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 22,
+   "sec": "R",
+   "t": "mc",
+   "q": "The Wi-Fi was very slow in the morning.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 23,
+   "sec": "R",
+   "t": "mc",
+   "q": "The technician came on the same day.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 24,
+   "sec": "R",
+   "t": "mc",
+   "q": "Nadia’s brother works for the ISP.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 25,
+   "sec": "R",
+   "t": "mc",
+   "q": "What was the main problem?",
+   "o": [
+    "The hotel had only one router and too little bandwidth.",
+    "The modem was broken.",
+    "The guests used the wrong password.",
+    "The ISP stopped the service."
+   ]
+  },
+  {
+   "n": 26,
+   "sec": "R",
+   "t": "mc",
+   "q": "What did the technician install?",
+   "o": [
+    "three new routers",
+    "a new modem",
+    "a new server",
+    "antivirus software"
+   ]
+  },
+  {
+   "n": 27,
+   "sec": "R",
+   "t": "mc",
+   "q": "What will Nadia open next month?",
+   "o": [
+    "a hotspot in the café",
+    "a second hotel",
+    "a computer room",
+    "a new café"
+   ]
+  },
+  {
+   "n": 28,
+   "sec": "R",
+   "t": "text",
+   "q": "Complete with ONE word from the text: The hotel is in ____."
+  },
+  {
+   "n": 29,
+   "sec": "R",
+   "t": "text",
+   "q": "Complete with ONE word from the text: The technician installed one router on every ____."
+  },
+  {
+   "n": 30,
+   "sec": "R",
+   "t": "text",
+   "q": "Complete with ONE word from the text: Nadia upgraded to a faster ____ package."
+  }
+ ]
+}

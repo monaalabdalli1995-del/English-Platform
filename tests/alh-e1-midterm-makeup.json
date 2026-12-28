@@ -1,0 +1,370 @@
+{
+ "id": "alh-e1-midterm-makeup",
+ "title": "English 1 – Midterm Examination (Make-up)",
+ "course": "English 1",
+ "minutes": 60,
+ "sections": {
+  "V": "Section 1 · Vocabulary",
+  "G": "Section 2 · Grammar",
+  "R": "Section 3 · Reading",
+  "W": "Section 4 · Writing (bonus)"
+ },
+ "passage": {
+  "title": "A Smart Library for Students",
+  "p": [
+   "Last January, the university library in Sabratha started a new project. For many years, students searched for books on paper cards, and it often took twenty minutes to find one book. The librarians also wrote all the loans in a big notebook.",
+   "The IT department installed twelve new computers and a fast scanner in the library. Now every book has a barcode, and the librarian scans it in two seconds. Students can search for books online from home, and they can also read some books on their phones. The library did not buy new printers, because the old ones were still reliable.",
+   "Mariam, an IT technician, trained the librarians for three days. “At first, some librarians were nervous, but now they love the system,” she says. Next year, the library will add a self-service machine, so students can borrow books without help. The IT team backs up the library data every night."
+  ]
+ },
+ "writing": {
+  "q": "Describing a place: a lab or an office",
+  "task": "Write about a lab or an office you know. Write eight to ten sentences."
+ },
+ "items": [
+  {
+   "n": 1,
+   "sec": "V",
+   "t": "mc",
+   "q": "It runs the instructions of programs.",
+   "o": [
+    "processor",
+    "hard drive",
+    "RAM",
+    "mouse"
+   ]
+  },
+  {
+   "n": 2,
+   "sec": "V",
+   "t": "mc",
+   "q": "It keeps the computer cool.",
+   "o": [
+    "fan",
+    "power supply",
+    "speaker",
+    "scanner"
+   ]
+  },
+  {
+   "n": 3,
+   "sec": "V",
+   "t": "mc",
+   "q": "Connected to the Internet.",
+   "o": [
+    "online",
+    "portable",
+    "reliable",
+    "spare"
+   ]
+  },
+  {
+   "n": 4,
+   "sec": "V",
+   "t": "mc",
+   "q": "The old fan is broken. We need to ____ it.",
+   "o": [
+    "replace",
+    "back up",
+    "update",
+    "crash"
+   ]
+  },
+  {
+   "n": 5,
+   "sec": "V",
+   "t": "mc",
+   "q": "Machines and tools that you need for a job.",
+   "o": [
+    "equipment",
+    "data",
+    "code",
+    "update"
+   ]
+  },
+  {
+   "n": 6,
+   "sec": "V",
+   "t": "mc",
+   "q": "A device that sends information into a computer.",
+   "o": [
+    "input device",
+    "speaker",
+    "monitor",
+    "printer"
+   ]
+  },
+  {
+   "n": 7,
+   "sec": "V",
+   "t": "mc",
+   "q": "I don't need this cable now. It is a ____ cable; I keep it for later.",
+   "o": [
+    "spare",
+    "online",
+    "portable",
+    "reliable"
+   ]
+  },
+  {
+   "n": 8,
+   "sec": "V",
+   "t": "mc",
+   "q": "The ____ team protects the company's data from hackers.",
+   "o": [
+    "information security",
+    "quality assurance",
+    "technical support",
+    "online"
+   ]
+  },
+  {
+   "n": 9,
+   "sec": "V",
+   "t": "mc",
+   "q": "Which word is a noun?",
+   "o": [
+    "connection",
+    "portable",
+    "protect",
+    "quickly"
+   ]
+  },
+  {
+   "n": 10,
+   "sec": "V",
+   "t": "mc",
+   "q": "Which word is an adverb?",
+   "o": [
+    "carefully",
+    "useful",
+    "security",
+    "connect"
+   ]
+  },
+  {
+   "n": 11,
+   "sec": "G",
+   "t": "mc",
+   "q": "We need some new ____ for the lab.",
+   "o": [
+    "equipment",
+    "equipments",
+    "an equipment",
+    "equipment's"
+   ]
+  },
+  {
+   "n": 12,
+   "sec": "G",
+   "t": "mc",
+   "q": "Is there ____ paper in the printer?",
+   "o": [
+    "any",
+    "many",
+    "a few",
+    "these"
+   ]
+  },
+  {
+   "n": 13,
+   "sec": "G",
+   "t": "mc",
+   "q": "A laser printer is ____ than an inkjet printer.",
+   "o": [
+    "faster",
+    "fast",
+    "more fast",
+    "fastest"
+   ]
+  },
+  {
+   "n": 14,
+   "sec": "G",
+   "t": "mc",
+   "q": "There are ____ files on my desktop: only three.",
+   "o": [
+    "a few",
+    "a little",
+    "much",
+    "any"
+   ]
+  },
+  {
+   "n": 15,
+   "sec": "G",
+   "t": "mc",
+   "q": "Our technician ____ the files every Friday.",
+   "o": [
+    "backs up",
+    "back up",
+    "backing up",
+    "is back up"
+   ]
+  },
+  {
+   "n": 16,
+   "sec": "G",
+   "t": "mc",
+   "q": "The new keyboard works very ____.",
+   "o": [
+    "well",
+    "good",
+    "better",
+    "best"
+   ]
+  },
+  {
+   "n": 17,
+   "sec": "G",
+   "t": "err",
+   "q": "Each sentence has ONE mistake. Choose the wrong part.",
+   "o": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "s": "This laptop is more light than my old one.",
+   "parts": [
+    "This laptop",
+    "is",
+    "more light",
+    "than my old one"
+   ]
+  },
+  {
+   "n": 18,
+   "sec": "G",
+   "t": "err",
+   "q": "Each sentence has ONE mistake. Choose the wrong part.",
+   "o": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "s": "Look! Ahmed fixes the printer now.",
+   "parts": [
+    "Look!",
+    "Ahmed",
+    "fixes",
+    "the printer now"
+   ]
+  },
+  {
+   "n": 19,
+   "sec": "G",
+   "t": "text",
+   "q": "We need better ____ of our files on the server.",
+   "h": "organize",
+   "instr": "Write the correct form of the word in brackets."
+  },
+  {
+   "n": 20,
+   "sec": "G",
+   "t": "text",
+   "q": "A laptop is more ____ than a desktop computer.",
+   "h": "port",
+   "instr": "Write the correct form of the word in brackets."
+  },
+  {
+   "n": 21,
+   "sec": "R",
+   "t": "mc",
+   "q": "Before the project, it often took twenty minutes to find one book.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 22,
+   "sec": "R",
+   "t": "mc",
+   "q": "The IT department installed fifteen new computers.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 23,
+   "sec": "R",
+   "t": "mc",
+   "q": "Students pay money to read books on their phones.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 24,
+   "sec": "R",
+   "t": "mc",
+   "q": "Mariam works as a librarian.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ]
+  },
+  {
+   "n": 25,
+   "sec": "R",
+   "t": "mc",
+   "q": "Why did the library NOT buy new printers?",
+   "o": [
+    "The old printers were still reliable.",
+    "New printers were too expensive.",
+    "Students do not print books.",
+    "The scanner can print too."
+   ]
+  },
+  {
+   "n": 26,
+   "sec": "R",
+   "t": "mc",
+   "q": "How long did Mariam train the librarians?",
+   "o": [
+    "three days",
+    "one week",
+    "two days",
+    "one month"
+   ]
+  },
+  {
+   "n": 27,
+   "sec": "R",
+   "t": "mc",
+   "q": "What will the library add next year?",
+   "o": [
+    "a self-service machine",
+    "a new scanner",
+    "more computers",
+    "a new website"
+   ]
+  },
+  {
+   "n": 28,
+   "sec": "R",
+   "t": "text",
+   "q": "Complete with ONE word from the text: Every book now has a ____."
+  },
+  {
+   "n": 29,
+   "sec": "R",
+   "t": "text",
+   "q": "Complete with ONE word from the text: Students can read some books on their ____."
+  },
+  {
+   "n": 30,
+   "sec": "R",
+   "t": "text",
+   "q": "Complete with ONE word from the text: The IT team backs up the library data every ____."
+  }
+ ]
+}
