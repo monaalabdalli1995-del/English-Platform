@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midterm Examination</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#555;--line:#bdbdbd;--red:#a3212b;--sel:#1a1a1a;--ok:#0f6b41;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:#ececea;line-height:1.5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4a78c8;outline-offset:2px}
+#top{position:sticky;top:0;z-index:5;background:#1a1a1a;color:#fff;display:none}
+#top div{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#clock{font-variant-numeric:tabular-nums;font-size:19px;font-weight:700}#clock.low{color:#ffb9a8}
+main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+.sheet{background:#fff;border:1px solid #cfcfcb;padding:20px 18px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.2;margin:0 0 4px}h2{font-family:var(--serif);font-size:22px;margin:0 0 8px}h3{font-size:16px;margin:16px 0 4px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 10px}
+ul{margin:0;padding-left:20px;font-size:15.5px}li{margin:5px 0}
+.strict{border:2px solid var(--red);padding:10px 14px;margin:14px 0}.strict h3{margin:0 0 4px;color:var(--red)}
+label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
+input[type=text],textarea{width:100%;font-size:18px;padding:11px 12px;border:1.5px solid #777;border-radius:4px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:84px;resize:vertical;line-height:1.5}textarea.essay{min-height:240px}
+button.big{width:100%;margin-top:16px;font-size:18px;font-weight:700;padding:14px;border:0;border-radius:4px;background:#1a1a1a;color:#fff}button.big:disabled{background:#a5a5a5;cursor:default}
+.err{color:var(--red);font-size:15px;margin-top:10px;display:none}
+.sec{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;font-weight:700;font-size:15px}
+.sec span:last-child{font-weight:400;white-space:nowrap}
+.ins{font-size:15.5px;margin:12px 0}
+.sec+.pas{margin-top:12px}.pal .w{font-size:11px;letter-spacing:-.3px}
+.pas{border:1.5px solid var(--ink);padding:12px 14px;max-height:36vh;overflow:auto;font-family:var(--serif);font-size:16.5px;line-height:1.6;margin:0 0 14px}
+.pas h4{text-align:center;font-size:17px;margin:0 0 8px}.pas p{margin:0 0 10px}.pas b{font:700 13px var(--sans);margin-right:6px}
+.qt{font-family:var(--serif);font-size:19.5px;line-height:1.5;margin:0 0 12px}.no{font:700 16px var(--sans);margin:0 8px 6px 0}
+.lines{font-family:var(--serif);font-size:18.5px;line-height:1.5;margin:0 0 14px;padding:0;list-style:none}.lines li{margin:0 0 8px}
+.base{display:inline-block;border:1.5px solid var(--ink);font-weight:700;letter-spacing:.04em;padding:3px 12px;margin:0 0 14px}
+.given{border-collapse:collapse;margin:0 0 6px;font-size:17px}.given td{border:1px solid #777;padding:7px 12px}.given td:first-child{background:#eee;font-size:15px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid #888;border-radius:4px;background:#fff;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.35;padding:11px 13px;margin:0 0 9px}
+.opt.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.off{border:2px solid var(--red);color:var(--red);font-weight:600;font-size:15.5px;padding:10px 12px;margin:12px 0}
+.off~.pas,.off~.body{opacity:.45}
+.nav{display:flex;gap:10px;margin-top:16px}.nav button{flex:1;font-size:17px;font-weight:700;padding:13px 6px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}.nav .pri{background:#1a1a1a;color:#fff;flex:1.5}.nav button:disabled{opacity:.35}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:16px}.pal button{height:38px;padding:0;border:1px solid #888;border-radius:3px;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
+.pal .a{background:#d9d9d6}.pal .x{color:var(--red);border-color:var(--red);text-decoration:line-through}.pal .c{outline:2.5px solid #1a1a1a;outline-offset:1px}
+.wait{text-align:center;padding:36px 18px}.count{font-size:14px;color:var(--mut);margin:5px 0 0;text-align:right}
+#cover{position:fixed;inset:0;z-index:50;background:#2b0f12;display:none;align-items:center;justify-content:center;padding:18px}#cover .sheet{max-width:440px;width:100%}
+@media print{body *{display:none!important}}
+</style>
+</head>
+<body class="notranslate">
+<div id="top"><div><span id="who" dir="auto"></span><span id="clock" aria-label="Time left"></span></div></div>
+<main>
+  <section id="s-start"><div class="sheet">
+    <h1 id="title">Loading…</h1><p class="sub" id="meta"></p><p id="opens" style="font-weight:600;margin:0 0 4px"></p>
+    <div id="rules" style="display:none">
+      <h3>The paper</h3>
+      <ul><li>Five sections, A to E, and an optional writing task. Total: <b>40 marks</b>. The writing task can add up to 4 marks, but the total cannot exceed 40.</li>
+        <li>Time allowed: <b id="mins"></b> from the moment you press Start. The clock does not stop. When the time ends, your answers are sent automatically.</li>
+        <li>You can go back to a question and change your answer until you press Send. <b>Spelling is assessed.</b></li>
+        <li><b>One attempt only</b>, on any device.</li></ul>
+      <div class="strict"><h3>Do not leave this page</h3>
+        <ul><li>Every exit is recorded: the time, the question and the number of seconds. Dr. Mona sees this record.</li>
+          <li>If you are away for <b>5 seconds or more</b>, the question on your screen is <b>cancelled</b>. It gets zero and you cannot answer it again.</li>
+          <li>After the <b>third</b> long exit, the examination <b>ends</b> and your answers are sent.</li>
+          <li><b>Translation is not allowed.</b> If the page is translated, the question is cancelled, and it counts as a long exit.</li>
+          <li>Do not refresh or close the page. This also counts as leaving.</li>
+          <li>Copying and pasting are blocked. Your name and student ID are printed on every question.</li></ul></div>
+      <h3>Before you start</h3>
+      <ul><li>Charge your phone, turn on Do Not Disturb and check your internet connection.</li></ul>
+      <label class="f" for="sid">Student ID (رقم القيد)</label><input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="10">
+      <button class="big" id="go" disabled>I accept the rules. Start</button><div class="err" id="err1" role="alert"></div>
+    </div></div></section>
+  <section id="s-q" style="display:none"><div class="sheet" id="q"></div>
+    <div class="nav"><button type="button" id="bk">Back</button><button type="button" class="pri" id="nx">Next</button></div><div class="pal" id="pal"></div></section>
+  <section id="s-rev" style="display:none"><div class="sheet"><h2>Before you send</h2><p id="revS"></p><p class="sub">Tap a number to return to that question. After you send, you cannot change anything.</p><div class="pal" id="revP"></div>
+    <button class="big" id="sendB" style="background:var(--ok)">Send to Dr. Mona</button></div></section>
+  <section id="s-send" style="display:none"><div class="sheet wait"><h2>Sending your answers…</h2><p class="sub" id="sendP"></p><button class="big" id="retry" style="display:none">Try again</button></div></section>
+  <section id="s-done" style="display:none"><div class="sheet wait"><h2>Examination finished</h2><p class="sub" id="dN" dir="auto"></p><p id="dW"></p><p>Dr. Mona has received your answers. She will mark the written questions and give you your result. You can close this page.</p></div></section>
+</main>
+<div id="cover" role="alertdialog"><div class="sheet"><h2 id="cvH"></h2><p id="cvP"></p><button class="big" type="button" id="cvB">Continue</button></div></div>
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},testId=new URLSearchParams(location.search).get("t")||"",preview=/-preview$/.test(testId);
+var T=null,P=null,Q=[],st=null,cur=0,on=false,over=false,sending=false,tick=null,leftAt=0,seen="",LIM=5,MAX=3,LS="paper_"+testId,sv=null;
+function rpc(fn,b,keep){return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error("net");return r.json()})}
+function keep(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+function show(id){["s-start","s-q","s-rev","s-send","s-done"].forEach(function(s){$(s).style.display=s===id?"block":"none"});window.scrollTo(0,0)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fail(m){var e=$("err1");e.textContent=m;e.style.display="block";$("go").disabled=false}
+var R={not_on_list:"This student ID is not on the list for this examination. Check your ID.",already_submitted:"You have already sent this examination.",already_started:"Your time for this examination has finished.",closed:"This examination is not open.",too_early:"The examination has not opened yet. Wait for the start time, then press Start again.",too_late:"The entry time has closed. You can no longer start.",no_test:"This examination does not exist."};
+function body(){return {p_test:testId,p_student:st.sid,p_answers:st.ans,p_cancelled:st.off,p_left:st.left,p_away:st.away}}
+// answers are kept on the phone at once, and on the server a moment later
+function save(now){keep();clearTimeout(sv);if(!on)return;sv=setTimeout(function(){rpc("save_paper",body(),now).catch(function(){})},now?0:2500)}
+function logs(){if(st.log.length)rpc("log_exits",{p_test:testId,p_student:st.sid,p_events:st.log},true).catch(function(){})}
+
+fetch("tests/"+encodeURIComponent(testId.replace(/-preview$/,""))+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  T=d;document.title=d.title;$("title").textContent=d.title;$("meta").textContent=d.course+(preview?" · preview":"");$("opens").textContent=preview?"":d.opens;
+  $("mins").textContent=Math.round(d.duration/60)+" minutes";$("rules").style.display="block";
+  var p=load();if(p&&p.done&&!preview){st=p;done();return}
+  if(p&&p.sid&&!preview){$("sid").value=p.sid;
+    if(p.start&&Date.now()-p.start>d.duration*1000){st=p;end("time");return}}
+  chk();
+}).catch(function(){$("title").textContent="Examination not found";$("meta").textContent="Check your internet connection and the link Dr. Mona sent you."});
+function chk(){$("go").disabled=!(T&&$("sid").value.replace(/\D/g,"").length>=6)}
+$("sid").addEventListener("input",chk);
+
+$("go").addEventListener("click",function(){
+  var sid=$("sid").value.replace(/[^0-9]/g,""),r0=null;$("go").disabled=true;$("err1").style.display="none";
+  (preview?rpc("reset_preview",{p_test:testId}):Promise.resolve()).then(function(){if(preview)try{localStorage.removeItem(LS)}catch(e){}return rpc("start_test",{p_test:testId,p_student:sid})})
+  .then(function(r){if(!r.ok){fail(R[r.reason]||"Error. Try again.");return null}r0=r;return rpc("get_questions",{p_test:testId,p_student:sid})})
+  .then(function(g){
+    if(!g)return;if(!g.ok){fail("The questions did not load. Press Start again.");return}
+    P=g.questions.passage;Q=g.questions.screens;Q.forEach(function(q){q.sec=g.questions.secs[q.sec];q.ins=g.questions.inss[q.ins]});
+    var p=load(),a=g.answers||{},same=p&&p.sid===sid&&!p.done;
+    st=same?p:{sid:sid,ans:{},off:[],left:0,away:0,long:0,log:[],cur:0,leftAt:0};
+    for(var k in a)if(k.charAt(0)!=="_"&&!(k in st.ans))st.ans[k]=a[k];
+    (a._cancelled||[]).forEach(function(x){if(st.off.indexOf(x)<0)st.off.push(x)});
+    st.left=Math.max(st.left,a._left||0);st.away=Math.max(st.away,a._away||0);
+    st.long=Math.max(st.long,Q.filter(isOff).length);
+    st.name=r0.name;st.start=Date.now()-Math.round((r0.elapsed||0)*1000);cur=Math.min(st.cur||0,Q.length-1);
+    // the options have another order on every phone; TRUE / FALSE / NOT GIVEN does not change
+    var s=0;for(var i=0;i<sid.length;i++)s=(s*31+sid.charCodeAt(i))>>>0;
+    Q.forEach(function(q){q.items.forEach(function(it){if(it.t==="mc"&&!it.fix)for(var j=it.o.length-1;j>0;j--){s=(Math.imul(s,1664525)+1013904223)>>>0;var m=Math.floor(s/4294967296*(j+1)),t=it.o[j];it.o[j]=it.o[m];it.o[m]=t}})});
+    on=true;$("top").style.display="block";$("who").textContent=st.name+" · "+st.sid;mark();show("s-q");draw();clock();tick=setInterval(clock,400);
+    try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
+    if(st.leftAt){leftAt=st.leftAt;back()}else save(true);
+  }).catch(function(){fail("No internet connection. Check your connection and press Start again.")});
+});
+function mark(){var t=(st.name+"  "+st.sid).replace(/&/g,"&amp;").replace(/</g,"&lt;");$("q").style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='260' height='130'><text x='130' y='70' text-anchor='middle' transform='rotate(-20 130 65)' font-family='sans-serif' font-size='14' fill='#000' fill-opacity='.1'>"+t+"</text></svg>")+'")'}
+function clock(){
+  if(!on)return;var s=Math.max(0,Math.ceil(T.duration-(Date.now()-st.start)/1000)),m=Math.floor(s/60);
+  $("clock").textContent=m+":"+(s%60<10?"0":"")+s%60;$("clock").className=s<=300?"low":"";
+  if(s<=0){end("time");return}
+  if($("cover").style.display!=="flex"&&$("s-q").style.display==="block"&&seen&&$("q").textContent!==seen)translated();
+}
+function isOff(q){return q.items.every(function(i){return st.off.indexOf(String(i.n))>=0})}
+function full(q){return q.items.every(function(i){return (st.ans[i.n]||"").trim()!==""})}
+function draw(){
+  var q=Q[cur],b=$("q"),x=isOff(q);b.innerHTML="";
+  var h=el("div","sec");h.appendChild(el("span",null,q.sec));h.appendChild(el("span",null,(q.m===.5?"½":q.m)+(q.m>1?" marks":" mark")));b.appendChild(h);
+  if(x)b.appendChild(el("div","off","This question is cancelled because you left the page. It gets zero."));
+  if(q.text){var p=el("div","pas");p.appendChild(el("h4",null,P.title));P.p.forEach(function(y){var e=el("p");e.appendChild(el("b",null,y[0]));e.appendChild(document.createTextNode(y[1]));p.appendChild(e)});b.appendChild(p)}
+  var d=el("div","body");b.appendChild(d);d.appendChild(el("p","ins",q.ins));
+  if(q.first)d.appendChild(el("p","qt",q.first));
+  if(q.base)d.appendChild(el("div","base",q.base));
+  if(q.q){var t=el("p","qt");t.appendChild(el("span","no",num(q)));t.appendChild(document.createTextNode(q.q));d.appendChild(t)}
+  if(q.lines){if(q.hand!=="W")d.appendChild(el("p","no",num(q)));var u=el("ul","lines");q.lines.forEach(function(l,i){var li=el("li",null,(q.items[0].t==="essay"?"":"abc"[i]+"   ")+l);u.appendChild(li)});d.appendChild(u)}
+  if(q.given){var g=el("table","given");q.given.forEach(function(r){var tr=el("tr");tr.appendChild(el("td",null,r[0]));tr.appendChild(el("td",null,r[1]));g.appendChild(tr)});d.appendChild(g)}
+  q.items.forEach(function(it){
+    if(it.t==="mc"){it.o.forEach(function(o){var c=el("button","opt"+(st.ans[it.n]===o?" on":""),o);c.type="button";c.disabled=x;c.setAttribute("aria-pressed",st.ans[it.n]===o);
+      c.onclick=function(){st.ans[it.n]=o;save();[].forEach.call(d.querySelectorAll(".opt"),function(z){z.className="opt"+(z===c?" on":"");z.setAttribute("aria-pressed",z===c)});pal($("pal"))};d.appendChild(c)});return}
+    if(it.l){var lb=el("label","f",it.l);lb.htmlFor="i"+it.n;d.appendChild(lb)}
+    var n=document.createElement(it.t==="text"?"input":"textarea");if(it.t==="text")n.type="text";if(it.t==="essay")n.className="essay";
+    n.id="i"+it.n;n.maxLength=it.t==="text"?120:it.t==="long"?300:1800;n.value=st.ans[it.n]||"";n.disabled=x;if(!it.l)n.setAttribute("aria-label","Your answer");
+    n.setAttribute("autocomplete","off");n.setAttribute("autocapitalize","none");n.setAttribute("autocorrect","off");n.setAttribute("spellcheck","false");
+    var w=it.t==="essay"?el("p","count"):null,wc=function(){w.textContent=(n.value.trim()?n.value.trim().split(/\s+/).length:0)+" words";seen=b.textContent};
+    n.addEventListener("input",function(){st.ans[it.n]=n.value;save();pal($("pal"));if(w)wc()});
+    d.appendChild(n);if(w){d.appendChild(w);wc()}
+  });
+  seen=b.textContent;$("bk").disabled=cur===0;$("nx").textContent=cur===Q.length-1?"Check and send":"Next";pal($("pal"));st.cur=cur;keep();
+}
+function num(q){var i=q.items;return q.hand&&q.hand!=="W"?String(q.hand):i.length>1?i[0].n+"–"+i[i.length-1].n:q.hand==="W"?"":String(i[0].n)}
+function pal(b){b.innerHTML="";Q.forEach(function(q,i){var c=el("button",(isOff(q)?"x ":full(q)?"a ":"")+(i===cur&&b.id==="pal"?"c ":"")+(num(q).length>3?"w":""),num(q)||"W");c.type="button";c.onclick=function(){cur=i;show("s-q");draw();save(true)};b.appendChild(c)})}
+$("bk").onclick=function(){if(cur){cur--;draw();save(true);window.scrollTo(0,0)}};
+$("nx").onclick=function(){save(true);if(cur<Q.length-1){cur++;draw();window.scrollTo(0,0);return}
+  var m=Q.filter(function(q){return !full(q)&&!isOff(q)&&q.hand!=="W"}).map(num);$("revS").textContent=m.length?"Not complete: "+m.join(", ")+".":"You have answered every question.";pal($("revP"));show("s-rev")};
+$("sendB").onclick=function(){end("sent")};
+
+// ---- leaving the page
+function cover(h,p){$("cvH").textContent=h;$("cvP").textContent=p;$("cover").style.display="flex"}
+function add(kind){st.left++;if(st.log.length<200)st.log.push({k:kind,c:cur+1,n:cur+1,at:Math.round((Date.now()-st.start)/1000),s:kind==="left"?null:0});keep();logs()}
+function asked(){return $("s-q").style.display==="block"}
+function cancel(){if(asked())Q[cur].items.forEach(function(i){var k=String(i.n);if(st.off.indexOf(k)<0)st.off.push(k)});st.long++;keep()}
+function said(){return (asked()?"Question "+(num(Q[cur])||"W")+" is cancelled. ":"")+"Long exit "+st.long+" of "+MAX+(st.long===MAX-1?": the next one ends the examination.":".")}
+function gone(){if(!on||leftAt)return;leftAt=st.leftAt=Date.now();add("left");save(true);cover("You left the examination","This is recorded. Return now.")}
+function back(){
+  if(!on||!leftAt)return;var s=Math.round((Date.now()-leftAt)/1000);leftAt=st.leftAt=0;st.away+=s;if(st.log.length)st.log[st.log.length-1].s=s;
+  if(s>=LIM)cancel();save(true);logs();
+  if(st.long>=MAX){end("exits");return}
+  draw();cover("You left the examination","You were away for "+s+" seconds. "+(s>=LIM?said():"This is recorded. If you are away for "+LIM+" seconds or more, the question is cancelled."));
+}
+function translated(){add("translate");cancel();save(true);if(st.long>=MAX){end("exits");return}
+  document.documentElement.className="notranslate";draw();cover("Translation is not allowed",said()+" Turn off translation before you continue.")}
+$("cvB").onclick=function(){if(leftAt){back();return}if(on){draw();$("cover").style.display="none"}};
+document.addEventListener("visibilitychange",function(){document.hidden?gone():back()});
+window.addEventListener("blur",gone);window.addEventListener("focus",back);window.addEventListener("pagehide",gone);
+document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"&&on)add("screenshot")});
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&/^[acpsuvx]$/i.test(e.key))e.preventDefault()});
+["contextmenu","copy","cut","paste","drop","dragstart"].forEach(function(v){document.addEventListener(v,function(e){e.preventDefault()},true)});
+window.addEventListener("beforeunload",function(e){if(on){e.preventDefault();e.returnValue=""}});
+
+function end(why){if(over)return;over=true;on=false;clearInterval(tick);clearTimeout(sv);st.why=why;keep();$("cover").style.display="none";$("top").style.display="none";send()}
+function send(){
+  if(sending)return;sending=true;show("s-send");$("retry").style.display="none";$("sendP").textContent=st.why==="time"?"The time has ended. Please wait.":st.why==="exits"?"The examination has ended because you left the page three times.":"Please wait. Do not close this page.";
+  rpc("submit_paper",body()).then(function(r){sending=false;if(r.ok||r.reason==="already_submitted"){st.done=true;keep();done()}else{$("sendP").textContent=(R[r.reason]||"Error: "+r.reason)+" Press Try again.";$("retry").style.display="block"}})
+  .catch(function(){sending=false;$("sendP").textContent="No internet connection. Your answers are saved on this phone. Connect to the internet, then press Try again.";$("retry").style.display="block"});
+}
+$("retry").onclick=send;
+function done(){$("dN").textContent=(st.name||"")+" · "+st.sid;$("dW").textContent=st.why==="exits"?"The examination ended because you left the page three times.":st.why==="time"?"The time ended and your answers were sent automatically.":"";show("s-done")}
+})();
+</script>
+</body>
+</html>

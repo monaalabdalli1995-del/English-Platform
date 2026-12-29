@@ -16,7 +16,7 @@ button.alt{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}button
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
 th{background:#f8f9fb;position:sticky;top:0}.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
 .open{background:#dcfce7;color:#166534}.closed{background:#fee2e2;color:#991b1b}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.err{color:var(--warn)}.scroll{max-height:60vh;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.err{color:var(--warn)}.scroll{overflow:auto}
 </style>
 </head>
 <body>
@@ -105,8 +105,40 @@ function exitLines(L,Q){
   return "<div style='font-size:13px;margin-top:5px;line-height:1.5;text-align:left'>"+L.map(function(e){
     var q=(Q||[]).filter(function(x){return x.n===e.question})[0];
     return "<div style='margin-bottom:5px'><b>"+new Date(e.left_at).toLocaleTimeString("en-GB",{timeZone:"Africa/Tripoli"})+"</b> &middot; "+(KIND[e.kind]||esc(e.kind))+
-      (e.kind==="left"?" &middot; <b style='color:#b42318'>"+(e.seconds==null?"did not return":dur(e.seconds))+"</b>":"")+" &middot; card "+esc(e.card)+
-      (q?"<br><span style='color:#555'>"+esc(q.q.replace(/\*/g,""))+(q.base?" ("+esc(q.base)+")":"")+"</span>":"")+"</div>"}).join("")+"</div>";
+      (e.kind==="left"?" &middot; <b style='color:#b42318'>"+(e.seconds==null?"did not return":dur(e.seconds))+"</b>":"")+" &middot; "+(/^\d+$/.test(e.card)&&!(q&&q.items)?"card ":"question ")+esc(e.card)+
+      (q?"<br><span style='color:#555'>"+esc((q.q||q.first||(q.lines||q.given||[""]).join(" / ")).replace(/\*/g,""))+(q.base?" ("+esc(q.base)+")":"")+"</span>":"")+"</div>"}).join("")+"</div>";
+}
+// written paper: every answer with its points; Dr. Mona marks Questions 23-25 and the writing here
+function paperRow(s,scr,key){
+  var P=(s.events||{}).points||{},H=(s.events||{}).hand||{},Z=s.zeroed||[],A=s.answers||{},h="",hand="";
+  scr.forEach(function(q){
+    var txt=(q.first?q.first+" ["+q.base+"] ":"")+(q.q||"")+(q.lines&&q.hand!=="W"?q.lines.join(" / "):"")+(q.given?q.given.map(function(g){return g.join(": ")}).join(", "):"")+(q.base&&!q.first?" ["+q.base+"]":"");
+    if(q.hand){
+      var off=q.items.every(function(i){return Z.indexOf(String(i.n))>=0});
+      hand+="<div style='border-top:1px solid #ddd;padding:8px 0'><b>"+(q.hand==="W"?"Writing (bonus)":esc(q.hand)+". "+esc(q.q))+"</b>"+(off?" <b style='color:#b42318'>cancelled</b>":"")+
+        q.items.map(function(i){return "<div style='white-space:pre-wrap;margin:3px 0'>"+(i.l?"<span style='color:#666'>"+esc(i.l)+":</span> ":"")+esc(A[i.n]||"—")+"</div>"}).join("")+
+        "<label>Mark / "+q.m+" <input data-h='"+q.hand+"' type='number' min='0' max='"+q.m+"' step='0.25' style='width:80px' value='"+(off?0:H[q.hand]==null?"":H[q.hand])+"'></label></div>";
+    }else q.items.forEach(function(i){
+      var k=key[i.n]||{w:0,a:[[""]]},p=P[i.n]||0,off=Z.indexOf(String(i.n))>=0;
+      h+="<tr><td>"+i.n+"</td><td>"+esc((i.l&&i.l!=="Correction"?i.l+" — ":"")+txt)+"</td><td><b>"+esc(A[i.n]||"—")+"</b></td><td>"+esc(k.a[0][0])+"</td><td style='color:"+(p>=k.w?"#0f7a4a":"#b42318")+";font-weight:700'>"+(off?"cancelled":p+" / "+k.w)+"</td></tr>";
+    });
+  });
+  return "<tr><td colspan='8'><details><summary style='cursor:pointer;font-weight:700;padding:6px 0'>See the answers and mark Questions 23–25 and the writing</summary>"+
+    "<div data-paper='"+s.id+"'>"+hand+"<button data-sv>Save the final mark</button> <b data-tot></b></div><div style='overflow-x:auto'><table style='margin-top:10px'><tr><th>No.</th><th>Question</th><th>Answer</th><th>Correct answer</th><th>Points</th></tr>"+h+"</table></div></details></td></tr>";
+}
+function paperWire(subs,t){
+  subs.forEach(function(s){
+    var d=document.querySelector("[data-paper='"+s.id+"']");if(!d)return;var I=[].slice.call(d.querySelectorAll("[data-h]")),auto=+((s.events||{}).auto||0);
+    function tot(){var x=auto;I.forEach(function(i){x+=Math.min(+i.max,Math.max(0,+i.value||0))});return Math.min(40,x)}
+    function half(m){var v=m/2,f=Math.floor(v);return v-f>=.5?f+1:v}
+    function out(){d.querySelector("[data-tot]").textContent="Automatic "+auto+" / 37 · Total "+tot()+" / 40 = "+half(tot())+" / 20"}
+    I.forEach(function(i){i.oninput=out});out();
+    d.querySelector("[data-sv]").onclick=async function(){
+      var H={};I.forEach(function(i){if(i.value!=="")H[i.dataset.h]=Math.min(+i.max,Math.max(0,+i.value||0))});
+      var {error}=await sb.from("submissions").update({mark:tot(),events:Object.assign({},s.events,{hand:H})}).eq("id",s.id);
+      if(error)alert("Not saved: "+error.message);else showTest(t);
+    };
+  });
 }
 async function showTest(t){
   curTest=t;$("detail").style.display="block";$("dTitle").textContent=t.title;
@@ -116,13 +148,17 @@ async function showTest(t){
     sb.from("attempts").select("*").eq("test_id",t.id)]);
   subs=subs||[];studs=studs||[];atts=atts||[];lastRows=subs;
   var X={},QS=[];
-  if(t.player==="vocab.html"){
-    var ex=await sb.from("exit_log").select("*").eq("test_id",t.id).order("seq"),qq=await sb.from("tests").select("questions").eq("id",t.id).single();
+  var KEY={},paper=t.player==="midterm.html";
+  if(t.player==="vocab.html"||paper){
+    var ex=await sb.from("exit_log").select("*").eq("test_id",t.id).order("seq"),qq=await sb.from("tests").select("questions,answer_key").eq("id",t.id).single();
     (ex.data||[]).forEach(function(e){(X[e.student_id]=X[e.student_id]||[]).push(e)});QS=(qq.data&&qq.data.questions)||[];
+    if(paper){KEY=(qq.data.answer_key||{}).items||{};QS=(QS.screens||[]).map(function(q){q.n=q.s;q.q0=q.q;return q});
+      (ex.data||[]).forEach(function(e){var q=QS[e.question-1];if(q)e.card=q.hand==="W"?"Writing":q.hand||q.items.map(function(i){return i.n}).join(", ")})}
   }
   var done={};subs.forEach(function(s){done[s.student_id]=1});var st={};atts.forEach(function(a){st[a.student_id]=a.started_at});
   var tb=$("tSubs").tBodies[0];tb.innerHTML="";
-  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+awayCell(s)+exitLines(X[s.student_id],QS)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>")});
+  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+awayCell(s)+exitLines(X[s.student_id],QS)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>"+(paper?paperRow(s,QS,KEY):""))});
+  if(paper)paperWire(subs,t);
   var miss=studs.filter(function(s){return !done[s.student_id]});
   var mb=$("tMiss").tBodies[0];mb.innerHTML="";
   miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted":"Not started")+exitLines(X[s.student_id],QS)+"</td></tr>")});
