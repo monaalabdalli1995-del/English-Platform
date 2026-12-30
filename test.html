@@ -52,7 +52,7 @@ button.big{width:100%;margin-top:16px;font-size:17px;font-weight:700;padding:14p
       <li>The recording plays <b>once</b>. You cannot pause, replay or go back.</li>
       <li>The questions for each part appear when that part starts and close when it ends.</li>
       <li>You have <b>one attempt only</b>, on any device.</li>
-      <li>Use headphones or turn the volume up. Do not close or refresh this page.</li>
+      <li>Use headphones or turn the volume up. On iPhone, turn off silent mode. Do not close or refresh this page.</li>
       <li>Your answers are sent to your teacher <b>automatically</b> at the end.</li>
     </ul>
     <ul class="rules" id="secRules" style="display:none;color:#7f1d1d">
@@ -106,7 +106,7 @@ var START={too_early:"The test has not started yet. Try again at the start time.
 fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   T=d;SEC=T.security||{};if(T.security)$("secRules").style.display="block";document.title=T.title;$("title").textContent=T.title;
   $("meta").textContent=T.questions.length+" questions · "+T.parts.length+" parts · 5 marks · about "+Math.round(T.end/60)+" minutes";
-  au.src=T.audio;if(T.idLabel)$("sidL").textContent=T.idLabel;
+  waLoad(T.audio);if(T.idLabel)$("sidL").textContent=T.idLabel;
   var prev=load();
   if(prev&&prev.done){st=prev;showDone();return}
   if(prev&&prev.sid){$("sid").value=prev.sid}
@@ -119,14 +119,15 @@ $("sid").addEventListener("input",chk);
 $("go").addEventListener("click",function(){
   var sid=$("sid").value.replace(/\D/g,"");
   $("go").disabled=true;$("err1").style.display="none";
+  waUnlock();
   if(sid===LECT){ // lecturer preview: runs the whole test, records nothing
-    try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}
+    if(WA.mode==="el"){try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}}
     PREVIEW=true;st={sid:sid,ans:{},order:{},name:"Lecturer preview",grp:"-",log:[],away:0,awaySec:0,hardExits:0,trWarn:0};
     T.questions.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuffle(q.o)});
     st.startedAt=Date.now();begin(0);return;
   }
   // unlock audio inside the tap
-  try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}
+  if(WA.mode==="el"){try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}}
   rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
     if(!r.ok){err(START[r.reason]||REASONS[r.reason]||"Error. Try again.");$("go").disabled=false;return}
     var prev=load();
@@ -146,6 +147,52 @@ function lockControls(){
     }
   }catch(e){}
 }
+
+// ---------- audio engine ----------
+// The recording plays through Web Audio, not an <audio> element, so the phone shows NO media
+// notification or lock-screen player: there is nothing to pause, skip or drag. Playback follows
+// the real clock; if the phone pauses it, it restarts at the right place. Old browsers fall back
+// to the <audio> element with the clock guard.
+var WA={mode:"wa",ctx:null,buf:null,src:null,t0:0,ready:false,failed:false};
+function waFail(url){WA.failed=true;WA.mode="el";au.src=url}
+function waLoad(url){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC||!window.fetch){waFail(url);return}
+  try{WA.ctx=new AC({sampleRate:16000})}catch(e){try{WA.ctx=new AC()}catch(e2){waFail(url);return}}
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){
+    return new Promise(function(ok,no){var p=WA.ctx.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)})
+  }).then(function(b){WA.buf=b;WA.ready=true;if(started&&!finished)waSync(true)}).catch(function(){
+    if(!started)waFail(url);else{WA.mode="el";au.src=url;try{au.currentTime=expected();au.play()}catch(e){}}
+  });
+}
+function waUnlock(){
+  if(!WA.ctx||WA.mode==="el")return;
+  try{WA.ctx.resume()}catch(e){}
+  try{var s=WA.ctx.createBufferSource();s.buffer=WA.ctx.createBuffer(1,1,WA.ctx.sampleRate);s.connect(WA.ctx.destination);s.start(0)}catch(e){}
+}
+function waStop(){try{if(WA.src){WA.src.onended=null;WA.src.stop()}}catch(e){}WA.src=null}
+function waStart(at){
+  waStop();if(!WA.ready)return;
+  at=Math.max(0,Math.min(at,WA.buf.duration-0.2));
+  var s=WA.ctx.createBufferSource();s.buffer=WA.buf;s.connect(WA.ctx.destination);
+  s.onended=function(){if(WA.src===s&&started&&expected()>=T.end-1)finish()};
+  s.start(0,at);WA.src=s;WA.t0=WA.ctx.currentTime-at;
+}
+function waSync(force){
+  if(WA.mode==="el"||!started||finished)return;
+  if(!WA.ready){$("liveTxt").textContent="Loading the recording…";return}
+  if(WA.ctx.state!=="running"){try{WA.ctx.resume()}catch(e){}
+    if(WA.ctx.state==="suspended"&&!document.hidden){$("over").style.display="flex"}}
+  else{$("over").style.display="none";$("liveTxt").textContent="Recording playing"}
+  var exp=expected();
+  if(exp>=T.end-0.3)return;
+  var pos=WA.ctx.currentTime-WA.t0;
+  if(force||!WA.src||Math.abs(pos-exp)>1.5)waStart(exp);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){waSync(true)},300)});
+window.__audioState=function(){return {mode:WA.mode,ready:WA.ready,rate:WA.ctx&&WA.ctx.sampleRate,ctx:WA.ctx&&WA.ctx.state,playing:!!WA.src,pos:WA.src?+(WA.ctx.currentTime-WA.t0).toFixed(1):null,expected:st&&st.startedAt?+expected().toFixed(1):null,element:au.getAttribute('src')}};
+try{if("mediaSession" in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState="none"}}catch(e){}
 function expected(){return Math.min((Date.now()-st.startedAt)/1000,T.end)}
 // keep the recording on the real clock: any jump forward or back is undone
 function guard(){
@@ -158,7 +205,8 @@ au.addEventListener("ratechange",function(){if(au.playbackRate!==1)au.playbackRa
 function begin(at){
   lockControls();
   started=true;$("top").style.display="block";show("s-wait");
-  try{if(at>0)au.currentTime=at;var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}
+  if(WA.mode==="el"){try{if(at>0)au.currentTime=at;var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}}
+  else waSync(true);
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(e){}
   tick=setInterval(update,200);
   drawWM();watchTranslate();
@@ -193,8 +241,8 @@ function renderPart(P){
 
 function update(){
   if(!started||finished)return;
-  guard();
-  var t=au.currentTime||0;$("barI").style.width=Math.min(100,t/T.end*100)+"%";
+  var t;
+  if(WA.mode==="el"){guard();t=au.currentTime||0}else{waSync(false);t=expected()}$("barI").style.width=Math.min(100,t/T.end*100)+"%";
   var open=0;T.parts.forEach(function(P){if(t>=P.show&&t<P.lock)open=P.n});
   if(open!==cur){cur=open;
     if(open){renderPart(T.parts[open-1]);show("s-part");$("partTxt").textContent="Part "+open+" of "+T.parts.length}
@@ -209,12 +257,14 @@ au.addEventListener("ended",function(){if(started&&expected()>=T.end-1)finish();
 au.addEventListener("pause",function(){if(started&&!finished&&!au.ended){try{var p=au.play();if(p&&p.catch)p.catch(function(){$("over").style.display="flex"})}catch(e){}}});
 au.addEventListener("playing",function(){$("over").style.display="none";$("liveTxt").textContent="Recording playing"});
 au.addEventListener("waiting",function(){$("liveTxt").textContent="Loading…"});
-$("ovB").addEventListener("click",function(){var el=Math.min((Date.now()-st.startedAt)/1000,T.end-1);try{au.currentTime=el;au.play()}catch(e){}$("over").style.display="none"});
+$("ovB").addEventListener("click",function(){
+  if(WA.mode!=="el"){waUnlock();waSync(true);$("over").style.display="none";return}
+  var el=Math.min((Date.now()-st.startedAt)/1000,T.end-1);try{au.currentTime=el;au.play()}catch(e){}$("over").style.display="none"});
 window.addEventListener("beforeunload",function(e){if(started&&!finished){e.preventDefault();e.returnValue=""}});
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 
 function finish(){
-  if(finished)return;finished=true;started=false;clearInterval(tick);try{au.pause()}catch(e){}
+  if(finished)return;finished=true;started=false;clearInterval(tick);try{au.pause()}catch(e){}waStop();
   $("top").style.display="none";clearInterval(trTimer);
   if(PREVIEW){st.done=true;st.mark=null;show("s-done");$("dN").textContent="Lecturer preview";$("dS").textContent="Preview";$("dC").textContent="Nothing was recorded.";return}
   send();
@@ -233,7 +283,7 @@ setInterval(function(){if(!SEC.watermark||!st||finished)return;
   if(!$("wm")){var d=document.createElement("div");d.id="wm";document.body.appendChild(d)}
   if(!$("wm").firstChild)drawWM();},1500);
 function modal(title,body,stop,cb){$("mTitle").textContent=title;$("mBody").innerHTML=body;var m=$("modal");m.className=stop?"stop":"";m.style.display="flex";
-  $("mOk").textContent=stop?"Close":"I understand";$("mOk").onclick=function(){m.style.display="none";if(cb)cb();try{if(started&&au.paused)au.play()}catch(e){}}}
+  $("mOk").textContent=stop?"Close":"I understand";$("mOk").onclick=function(){m.style.display="none";if(cb)cb();try{if(started){if(WA.mode==="el"){if(au.paused)au.play()}else{waUnlock();waSync(true)}}}catch(e){}}}
 function endTest(reason){
   if(!st||finished||st.cancelled)return;st.cancelled=reason;save();
   modal("Your test has ended","Your answers have been sent to Dr. Mona with the reason:<br><br><b>"+reason+"</b>",true,null);
