@@ -1,0 +1,258 @@
+{
+ "id": "taj-it3-listening-2",
+ "title": "English for IT 3 – Listening Test 2",
+ "course": "English Language III (GH231)",
+ "audio": "audio/taj-it3-listening-2.mp3",
+ "end": 741.9,
+ "parts": [
+  {
+   "n": 1,
+   "show": 24,
+   "lock": 241.9,
+   "range": "Questions 1–5",
+   "intro": "You will hear a new employee talking to a receptionist at an IT company."
+  },
+  {
+   "n": 2,
+   "show": 241.9,
+   "lock": 385.1,
+   "range": "Questions 6–10",
+   "intro": "You will hear an IT manager talking to new staff about some changes at a bank."
+  },
+  {
+   "n": 3,
+   "show": 385.1,
+   "lock": 575.3,
+   "range": "Questions 11–15",
+   "intro": "You will hear a teacher talking to two IT students about their project."
+  },
+  {
+   "n": 4,
+   "show": 575.3,
+   "lock": 738.7,
+   "range": "Questions 16–20",
+   "intro": "You will hear a trainer talking to IT trainees about a visit to a data centre."
+  }
+ ],
+ "example": "Department: <b>IT Support</b> · First name: <b>Sara</b>",
+ "questions": [
+  {
+   "p": 1,
+   "n": 1,
+   "t": "text",
+   "q": "Surname: (ONE WORD ONLY)"
+  },
+  {
+   "p": 1,
+   "n": 2,
+   "t": "mc",
+   "q": "When does Sara start work?",
+   "o": [
+    "on Sunday",
+    "on Monday",
+    "on Tuesday"
+   ]
+  },
+  {
+   "p": 1,
+   "n": 3,
+   "t": "mc",
+   "q": "What does Sara need for the badge?",
+   "o": [
+    "her passport",
+    "a laptop",
+    "a photo"
+   ]
+  },
+  {
+   "p": 1,
+   "n": 4,
+   "t": "mc",
+   "q": "When will the badge be ready?",
+   "o": [
+    "on Thursday",
+    "tomorrow morning",
+    "next week"
+   ]
+  },
+  {
+   "p": 1,
+   "n": 5,
+   "t": "mc",
+   "q": "Where will Sara collect the badge?",
+   "o": [
+    "at reception",
+    "from the IT office",
+    "from the main office"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 6,
+   "t": "mc",
+   "q": "In the past, employees used to write customer requests",
+   "o": [
+    "on paper",
+    "in emails",
+    "on the shared drive"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 7,
+   "t": "mc",
+   "q": "What was replaced last month?",
+   "o": [
+    "the printers",
+    "the routers",
+    "the old computers"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 8,
+   "t": "mc",
+   "q": "Why was the operating system upgraded?",
+   "o": [
+    "It was too old.",
+    "It was not compatible with the new software.",
+    "It was too expensive."
+   ]
+  },
+  {
+   "p": 2,
+   "n": 9,
+   "t": "mc",
+   "q": "When are the computers maintained?",
+   "o": [
+    "every Thursday",
+    "every Sunday",
+    "every month"
+   ]
+  },
+  {
+   "p": 2,
+   "n": 10,
+   "t": "mc",
+   "q": "When is a backup created?",
+   "o": [
+    "every morning",
+    "every Friday",
+    "every night"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 11,
+   "t": "text",
+   "q": "The students must send their plan to Mr. ……… (ONE WORD ONLY)"
+  },
+  {
+   "p": 3,
+   "n": 12,
+   "t": "mc",
+   "q": "Who are the target users of the app?",
+   "o": [
+    "teachers",
+    "IT staff",
+    "first-year students"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 13,
+   "t": "mc",
+   "q": "What is the main objective of the app?",
+   "o": [
+    "to save time",
+    "to make money",
+    "to teach students"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 14,
+   "t": "mc",
+   "q": "What does Mariam enjoy?",
+   "o": [
+    "writing the code",
+    "designing the interface",
+    "testing the app"
+   ]
+  },
+  {
+   "p": 3,
+   "n": 15,
+   "t": "mc",
+   "q": "What do the students have to do before Sunday?",
+   "o": [
+    "list the requirements",
+    "write the code",
+    "meet Mr. Rahuma"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 16,
+   "t": "mc",
+   "q": "Where will the trainees meet?",
+   "o": [
+    "in the car park",
+    "at the main entrance",
+    "at the reception"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 17,
+   "t": "mc",
+   "q": "How will they go to the data centre?",
+   "o": [
+    "through the double doors, then into the lift",
+    "around the building, then past the car park",
+    "across the hall, past the reception, along the corridor"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 18,
+   "t": "mc",
+   "q": "What don't the trainees have to bring?",
+   "o": [
+    "laptops",
+    "ID badges",
+    "questions"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 19,
+   "t": "mc",
+   "q": "What mustn't the trainees do?",
+   "o": [
+    "ask questions",
+    "wear badges",
+    "take photos"
+   ]
+  },
+  {
+   "p": 4,
+   "n": 20,
+   "t": "mc",
+   "q": "When must they send the report?",
+   "o": [
+    "on the same day",
+    "on Sunday",
+    "on Thursday"
+   ]
+  }
+ ],
+ "security": {
+  "watermark": true,
+  "blockTranslate": true,
+  "graceSec": 3,
+  "maxExits": 3,
+  "wmText": "ENGLISH FOR IT 3 – LISTENING TEST 2"
+ },
+ "idLabel": "Your exam code (6 digits, from Dr. Mona)"
+}

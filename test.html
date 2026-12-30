@@ -60,7 +60,7 @@ button.big{width:100%;margin-top:16px;font-size:17px;font-weight:700;padding:14p
       <li><b>Translating the page is not allowed.</b> If the page is translated, your test ends immediately.</li>
       <li>Screenshots and photos are not allowed. Your name and ID are printed across the screen.</li>
     </ul>
-    <label class="f" for="sid">Student ID (رقم القيد)</label>
+    <label class="f" for="sid" id="sidL">Student ID (رقم القيد)</label>
     <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="10">
     <button class="big" id="go" disabled>Start the test</button>
     <div class="err" id="err1"></div>
@@ -106,7 +106,7 @@ var START={too_early:"The test has not started yet. Try again at the start time.
 fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   T=d;SEC=T.security||{};if(T.security)$("secRules").style.display="block";document.title=T.title;$("title").textContent=T.title;
   $("meta").textContent=T.questions.length+" questions · "+T.parts.length+" parts · 5 marks · about "+Math.round(T.end/60)+" minutes";
-  au.src=T.audio;
+  au.src=T.audio;if(T.idLabel)$("sidL").textContent=T.idLabel;
   var prev=load();
   if(prev&&prev.done){st=prev;showDone();return}
   if(prev&&prev.sid){$("sid").value=prev.sid}
