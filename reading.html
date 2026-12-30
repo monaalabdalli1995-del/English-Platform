@@ -171,6 +171,7 @@ function loadDoc(id){
 loadDoc(testId).then(function(d){
   T=d;DUR=T.duration||3600;document.title=T.title;
   SEC=T.security||{};
+  watchTranslate();
   $("title").textContent=T.title;
   $("meta").textContent=T.questions.length+" questions · "+T.passages.length+" passages · "+T.max_mark+" marks · "+Math.round(DUR/60)+" minutes";
   var prev=load();
