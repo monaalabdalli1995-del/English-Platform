@@ -54,7 +54,7 @@ th{background:#f8f9fb;position:sticky;top:0}.pill{display:inline-block;padding:2
 (function(){
 var sb=supabase.createClient(APP.SUPABASE_URL,APP.SUPABASE_KEY);
 var $=function(i){return document.getElementById(i)};
-var curTest=null,lastRows=[];
+var curTest=null,lastRows=[],live=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function base(){return location.href.replace(/admin\.html.*$/,"")}
 
@@ -105,13 +105,23 @@ function awayCell(s){
   return head;
 }
 // card tests: one line for each exit, with clock time, length, card and question
-var KIND={left:"left the page",translate:"tried to translate",screenshot:"pressed the screenshot key"};
+var KIND={left:"left the page",translate:"translated the page",screenshot:"pressed the screenshot key",glance:"lost focus for a moment (not counted)",copy:"tried to copy",device:"opened the test on another device"};
+// strict card tests: one summary line, then every event; a cancelled test can be restored by the lecturer
+function strictCell(s,L){
+  L=L||[];var n=function(k){return L.filter(function(e){return e.kind===k}).length},p=[];
+  if(n("left"))p.push("left "+n("left")+"\u00d7 ("+dur(s.away_seconds||0)+")");if(n("translate"))p.push("translated "+n("translate")+"\u00d7");
+  if(n("copy"))p.push("copy "+n("copy")+"\u00d7");if(n("screenshot"))p.push("screenshot "+n("screenshot")+"\u00d7");if(n("device"))p.push("second device "+n("device")+"\u00d7");
+  var r=(s.events||{}).restored;
+  return (s.cancelled?"<span style='color:#fff;background:#b42318;padding:2px 6px;border-radius:4px;font-weight:700'>CANCELLED</span><div style='color:#b42318;margin:3px 0'>"+esc(s.cancelled)+"</div><button class='alt' data-restore='"+s.id+"'>Accept and count the mark</button><br>":"")+
+    (r?"<div style='color:#0f7a4a'>Restored by the lecturer. Reason for cancellation: "+esc(r)+"</div>":"")+
+    (p.length?"<span style='color:#b42318;font-weight:700'>"+p.join(" · ")+"</span>":"<span style='color:#0f7a4a'>stayed</span>");
+}
 function exitLines(L,Q){
   if(!L||!L.length)return "";
   return "<div style='font-size:13px;margin-top:5px;line-height:1.5;text-align:left'>"+L.map(function(e){
     var q=(Q||[]).filter(function(x){return x.n===e.question})[0];
     return "<div style='margin-bottom:5px'><b>"+new Date(e.left_at).toLocaleTimeString("en-GB",{timeZone:"Africa/Tripoli"})+"</b> &middot; "+(KIND[e.kind]||esc(e.kind))+
-      (e.kind==="left"?" &middot; <b style='color:#b42318'>"+(e.seconds==null?"did not return":dur(e.seconds))+"</b>":"")+" &middot; "+(/^\d+$/.test(e.card)&&!(q&&q.items)?"card ":"question ")+esc(e.card)+
+      (e.kind==="left"||e.kind==="glance"?" &middot; <b style='color:#b42318'>"+(e.seconds==null?"did not return":dur(e.seconds))+"</b>":"")+" &middot; "+(/^\d+$/.test(e.card)&&!(q&&q.items)?"card ":"question ")+esc(e.card)+
       (q?"<br><span style='color:#555'>"+esc((q.q||q.first||(q.lines||q.given||[""]).join(" / ")).replace(/\*/g,""))+(q.base?" ("+esc(q.base)+")":"")+"</span>":"")+"</div>"}).join("")+"</div>";
 }
 // written paper: every answer with its points; Dr. Mona marks Questions 23-25 and the writing here
@@ -146,7 +156,8 @@ function paperWire(subs,t){
     };
   });
 }
-async function showTest(t){
+async function showTest(t,quiet){
+  var strict=t.player==="cards.html";
   curTest=t;$("detail").style.display="block";$("dTitle").textContent=t.title;
   var [{data:subs},{data:studs},{data:atts}]=await Promise.all([
     sb.from("submissions").select("*").eq("test_id",t.id).order("created_at"),
@@ -155,7 +166,7 @@ async function showTest(t){
   subs=subs||[];studs=studs||[];atts=atts||[];lastRows=subs;
   var X={},QS=[];
   var KEY={},paper=t.player==="midterm.html";
-  if(t.player==="vocab.html"||paper){
+  if(t.player==="vocab.html"||strict||paper){
     var ex=await sb.from("exit_log").select("*").eq("test_id",t.id).order("seq"),qq=await sb.from("tests").select("questions,answer_key").eq("id",t.id).single();
     (ex.data||[]).forEach(function(e){(X[e.student_id]=X[e.student_id]||[]).push(e)});QS=(qq.data&&qq.data.questions)||[];
     if(paper){KEY=(qq.data.answer_key||{}).items||{};QS=(QS.screens||[]).map(function(q){q.n=q.s;q.q0=q.q;return q});
@@ -163,22 +174,29 @@ async function showTest(t){
   }
   var done={};subs.forEach(function(s){done[s.student_id]=1});var st={};atts.forEach(function(a){st[a.student_id]=a.started_at});
   var tb=$("tSubs").tBodies[0];tb.innerHTML="";
-  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+awayCell(s)+exitLines(X[s.student_id],QS)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>"+(paper?paperRow(s,QS,KEY):""))});
+  subs.forEach(function(s,i){tb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td><b>"+esc(s.mark)+"</b></td><td>"+esc(s.correct)+"/"+esc(s.total)+"</td><td>"+(strict?strictCell(s,X[s.student_id]):awayCell(s))+exitLines(X[s.student_id],QS)+"</td><td>"+new Date(s.created_at).toLocaleString()+"</td></tr>"+(paper?paperRow(s,QS,KEY):""))});
   if(paper)paperWire(subs,t);
+  var CP={};if(strict){var cp=await sb.from("card_progress").select("student_id,pos").eq("test_id",t.id);(cp.data||[]).forEach(function(c){CP[c.student_id]=c.pos})}
+  [].forEach.call(document.querySelectorAll("[data-restore]"),function(b){b.onclick=async function(){
+    var s=subs.filter(function(x){return String(x.id)===b.dataset.restore})[0],m=Math.round(s.correct*(t.max_mark||10)/s.total*100)/100;
+    if(!confirm("Count this test for "+s.full_name+"? The mark becomes "+m+"."))return;
+    var {error}=await sb.from("submissions").update({mark:m,cancelled:null,events:Object.assign({},s.events||{},{restored:s.cancelled})}).eq("id",s.id);
+    if(error)alert("Not saved: "+error.message);else showTest(t,true)}});
   var miss=studs.filter(function(s){return !done[s.student_id]});
   var mb=$("tMiss").tBodies[0];mb.innerHTML="";
-  miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted":"Not started")+exitLines(X[s.student_id],QS)+"</td></tr>")});
+  miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted"+(strict?" · card "+Math.min(20,(CP[s.student_id]||0)+1):""):"Not started")+exitLines(X[s.student_id],QS)+"</td></tr>")});
   var avg=subs.length?(subs.reduce(function(a,s){return a+Number(s.mark)},0)/subs.length).toFixed(2):"–";
   $("dStats").textContent=subs.length+" of "+studs.length+" students submitted · average mark "+avg+" / "+(t.max_mark||5);
-  $("detail").scrollIntoView({behavior:"smooth"});
+  if(!quiet)$("detail").scrollIntoView({behavior:"smooth"});
+  clearTimeout(live);if(strict&&t.is_open)live=setTimeout(function again(){if(curTest!==t)return;if(document.hidden){live=setTimeout(again,20000);return}showTest(t,true)},20000);
 }
 $("bRef").onclick=function(){if(curTest)showTest(curTest);loadTests()};
 $("bCsv").onclick=function(){
   if(!curTest)return;
   var n=0;lastRows.forEach(function(s){n=Math.max(n,Object.keys(s.answers||{}).length)});
-  var head=["Name","ID","Group","Mark /"+(curTest.max_mark||5),"Correct","Total","Left page","Seconds away","Minutes taken","Time"];for(var i=1;i<=n;i++)head.push("Q"+i);
+  var head=["Name","ID","Group","Mark /"+(curTest.max_mark||5),"Correct","Total","Left page","Seconds away","Minutes taken","Time"];if(curTest.player==="cards.html")head.push("Cancelled","Times translated");for(var i=1;i<=n;i++)head.push("Q"+i);
   var lines=[head];
-  lastRows.forEach(function(s){var r=[s.full_name,s.student_id,s.grp,s.mark,s.correct,s.total,(s.away_count==null?"":s.away_count),(s.away_seconds==null?"":s.away_seconds),(s.elapsed_seconds==null?"":Math.round(s.elapsed_seconds/60)),new Date(s.created_at).toLocaleString()];for(var i=1;i<=n;i++)r.push((s.answers||{})[i]||"");lines.push(r)});
+  lastRows.forEach(function(s){var r=[s.full_name,s.student_id,s.grp,s.mark,s.correct,s.total,(s.away_count==null?"":s.away_count),(s.away_seconds==null?"":s.away_seconds),(s.elapsed_seconds==null?"":Math.round(s.elapsed_seconds/60)),new Date(s.created_at).toLocaleString()];if(curTest.player==="cards.html")r.push(s.cancelled||"",s.translate_warnings||0);for(var i=1;i<=n;i++)r.push((s.answers||{})[i]||"");lines.push(r)});
   var csv="\ufeff"+lines.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=curTest.id+"-results.csv";document.body.appendChild(a);a.click();a.remove();
 };
