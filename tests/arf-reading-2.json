@@ -1,0 +1,358 @@
+{
+ "id": "arf-reading-2",
+ "title": "Advanced Reading 1 – Online Reading Test 2",
+ "course": "Advanced Reading 1",
+ "lecturer": "Dr. Mona Alabdli",
+ "duration": 3600,
+ "max_mark": 10,
+ "source": "Effective Reading 4, Units 2 and 5 (Macmillan)",
+ "security": {
+  "watermark": true,
+  "wmText": "EL344 ONLINE TEST 2",
+  "maxExits": 3,
+  "warnAt": 2,
+  "graceSec": 5,
+  "blockTranslate": true
+ },
+ "passages": [
+  {
+   "n": 1,
+   "title": "Travellers' tales",
+   "lettered": true,
+   "paras": [
+    [
+     "",
+     "The Internet may make it easier to chat to our global neighbours, but the world still holds surprises for travellers. In this month's edition of Working Overseas, we speak to four people about their experiences in a foreign country."
+    ],
+    [
+     "A",
+     "<b>Jeff Stevens.</b> Originally from a small farming town in the midwest of the United States, Jeff surfed the net to find his first teaching job. He was lucky almost straight away, finding a full-time job in Lisbon, the capital of Portugal, but he took a while to get used to the language. 'I'd tried to study Portuguese before I arrived and I was doing pretty well, but when I got to Lisbon I found that the sounds bore no relation to the words on the page. After a month or two, I really got into it and stopped feeling like a complete alien. By the time I left, I could communicate well enough to get by.' Coming from a relatively new country, Jeff was impressed by the importance the Portuguese place on their past. 'In the old parts of the city, the houses are covered with beautifully illustrated tiles depicting famous scenes from past centuries. The locals are very proud of them and lots of my students would take me on walking tours to show me their favourites. I can't see many Americans spending time showing visitors around their cities, at least, not for free.'"
+    ],
+    [
+     "B",
+     "<b>Jane Hilton.</b> Taking a break from her job in Australia, Jane packed her bags for the United States, initially for a holiday. She started off in California where she found it was 'a lot less liberal than I'd expected'. She explains, 'I was on the beach and took off my top. A lifeguard immediately came zooming along on a scooter and told me it was a $90 instant fine. Anyway, he let me off because I was a foreigner,' she laughs. And what other cultural differences did Jane come up against? 'When I was trying to get waitressing work, I didn't have a car and was quite intimidated at the thought of driving on the freeway — it's too fast and they drive on the other side of the road!' So she looked around for a bus, but found there weren't any. 'Apparently, a petrochemical company had bought the whole transport system and then phased it out. In the end, I walked long distances, which was another strange thing to do, and got told off again — this time by a cop for loitering, when in actual fact I was just standing there.' And how did Jane get on at work? 'American waiters and waitresses are very courteous, so I was probably more abrupt and straightforward and a bit of a novelty, and I got good tips. It was interesting because people I'd barely laid eyes on were prepared to tell me the most amazingly private things — about their divorces and breast augmentations, for example. Australians would find that really weird! Despite my problems, though, I had a great time in the States. The American can-do attitude is very infectious and the people ooze positivity.'"
+    ],
+    [
+     "C",
+     "<b>Martin McMorrow.</b> Despite his London roots, Martin found himself quite disoriented in the even bigger city of São Paulo, Brazil. 'There are so many similar apartment buildings, you don't get a sense of where you are,' he says, 'and it's very difficult to find the bus stops because most of them are just small, green, wooden poles with nothing written on them. For a long time, the routes were a complete mystery!' Martin still managed to find his way to the local churrascaria restaurant where the waiters come round with vast plates of meat. 'You have this little disc on your table. If you turn up the green side, they come and serve you. When you're full, you turn it over to red and it means, stop, I'm about to explode!' Martin also quickly adapted to the Brazilian habit of heading for the beach every weekend. However, there was one aspect of beach culture that he found rather unusual. 'People will try to sell you anything, like normal umbrellas — which is the last thing you'd want at the beach — or clothes or electrical goods, and you don't even have your wallet, so it seems a bit optimistic! But a really nice thing was the coconut milk — they chop off the top and give you a straw!'"
+    ],
+    [
+     "D",
+     "<b>Guiliana Silveira.</b> Guiliana went to England to take a two-week course for foreign teachers of English, but ended up staying for ten years. 'I fell in love with London and decided to stay there!' she explains. 'I remember the first time I went to Camden Town, I was just in awe of all the different looks. You can dress down, be eccentric, be a punk, and no one bats an eyelid.' Another aspect of London life that Guiliana found different was its multi-cultural population. 'I've never seen so many different nationalities, and from places I'd never heard of! People seemed to co-exist really well then, whereas now I feel that people are a bit more suspicious of each other. That's a pity.' Guiliana was also astounded by the number of charity shops in the high streets. 'It's not very common at all in Brazil to buy used stuff. You donate it to schools and they take it to the poor. For me, that was quite unique to London.'"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "A thousand years of foot binding",
+   "lettered": false,
+   "paras": [
+    "There are a number of legends concerning the origins of foot binding, but it seems likely that it started as a fashion among court dancers of the T'ang Dynasty (A.D. 618–690). It then became a required procedure for all royal females, and then girls of wealthy families. These women inevitably became confined to their home and were dependent on personal servants for their every need. This left them powerless and subservient to their husbands and other males in their family — which was part of Confucian thinking.",
+    "What may have started out as a fashion for small feet quickly became a symbol of social status. In other words, bound feet were necessary to protect the honour of a family. While we may feel great sympathy for these upper-class women, the situation of women of lower classes who were expected to continue with heavy labour at home and in the fields must have been far worse. And as the practice spread throughout the general population of China and lasted for nearly one thousand years, it is estimated that nearly a billion women endured the suffering it inflicted.",
+    "There were variations in the procedure itself, but the following provides a general overview. Between the ages of four and seven, usually during winter time, when the cold would numb the pain, a girl's four small toes were broken and forced under the sole of her foot. A bandage was tightly wrapped around the toes, keeping them in place. It was further tightened each day and this continued for at least another two years until the girl's feet were virtually useless.",
+    "In addition to being subjected to this pain, a woman with bound feet would be at risk of infection if her toenails cut into her foot. The lack of circulation could also result in gangrene, so the foot had to be massaged daily to get the blood moving. Pus and blood had to be washed away every day as the smell was highly offensive. However, women's bound feet could also be the subject of erotic poetry and many considered that no woman could be seen as desirable without them.",
+    "When the time came, it would be a girl's own mother who broke her toes and bound her feet. This may seem to us inexplicably cruel, but we have to consider that this was the only way to ensure a daughter could get married, no matter whether she was from a rich or poor family. Unbound feet meant shame and therefore social exclusion for her family.",
+    "There was a weak attempt during the Qing Dynasty to put an end to foot binding, but tradition could not be defeated. The next attempt was nearly 270 years later when Sun Yat-Sen declared the practice to be illegal in the 1911 revolution. But it was not until the Anti-Foot Binding Movement in the 1920s that the practice finally and quickly came to an end.",
+    "How did members of the movement convince the vast population of China to turn so rapidly against a thousand-year-old tradition? Primarily, they pointed out how the rest of the world was laughing at this cruel and primitive custom, unique to China. They protested that weak women could only produce weak boys. They said that women could not share equal status or be as useful with their feet bound, so at last this practice came to an end. It is still possible to find old women with tiny broken feet in parts of China and Taiwan. We can only begin to imagine the suffering that they and their female ancestors had to endure."
+   ]
+  }
+ ],
+ "people": [
+  [
+   "A",
+   "Jeff Stevens"
+  ],
+  [
+   "B",
+   "Jane Hilton"
+  ],
+  [
+   "C",
+   "Martin McMorrow"
+  ],
+  [
+   "D",
+   "Guiliana Silveira"
+  ]
+ ],
+ "words": [
+  [
+   "A",
+   "mother"
+  ],
+  [
+   "B",
+   "shame"
+  ],
+  [
+   "C",
+   "status"
+  ],
+  [
+   "D",
+   "backward"
+  ],
+  [
+   "E",
+   "servants"
+  ],
+  [
+   "F",
+   "wealth"
+  ],
+  [
+   "G",
+   "illegal"
+  ],
+  [
+   "H",
+   "doctor"
+  ]
+ ],
+ "sections": [
+  {
+   "p": 1,
+   "from": 1,
+   "to": 6,
+   "range": "Questions 1–6",
+   "title": "Classification",
+   "instr": "Which traveller does each statement describe? <b>NB You may use any letter more than once.</b>"
+  },
+  {
+   "p": 1,
+   "from": 7,
+   "to": 9,
+   "range": "Questions 7–9",
+   "title": "Matching information",
+   "instr": "Which traveller's section contains the following information?"
+  },
+  {
+   "p": 1,
+   "from": 10,
+   "to": 11,
+   "range": "Questions 10–11",
+   "title": "Multiple choice",
+   "instr": "Choose <b>TWO</b> answers. Choose a different one for each of the two questions."
+  },
+  {
+   "p": 2,
+   "from": 12,
+   "to": 17,
+   "range": "Questions 12–17",
+   "title": "Note completion",
+   "instr": "Complete the notes. Write <b>NO MORE THAN TWO WORDS OR A NUMBER</b> from the passage for each answer."
+  },
+  {
+   "p": 2,
+   "from": 18,
+   "to": 21,
+   "range": "Questions 18–21",
+   "title": "Summary completion from a list",
+   "instr": "Complete the summary using the list of words, <b>A–H</b>. Write the <b>letter</b>.<br><br><i>The writer explains that bound feet soon stopped being a matter of fashion and became a mark of (18) ______ instead. A family whose daughter had normal feet suffered (19) ______, so the binding was carried out by the girl's own (20) ______. The campaigners of the 1920s finally succeeded by arguing that the custom made China look (21) ______ in the eyes of other countries.</i>"
+  },
+  {
+   "p": 2,
+   "from": 22,
+   "to": 24,
+   "range": "Questions 22–24",
+   "title": "True / False / Not Given",
+   "instr": "Do the following statements agree with the information in the passage?"
+  }
+ ],
+ "questions": [
+  {
+   "p": 1,
+   "n": 1,
+   "t": "bank",
+   "bank": "people",
+   "q": "was fined, or nearly fined, for breaking a local rule"
+  },
+  {
+   "p": 1,
+   "n": 2,
+   "t": "bank",
+   "bank": "people",
+   "q": "found the bus stops almost impossible to identify"
+  },
+  {
+   "p": 1,
+   "n": 3,
+   "t": "bank",
+   "bank": "people",
+   "q": "was surprised by how proud local people were of their history"
+  },
+  {
+   "p": 1,
+   "n": 4,
+   "t": "bank",
+   "bank": "people",
+   "q": "was surprised by how freely strangers spoke about personal matters"
+  },
+  {
+   "p": 1,
+   "n": 5,
+   "t": "bank",
+   "bank": "people",
+   "q": "stayed in the country far longer than originally planned"
+  },
+  {
+   "p": 1,
+   "n": 6,
+   "t": "bank",
+   "bank": "people",
+   "q": "found the spoken form of the language very different from the written form"
+  },
+  {
+   "p": 1,
+   "n": 7,
+   "t": "bank",
+   "bank": "people",
+   "q": "a description of a system for telling staff when to stop serving you"
+  },
+  {
+   "p": 1,
+   "n": 8,
+   "t": "bank",
+   "bank": "people",
+   "q": "a comment that attitudes in the country have changed since the writer first arrived"
+  },
+  {
+   "p": 1,
+   "n": 9,
+   "t": "bank",
+   "bank": "people",
+   "q": "a reference to being treated more leniently because of being from abroad"
+  },
+  {
+   "p": 1,
+   "n": 10,
+   "t": "mc",
+   "q": "Which <b>TWO</b> things does Guiliana say she found unusual about London?",
+   "o": [
+    "the freedom to dress however you want",
+    "the low cost of public transport",
+    "the large number of charity shops",
+    "the quality of the English courses",
+    "the friendliness of waiters and waitresses"
+   ],
+   "shuffle": true
+  },
+  {
+   "p": 1,
+   "n": 11,
+   "t": "mc",
+   "q": "Which <b>TWO</b> things does Guiliana say she found unusual about London? (second answer)",
+   "o": [
+    "the freedom to dress however you want",
+    "the low cost of public transport",
+    "the large number of charity shops",
+    "the quality of the English courses",
+    "the friendliness of waiters and waitresses"
+   ],
+   "shuffle": true
+  },
+  {
+   "p": 2,
+   "n": 12,
+   "t": "text",
+   "q": "Foot binding probably began as a fashion among the ______ of the T'ang Dynasty."
+  },
+  {
+   "p": 2,
+   "n": 13,
+   "t": "text",
+   "q": "Upper-class women with bound feet had to depend on ______ for everything they needed."
+  },
+  {
+   "p": 2,
+   "n": 14,
+   "t": "text",
+   "q": "The procedure was usually carried out in ______, because the cold reduced the pain."
+  },
+  {
+   "p": 2,
+   "n": 15,
+   "t": "text",
+   "q": "Poor circulation in a bound foot could lead to ______."
+  },
+  {
+   "p": 2,
+   "n": 16,
+   "t": "text",
+   "q": "Foot binding was made illegal during the revolution of ______."
+  },
+  {
+   "p": 2,
+   "n": 17,
+   "t": "text",
+   "q": "The practice was finally ended by the ______ of the 1920s."
+  },
+  {
+   "p": 2,
+   "n": 18,
+   "t": "bank",
+   "bank": "words",
+   "q": "Gap 18 in the summary above"
+  },
+  {
+   "p": 2,
+   "n": 19,
+   "t": "bank",
+   "bank": "words",
+   "q": "Gap 19 in the summary above"
+  },
+  {
+   "p": 2,
+   "n": 20,
+   "t": "bank",
+   "bank": "words",
+   "q": "Gap 20 in the summary above"
+  },
+  {
+   "p": 2,
+   "n": 21,
+   "t": "bank",
+   "bank": "words",
+   "q": "Gap 21 in the summary above"
+  },
+  {
+   "p": 2,
+   "n": 22,
+   "t": "mc",
+   "q": "Women from poor families suffered less than women from wealthy families.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "shuffle": false
+  },
+  {
+   "p": 2,
+   "n": 23,
+   "t": "mc",
+   "q": "The bandage was loosened a little each day to reduce the risk of infection.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "shuffle": false
+  },
+  {
+   "p": 2,
+   "n": 24,
+   "t": "mc",
+   "q": "Some women with bound feet are still alive today.",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "shuffle": false
+  }
+ ],
+ "shuffleBanks": [
+  "words"
+ ]
+}

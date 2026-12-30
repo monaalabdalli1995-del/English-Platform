@@ -61,9 +61,24 @@ select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line
 .grid a.done{border-color:var(--ok);color:var(--ok);background:#effaf4}
 .note{font-size:14px;color:var(--mut);margin-top:10px}
 @media (min-width:860px){.psg{max-height:none}}
+
+#wm{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:.11}
+#wm b{position:absolute;white-space:nowrap;font:700 15px/1 system-ui,sans-serif;
+      color:#1f3a8a;transform:rotate(-28deg);transform-origin:0 0;letter-spacing:.5px}
+#modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,25,.93);display:none;
+       align-items:center;justify-content:center;padding:22px}
+#modal .card{background:#fff;border-radius:14px;padding:24px 20px;max-width:360px;text-align:center}
+#modal h3{margin:0 0 10px;font-size:19px;color:#b42318}
+#modal p{margin:0 0 16px;font-size:16px;line-height:1.5}
+#modal button{width:100%;padding:13px;font-size:16px;font-weight:700;border:0;border-radius:9px;
+              background:#1f3a8a;color:#fff}
+#modal.stop .card{border:3px solid #b42318}
+#modal.stop button{background:#b42318}
 </style>
 </head>
 <body class="notranslate">
+<div id="wm" aria-hidden="true"></div>
+<span id="canary" style="position:absolute;left:-9999px;top:0">reading</span>
 <div id="top"><div class="row"><span id="who"></span><span id="clock">60:00</span></div><div id="bar"><i id="barI"></i></div></div>
 <div id="tabs"><div class="in">
   <button data-go="p1">Passage 1</button><button data-go="p2">Passage 2</button><button data-go="rev">Send</button>
@@ -106,6 +121,9 @@ select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line
     <p class="sub">Your answers have been received by Dr. Mona. You can close this page.</p>
   </div></section>
 </main>
+<div id="modal"><div class="card">
+  <h3 id="mTitle"></h3><p id="mBody"></p><button id="mOk">I understand</button>
+</div></div>
 
 <script src="config.js"></script>
 <script>
@@ -115,6 +133,7 @@ var $=function(i){return document.getElementById(i)};
 var testId=new URLSearchParams(location.search).get("t")||"";
 var T=null, st=null, finished=false, tick=null, DUR=3600;
 var away=0, awaySec=0, leftAt=0, leftQ=0, awayLog=[];
+var SEC={}, hardExits=0, trWarn=0, cancelled=false, wmTimer=null;
 var LS="ep_"+testId;
 
 function rpc(fn,body){
@@ -151,6 +170,7 @@ function loadDoc(id){
 }
 loadDoc(testId).then(function(d){
   T=d;DUR=T.duration||3600;document.title=T.title;
+  SEC=T.security||{};
   $("title").textContent=T.title;
   $("meta").textContent=T.questions.length+" questions · "+T.passages.length+" passages · "+T.max_mark+" marks · "+Math.round(DUR/60)+" minutes";
   var prev=load();
@@ -177,7 +197,8 @@ $("go").addEventListener("click",function(){
       // each student sees the same list of headings/endings under DIFFERENT
       // letters, so "14 = iii" means nothing to anyone else
       st.bank={};
-      ["headings","endings"].forEach(function(bn){
+      // only banks whose letters do NOT appear in the passage may be relabelled
+      (T.shuffleBanks||["headings","endings"]).forEach(function(bn){
         if(!T[bn])return;
         var labels=T[bn].map(function(x){return x[0]});
         var texts=shuf(T[bn].map(function(x){return x[1]}),rr);
@@ -194,6 +215,85 @@ $("go").addEventListener("click",function(){
     save();begin();
   }).catch(function(){var e=$("err1");e.textContent="No internet connection. Check your connection and tap again.";e.style.display="block";$("go").disabled=false});
 });
+
+
+function drawWM(){
+  if(!SEC.watermark||!st) return;
+  var host=$("wm"); if(!host) return;
+  var txt=(SEC.wmText||"EXAM")+"  \u00b7  "+st.sid+"  \u00b7  DO NOT ANSWER";
+  var W=window.innerWidth, H=window.innerHeight, out="";
+  for(var y=-40;y<H+260;y+=86){
+    for(var x=-220;x<W+220;x+=330){
+      out+='<b style="left:'+x+'px;top:'+y+'px">'+txt+'</b>';
+    }
+  }
+  host.innerHTML=out;
+}
+window.addEventListener("resize",function(){clearTimeout(wmTimer);wmTimer=setTimeout(drawWM,250)});
+// if the overlay is removed or emptied, put it back
+setInterval(function(){
+  if(!SEC.watermark||!st||st.done) return;
+  var h=$("wm");
+  if(!h){ var d=document.createElement("div"); d.id="wm"; document.body.appendChild(d); }
+  if(!$("wm").firstChild) drawWM();
+},1500);
+
+// ---- warning / cancellation ----------------------------------------
+function modal(title, body, stop, cb){
+  $("mTitle").textContent=title; $("mBody").innerHTML=body;
+  var m=$("modal"); m.className = stop? "stop":"";
+  m.style.display="flex";
+  $("mOk").textContent = stop? "Close" : "I understand";
+  $("mOk").onclick=function(){ m.style.display="none"; if(cb)cb(); };
+}
+function cancelExam(reason){
+  if(cancelled||!st||st.done) return;
+  cancelled=true; st.cancelled=reason; save();
+  modal("Test cancelled",
+    "Your test has been cancelled and sent to Dr. Mona with the reason.<br><br><b>"+reason+"</b>",
+    true, null);
+  send(true);
+}
+function countExit(secs){
+  if(!st||st.done||cancelled) return;
+  var grace = (SEC.graceSec==null?5:SEC.graceSec);
+  if(secs < grace) return;                 // a notification, not a departure
+  hardExits++;
+  st.hardExits=hardExits; save();
+  var warnAt=SEC.warnAt||2, maxE=SEC.maxExits||3;
+  if(hardExits>=maxE){ cancelExam("Left the test page "+hardExits+" times"); }
+  else if(hardExits>=warnAt){
+    modal("Warning",
+      "You have left the test page <b>"+hardExits+" times</b>.<br><br>"+
+      "If you leave it <b>"+(maxE-hardExits)+" more time"+((maxE-hardExits)>1?"s":"")+
+      "</b>, your test will be cancelled automatically.", false, null);
+  }
+}
+
+// ---- translation detection -----------------------------------------
+function translated(){
+  var r=document.documentElement;
+  if(/translated-(ltr|rtl)/.test(r.className)) return true;
+  if(document.querySelector(".psg font, .q font, #box1 font, #box2 font")) return true;
+  var c=$("canary");
+  if(c && c.textContent.trim()!=="reading") return true;
+  return false;
+}
+function watchTranslate(){
+  if(!SEC.blockTranslate) return;
+  setInterval(function(){
+    if(!st||st.done||cancelled) return;
+    if(!translated()) return;
+    trWarn++;
+    st.trWarn=trWarn; save();
+    if(trWarn>=2){ cancelExam("Page translation detected"); }
+    else {
+      modal("Translation is not allowed",
+        "This page must stay in English. Turn the translation off now.<br><br>"+
+        "If it is detected again your test will be <b>cancelled</b>.", false, null);
+    }
+  },2500);
+}
 
 function left(){return Math.max(0,DUR-Math.floor((Date.now()-st.startedAt)/1000))}
 function two(n){return(n<10?"0":"")+n}
@@ -337,7 +437,7 @@ function send(auto){
     if(q.t==="bank"&&v)v=realLabel(q.bank,v);
     answers[q.n]=v;
   });
-  answers._meta={away:away,awaySec:awaySec,log:awayLog};
+  answers._meta={away:away,awaySec:awaySec,log:awayLog,hardExits:hardExits,trWarn:trWarn,cancelled:(st.cancelled||null)};
   rpc("submit_test",{p_test:testId,p_student:st.sid,p_answers:answers}).then(function(r){
     if(r.ok){finished=true;clearInterval(tick);st.done=true;st.mark=r.mark;st.correct=r.correct;st.total=r.total;save();showDone()}
     else if(r.reason==="already_submitted"){finished=true;st.done=true;save();showDone()}
@@ -379,6 +479,7 @@ function back(){ if(!leftAt)return;
   var secs=Math.round((Date.now()-leftAt)/1000);
   awaySec+=secs;
   awayLog.push({q:leftQ, min:elapsedMin(), sec:secs});
+  countExit(secs);
   if(awayLog.length>60)awayLog.shift();
   leftAt=0;
   if(st){st.away=away;st.awaySec=awaySec;st.awayLog=awayLog;save()} }
