@@ -188,7 +188,7 @@ fetch("tests/"+encodeURIComponent(testId.replace(/-preview$/,""))+".json",{cache
   $("opens").textContent=preview?"":T.opens;
   $("rules").innerHTML=
     "<li>There are <b>"+T.count+" cards</b> for "+T.max_mark+" marks. You have <b>"+mins+" minutes</b>.</li>"+
-    "<li>Each card has <b>"+CARD+" seconds</b>. On three cards you type one word; these have <b>"+TYPED+" seconds</b>.</li>"+
+    "<li>Each card has <b>"+CARD+" seconds</b>."+(T.typed===0?"":" On three cards you type one word; these have <b>"+TYPED+" seconds</b>.")+"</li>"+
     "<li><b>You cannot go back</b> to a card. One attempt, on one device only.</li>"+
     "<li><b>Stay on this page.</b> Every exit is recorded and reported. After "+MAXOUT+" exits, <b>the next exit cancels your test</b>.</li>"+
     "<li>If you are away for "+GRACE+" seconds or more, the card closes.</li>"+
@@ -325,7 +325,7 @@ var NOTICE="LIVE UNIVERSITY EXAMINATION · EL246 · Alrefaq University. AI assis
 function noticePic(w){return textPic(NOTICE,w,{size:10.5,lead:13.5,font:"Arial,Helvetica,sans-serif",ink:"#1d2321"})}
 function draw(anim){
   var q=Q[cur],s=suit(q),f=$("face");f.innerHTML="";
-  var hd=el("div","hd");hd.appendChild(el("div","ix s"+s,(cur+1)+PIP[s]));hd.appendChild(el("p",null,"<span id='lvT'>Level "+s+" of 3</span> · <b id='csec'></b>"));f.appendChild(el("div",null,"<i id='cbar'></i>")).id="ctime";f.appendChild(hd);
+  var hd=el("div","hd");hd.appendChild(el("div","ix s"+s,(cur+1)+PIP[s]));hd.appendChild(el("p",null,"<span id='lvT'>"+(T.levels===1?"Card "+(cur+1)+" of "+Q.length:"Level "+s+" of 3")+"</span> · <b id='csec'></b>"));f.appendChild(el("div",null,"<i id='cbar'></i>")).id="ctime";f.appendChild(hd);
   var mid=el("div","mid");f.appendChild(mid);
   var W=f.clientWidth-36;
   var nb=el("div","nb");nb.appendChild(noticePic(W-18));mid.appendChild(nb);
