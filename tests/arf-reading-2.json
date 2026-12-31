@@ -5,7 +5,7 @@
  "lecturer": "Dr. Mona Alabdli",
  "duration": 3600,
  "max_mark": 10,
- "source": "Effective Reading 4, Units 2 and 5 (Macmillan)",
+ "source": "Passage 1 written for this examination from the sources cited beneath it. Passage 2 from Effective Reading 4, Unit 5 (Macmillan).",
  "security": {
   "watermark": true,
   "wmText": "EL344 ONLINE TEST 2",
@@ -17,30 +17,47 @@
  "passages": [
   {
    "n": 1,
-   "title": "Travellers' tales",
+   "title": "Banking the world's seeds",
    "lettered": true,
    "paras": [
     [
      "",
-     "The Internet may make it easier to chat to our global neighbours, but the world still holds surprises for travellers. In this month's edition of Working Overseas, we speak to four people about their experiences in a foreign country."
+     "Seed banks hold the genetic material of crops and wild plants in cold, dry storage. This article looks at four of them and at the single occasion on which the system was put to the test."
     ],
     [
      "A",
-     "<b>Jeff Stevens.</b> Originally from a small farming town in the midwest of the United States, Jeff surfed the net to find his first teaching job. He was lucky almost straight away, finding a full-time job in Lisbon, the capital of Portugal, but he took a while to get used to the language. 'I'd tried to study Portuguese before I arrived and I was doing pretty well, but when I got to Lisbon I found that the sounds bore no relation to the words on the page. After a month or two, I really got into it and stopped feeling like a complete alien. By the time I left, I could communicate well enough to get by.' Coming from a relatively new country, Jeff was impressed by the importance the Portuguese place on their past. 'In the old parts of the city, the houses are covered with beautifully illustrated tiles depicting famous scenes from past centuries. The locals are very proud of them and lots of my students would take me on walking tours to show me their favourites. I can't see many Americans spending time showing visitors around their cities, at least, not for free.'"
+     "Agriculture depends on variety. A farmer who plants one variety across a whole district may harvest well for ten years and then lose the entire crop to a single new disease. The insurance against that loss is held in seed banks: collections of seed kept cold and dry so that the genetic material of thousands of varieties survives even after the plants themselves have vanished from the fields. Most of these collections are less than fifty years old. The first was not."
     ],
     [
      "B",
-     "<b>Jane Hilton.</b> Taking a break from her job in Australia, Jane packed her bags for the United States, initially for a holiday. She started off in California where she found it was 'a lot less liberal than I'd expected'. She explains, 'I was on the beach and took off my top. A lifeguard immediately came zooming along on a scooter and told me it was a $90 instant fine. Anyway, he let me off because I was a foreigner,' she laughs. And what other cultural differences did Jane come up against? 'When I was trying to get waitressing work, I didn't have a car and was quite intimidated at the thought of driving on the freeway — it's too fast and they drive on the other side of the road!' So she looked around for a bus, but found there weren't any. 'Apparently, a petrochemical company had bought the whole transport system and then phased it out. In the end, I walked long distances, which was another strange thing to do, and got told off again — this time by a cop for loitering, when in actual fact I was just standing there.' And how did Jane get on at work? 'American waiters and waitresses are very courteous, so I was probably more abrupt and straightforward and a bit of a novelty, and I got good tips. It was interesting because people I'd barely laid eyes on were prepared to tell me the most amazingly private things — about their divorces and breast augmentations, for example. Australians would find that really weird! Despite my problems, though, I had a great time in the States. The American can-do attitude is very infectious and the people ooze positivity.'"
+     "It was built by Nikolai Vavilov, a Soviet botanist who argued that the wild relatives of farmed plants carried qualities &mdash; resistance to drought, to cold, to disease &mdash; that breeders would eventually need. Through the 1920s and 1930s he led expeditions to more than sixty countries, gathering seeds, grains and tubers and sending them back to his institute in Leningrad, the city now called St Petersburg. His work was admired abroad, but it contradicted the biological theories favoured by Stalin's government. He was arrested, sentenced to death in 1941, and died in prison two years later."
     ],
     [
      "C",
-     "<b>Martin McMorrow.</b> Despite his London roots, Martin found himself quite disoriented in the even bigger city of São Paulo, Brazil. 'There are so many similar apartment buildings, you don't get a sense of where you are,' he says, 'and it's very difficult to find the bus stops because most of them are just small, green, wooden poles with nothing written on them. For a long time, the routes were a complete mystery!' Martin still managed to find his way to the local churrascaria restaurant where the waiters come round with vast plates of meat. 'You have this little disc on your table. If you turn up the green side, they come and serve you. When you're full, you turn it over to red and it means, stop, I'm about to explode!' Martin also quickly adapted to the Brazilian habit of heading for the beach every weekend. However, there was one aspect of beach culture that he found rather unusual. 'People will try to sell you anything, like normal umbrellas — which is the last thing you'd want at the beach — or clothes or electrical goods, and you don't even have your wallet, so it seems a bit optimistic! But a really nice thing was the coconut milk — they chop off the top and give you a straw!'"
+     "The collection outlived him, and the way it survived is the reason the institute is remembered outside science. German forces surrounded Leningrad in September 1941 and did not withdraw for almost nine hundred days. Staff moved into the basement with several tonnes of edible seed and ate none of it. Nine of them starved to death at their posts: one beside the packets of rice he was guarding, another among the potatoes she had spent her career collecting."
     ],
     [
      "D",
-     "<b>Guiliana Silveira.</b> Guiliana went to England to take a two-week course for foreign teachers of English, but ended up staying for ten years. 'I fell in love with London and decided to stay there!' she explains. 'I remember the first time I went to Camden Town, I was just in awe of all the different looks. You can dress down, be eccentric, be a punk, and no one bats an eyelid.' Another aspect of London life that Guiliana found different was its multi-cultural population. 'I've never seen so many different nationalities, and from places I'd never heard of! People seemed to co-exist really well then, whereas now I feel that people are a bit more suspicious of each other. That's a pity.' Guiliana was also astounded by the number of charity shops in the high streets. 'It's not very common at all in Brazil to buy used stuff. You donate it to schools and they take it to the poor. For me, that was quite unique to London.'"
+     "Vavilov gathered crops. The seed bank opened at Wakehurst in southern England in November 2000, and run by the Royal Botanic Gardens at Kew, took the opposite view &mdash; that wild plants, rather than farmed ones, were the species most likely to disappear unnoticed. Seeds sent there are cleaned, dried and frozen, and many will still germinate centuries later. Twenty-five years after it opened, the Millennium Seed Bank held roughly two and a half billion seeds from about forty thousand species, close to a sixth of all the wild plants known to science, and worked through 279 partner organisations in more than a hundred countries."
+    ],
+    [
+     "E",
+     "A collection, however, is only as safe as the building that houses it. Fire, flood, power failure and war have each destroyed genebanks. The agreed answer was a single backup store, placed somewhere politically stable and naturally cold. Norway opened it in February 2008 on the island of Spitsbergen, thirteen hundred kilometres beyond the Arctic Circle: a tunnel driven a hundred and thirty metres into a mountain, where the frozen ground stays below zero even if the cooling machinery stops."
+    ],
+    [
+     "F",
+     "The Svalbard Global Seed Vault is not a seed bank in the ordinary sense. It conducts no research and supplies nothing to plant breeders. It holds duplicates. Any genebank may send sealed boxes, and only the genebank that sent them may ask for them back; Norway itself never opens them. The vault has room for four and a half million samples and at present holds more than 1.2 million, sent from about eighty countries."
+    ],
+    [
+     "G",
+     "For seven years seeds went in and none came out. Then, in September 2015, the first withdrawal in the vault's history was requested by the International Center for Agricultural Research in the Dry Areas, generally known as ICARDA. Its genebank in Aleppo held some 150,000 samples collected from over a hundred countries, many of them varieties adapted to heat and drought. As the fighting closed in, the centre had moved its headquarters to Beirut in 2012, and had managed to duplicate the greater part of its collection in Svalbard before it did so. In October 2015, 38,073 samples were flown out to Lebanon and Morocco, and sown the following month."
+    ],
+    [
+     "H",
+     "Seed taken from storage must be grown before it can be shared, and what is grown is sent back. ICARDA built new facilities at Terbol in Lebanon and Rabat in Morocco, raised fresh seed from the Arctic duplicates over several harvests, and has since deposited new samples in the very vault it once had to open. The system behaved exactly as it had been designed to behave, which remains the only occasion on which it has been tested."
     ]
-   ]
+   ],
+   "credit": "Written for this examination from: &Aring;. Asdal &amp; L. Guarino, &ldquo;The Svalbard Global Seed Vault: 10 Years &mdash; 1 Million Samples&rdquo;, <i>Biopreservation and Biobanking</i> 16(5), 2018 (https://pmc.ncbi.nlm.nih.gov/articles/PMC6204558); Svalbard Global Seed Vault (https://www.seedvault.no); ICARDA, &ldquo;Conserving vital plant genetic material&rdquo; (https://www.icarda.org); Royal Botanic Gardens, Kew, Millennium Seed Bank (https://www.kew.org); Science History Institute, &ldquo;The Tragedy of the World&rsquo;s First Seed Bank&rdquo;, 2022 (https://www.sciencehistory.org)."
   },
   {
    "n": 2,
@@ -56,24 +73,6 @@
     "How did members of the movement convince the vast population of China to turn so rapidly against a thousand-year-old tradition? Primarily, they pointed out how the rest of the world was laughing at this cruel and primitive custom, unique to China. They protested that weak women could only produce weak boys. They said that women could not share equal status or be as useful with their feet bound, so at last this practice came to an end. It is still possible to find old women with tiny broken feet in parts of China and Taiwan. We can only begin to imagine the suffering that they and their female ancestors had to endure."
    ]
   }
- ],
- "people": [
-  [
-   "A",
-   "Jeff Stevens"
-  ],
-  [
-   "B",
-   "Jane Hilton"
-  ],
-  [
-   "C",
-   "Martin McMorrow"
-  ],
-  [
-   "D",
-   "Guiliana Silveira"
-  ]
  ],
  "words": [
   [
@@ -116,31 +115,31 @@
    "to": 6,
    "range": "Questions 1–6",
    "title": "Classification",
-   "instr": "Which traveller does each statement describe? <b>NB You may use any letter more than once.</b>"
+   "instr": "Which seed bank does each statement describe? Write the <b>letter</b>. <b>NB You may use any letter more than once.</b>"
   },
   {
    "p": 1,
    "from": 7,
-   "to": 9,
-   "range": "Questions 7–9",
+   "to": 10,
+   "range": "Questions 7–10",
    "title": "Matching information",
-   "instr": "Which traveller's section contains the following information?"
+   "instr": "The passage has eight paragraphs, <b>A–H</b>. Which paragraph contains the following information? <b>These are not in the order of the passage.</b>"
   },
   {
    "p": 1,
-   "from": 10,
-   "to": 11,
-   "range": "Questions 10–11",
+   "from": 11,
+   "to": 12,
+   "range": "Questions 11–12",
    "title": "Multiple choice",
    "instr": "Choose <b>TWO</b> answers. Choose a different one for each of the two questions."
   },
   {
    "p": 2,
-   "from": 12,
+   "from": 13,
    "to": 17,
-   "range": "Questions 12–17",
+   "range": "Questions 13–17",
    "title": "Note completion",
-   "instr": "Complete the notes. Write <b>NO MORE THAN THREE WORDS OR A NUMBER</b> from the passage for each answer."
+   "instr": "Complete the notes. Write <b>NO MORE THAN TWO WORDS OR A NUMBER</b> from the passage for each answer."
   },
   {
    "p": 2,
@@ -164,128 +163,129 @@
    "p": 1,
    "n": 1,
    "t": "bank",
-   "bank": "people",
-   "q": "was fined, or nearly fined, for breaking a local rule"
+   "bank": "orgs",
+   "q": "It was set up to protect plants that are not grown on farms."
   },
   {
    "p": 1,
    "n": 2,
    "t": "bank",
-   "bank": "people",
-   "q": "found the bus stops almost impossible to identify"
+   "bank": "orgs",
+   "q": "Its staff died rather than eat what they were protecting."
   },
   {
    "p": 1,
    "n": 3,
    "t": "bank",
-   "bank": "people",
-   "q": "was surprised by how proud local people were of their history"
+   "bank": "orgs",
+   "q": "It was the first body ever to take back material it had stored elsewhere."
   },
   {
    "p": 1,
    "n": 4,
    "t": "bank",
-   "bank": "people",
-   "q": "was surprised by how freely strangers spoke about personal matters"
+   "bank": "orgs",
+   "q": "It carries out no research of its own."
   },
   {
    "p": 1,
    "n": 5,
    "t": "bank",
-   "bank": "people",
-   "q": "stayed in the country far longer than originally planned"
+   "bank": "orgs",
+   "q": "It grew out of expeditions to more than sixty countries."
   },
   {
    "p": 1,
    "n": 6,
    "t": "bank",
-   "bank": "people",
-   "q": "found the spoken form of the language very different from the written form"
+   "bank": "orgs",
+   "q": "Its contents stay cold even when the machinery stops."
   },
   {
    "p": 1,
    "n": 7,
    "t": "bank",
-   "bank": "people",
-   "q": "a description of a system for telling staff when to stop serving you"
+   "bank": "plist",
+   "q": "an explanation of why one particular site was chosen"
   },
   {
    "p": 1,
    "n": 8,
    "t": "bank",
-   "bank": "people",
-   "q": "a comment that attitudes in the country have changed since the writer first arrived"
+   "bank": "plist",
+   "q": "a scientist's fatal disagreement with his own government"
   },
   {
    "p": 1,
    "n": 9,
    "t": "bank",
-   "bank": "people",
-   "q": "a reference to being treated more leniently because of being from abroad"
+   "bank": "plist",
+   "q": "an example of what can go wrong when a field holds only one variety"
   },
   {
    "p": 1,
    "n": 10,
-   "t": "mc",
-   "q": "Which <b>TWO</b> things does Guiliana say she found unusual about London?",
-   "o": [
-    "the freedom to dress however you want",
-    "the low cost of public transport",
-    "the large number of charity shops",
-    "the quality of the English courses",
-    "the friendliness of waiters and waitresses"
-   ],
-   "shuffle": true
+   "t": "bank",
+   "bank": "plist",
+   "q": "a collection being returned to the store it was once taken from"
   },
   {
    "p": 1,
    "n": 11,
    "t": "mc",
-   "q": "Which <b>TWO</b> things does Guiliana say she found unusual about London? (second answer)",
+   "shuffle": true,
    "o": [
-    "the freedom to dress however you want",
-    "the low cost of public transport",
-    "the large number of charity shops",
-    "the quality of the English courses",
-    "the friendliness of waiters and waitresses"
+    "It stores copies rather than original collections.",
+    "Only the genebank that deposited a box may ask for it back.",
+    "It is now almost full.",
+    "It is paid for jointly by the countries that use it.",
+    "It supplies seed to plant breeders who ask for it."
    ],
-   "shuffle": true
+   "q": "Which <b>TWO</b> statements about the Svalbard Global Seed Vault are correct, according to the passage?"
   },
   {
-   "p": 2,
+   "p": 1,
    "n": 12,
-   "t": "text",
-   "q": "Foot binding probably began as a fashion among the ______ of the T'ang Dynasty."
+   "t": "mc",
+   "shuffle": true,
+   "o": [
+    "It stores copies rather than original collections.",
+    "Only the genebank that deposited a box may ask for it back.",
+    "It is now almost full.",
+    "It is paid for jointly by the countries that use it.",
+    "It supplies seed to plant breeders who ask for it."
+   ],
+   "q": "Which <b>TWO</b> statements about the Svalbard Global Seed Vault are correct? <i>(second answer)</i>"
   },
   {
    "p": 2,
    "n": 13,
    "t": "text",
-   "q": "Upper-class women with bound feet had to depend on ______ for everything they needed."
+   "q": "Foot binding probably began as a fashion among the ______ of the T'ang Dynasty."
   },
   {
    "p": 2,
    "n": 14,
    "t": "text",
-   "q": "The procedure was usually carried out in ______, because the cold reduced the pain."
+   "q": "Upper-class women with bound feet had to depend on ______ for everything they needed."
   },
   {
    "p": 2,
    "n": 15,
    "t": "text",
-   "q": "Poor circulation in a bound foot could lead to ______."
+   "q": "The procedure was usually carried out in ______, because the cold reduced the pain."
   },
   {
    "p": 2,
    "n": 16,
    "t": "text",
-   "q": "Foot binding was made illegal during the revolution of ______."
+   "q": "Poor circulation in a bound foot could lead to ______."
   },
   {
    "p": 2,
    "n": 17,
    "t": "text",
-   "q": "The practice was finally ended by the ______ of the 1920s."
+   "q": "Foot binding was made illegal during the revolution of ______."
   },
   {
    "p": 2,
@@ -353,6 +353,59 @@
   }
  ],
  "shuffleBanks": [
+  "orgs",
   "words"
+ ],
+ "orgs": [
+  [
+   "A",
+   "The Vavilov Institute, St Petersburg"
+  ],
+  [
+   "B",
+   "The Millennium Seed Bank, Wakehurst"
+  ],
+  [
+   "C",
+   "The Svalbard Global Seed Vault"
+  ],
+  [
+   "D",
+   "ICARDA"
+  ]
+ ],
+ "plist": [
+  [
+   "A",
+   "Paragraph A"
+  ],
+  [
+   "B",
+   "Paragraph B"
+  ],
+  [
+   "C",
+   "Paragraph C"
+  ],
+  [
+   "D",
+   "Paragraph D"
+  ],
+  [
+   "E",
+   "Paragraph E"
+  ],
+  [
+   "F",
+   "Paragraph F"
+  ],
+  [
+   "G",
+   "Paragraph G"
+  ],
+  [
+   "H",
+   "Paragraph H"
+  ]
  ]
 }

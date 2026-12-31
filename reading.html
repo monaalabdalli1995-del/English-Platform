@@ -36,6 +36,7 @@ button.big{width:100%;margin-top:16px;font-size:17px;font-weight:700;padding:14p
 button.big:disabled{background:#aab3c9}
 button.send{background:var(--ok)}
 .psg{background:#fffdf7;border:1px solid #e6e0cd;border-radius:10px;padding:16px;margin:0 0 14px}
+.credit{font-size:12.5px;line-height:1.55;color:#5a6476;border-top:1px solid #dfe3ea;margin-top:14px;padding-top:9px;word-break:break-word}
 .psg h3{font-size:19px;text-align:center;margin:0 0 4px;letter-spacing:.2px}
 .psg .src{text-align:center;color:var(--mut);font-size:12.5px;margin:0 0 12px}
 .psg p{margin:0 0 12px;font-size:16.5px;text-align:justify;hyphens:auto}
@@ -347,6 +348,10 @@ function render(pn){
     if(P.lettered){pc.appendChild(el("p",null,"<span class='L'>"+p[0]+"</span>"+p[1]));}
     else {pc.appendChild(el("p",null,p));}
   });
+  if(P.credit){
+    var cr=el("p","credit",P.credit);
+    pc.appendChild(cr);
+  }
   box.appendChild(pc);
 
   var qc=el("div","card");
