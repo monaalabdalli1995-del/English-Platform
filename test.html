@@ -156,6 +156,7 @@ function lockControls(){
 var WA={mode:"wa",ctx:null,buf:null,src:null,t0:0,ready:false,failed:false};
 function waFail(url){WA.failed=true;WA.mode="el";au.src=url}
 function waLoad(url){
+  waFail(url);return; // 31 Dec 20:05: students reported no sound with Web Audio – use the <audio> player (worked in Listening Test 1)
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC||!window.fetch){waFail(url);return}
   try{WA.ctx=new AC({sampleRate:16000})}catch(e){try{WA.ctx=new AC()}catch(e2){waFail(url);return}}
