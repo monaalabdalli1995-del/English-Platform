@@ -88,9 +88,9 @@ select{width:100%;font-size:17px;padding:11px 12px;border:1.5px solid var(--line
     <h1 id="title">Loading…</h1>
     <p class="sub" id="meta"></p>
     <ul class="rules">
-      <li>You have <b>60 minutes</b> from the moment you press Start. The clock does not stop.</li>
+      <li>You have <b><span id="rDur">60</span> minutes</b> from the moment you press Start. The clock does not stop.</li>
       <li><b>One attempt only</b>, on any device.</li>
-      <li>Answer all 26 questions. There is no penalty for a wrong answer.</li>
+      <li>Answer all <span id="rNum">the</span> questions. There is no penalty for a wrong answer.</li>
       <li>For written answers use <b>no more than three words</b> from the passage. Spelling matters.</li>
       <li>Do not close or refresh this page. Stay in this browser.</li>
       <li>When you finish, press <b>Send to Dr. Mona</b>. Your mark is calculated and recorded automatically.</li>
@@ -174,6 +174,8 @@ loadDoc(testId).then(function(d){
   watchTranslate();
   $("title").textContent=T.title;
   $("meta").textContent=T.questions.length+" questions · "+T.passages.length+" passages · "+T.max_mark+" marks · "+Math.round(DUR/60)+" minutes";
+  $("rNum").textContent=T.questions.length;
+  $("rDur").textContent=Math.round(DUR/60);
   var prev=load();
   if(prev&&prev.done){st=prev;showDone();return}
   if(prev&&prev.sid){$("sid").value=prev.sid}
