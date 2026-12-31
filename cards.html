@@ -181,7 +181,7 @@ var REASONS={not_on_list:"This student ID is not on the class list. Check your I
 function fail(m){var e=$("err1");e.textContent=m;e.style.display="block";$("go").disabled=false}
 
 fetch("tests/"+encodeURIComponent(testId.replace(/-preview$/,""))+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  T=d;DUR=T.duration;MAXOUT=T.max_exits;MAXTR=T.max_translate;WM=T.title;document.title=T.title;
+  T=d;DUR=T.duration;MAXOUT=T.max_exits;MAXTR=T.max_translate;CARD=T.card_seconds||CARD;TYPED=T.typed_seconds||TYPED;WM=T.title;document.title=T.title;
   var mins=Math.round(DUR/60);
   $("title").textContent=T.title;
   $("meta").textContent=T.course+(preview?" · preview":"");
