@@ -1,0 +1,4 @@
+-- 16: start_test now also accepts the name the student types (p_name, optional) and stores it in attempts.typed_name.
+-- Old two-argument calls keep working. Applied to the database on 1 January 2027.
+-- Turn the name box on for a listening test with "requireName": true inside the test JSON's "security" object.
+-- Lecturer preview codes in test.html: 730730 and 00000 (run the whole test at any time, record nothing).

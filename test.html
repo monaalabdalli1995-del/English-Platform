@@ -60,6 +60,8 @@ button.big{width:100%;margin-top:16px;font-size:17px;font-weight:700;padding:14p
       <li><b>Translating the page is not allowed.</b> If the page is translated, your test ends immediately.</li>
       <li>Screenshots and photos are not allowed. Your name and ID are printed across the screen.</li>
     </ul>
+    <div id="nmBox" style="display:none"><label class="f" for="nm">Full name (الاسم الكامل)</label>
+    <input type="text" id="nm" autocomplete="off" maxlength="70"></div>
     <label class="f" for="sid" id="sidL">Student ID (رقم القيد)</label>
     <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="10">
     <button class="big" id="go" disabled>Start the test</button>
@@ -88,7 +90,7 @@ var testId=new URLSearchParams(location.search).get("t")||"";
 var T=null, au=$("au"), st=null, cur=-1, started=false, finished=false, tick=null;
 var LS="ep_"+testId;
 var SEC={}, PREVIEW=false, leftAt=0, leftPart=0, trTimer=null;
-var LECT="730730";
+var LECT=["730730","00000"];
 
 function rpc(fn,body){
   return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})
@@ -109,18 +111,20 @@ fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)thr
   waLoad(T.audio);if(T.idLabel)$("sidL").textContent=T.idLabel;
   var prev=load();
   if(prev&&prev.done){st=prev;showDone();return}
+  if(needName())$("nmBox").style.display="block";
   if(prev&&prev.sid){$("sid").value=prev.sid}
   chk();
 }).catch(function(){$("title").textContent="Test not found";});
 
-function chk(){$("go").disabled=!(T&&$("sid").value.replace(/\D/g,"").length>=6)}
-$("sid").addEventListener("input",chk);
+function needName(){return !!(T&&T.security&&T.security.requireName)}
+function chk(){var v=$("sid").value.replace(/\D/g,"");$("go").disabled=!(T&&(LECT.indexOf(v)>=0||(v.length>=6&&(!needName()||$("nm").value.trim().length>=3))))}
+$("sid").addEventListener("input",chk);$("nm").addEventListener("input",chk);
 
 $("go").addEventListener("click",function(){
   var sid=$("sid").value.replace(/\D/g,"");
   $("go").disabled=true;$("err1").style.display="none";
   waUnlock();
-  if(sid===LECT){ // lecturer preview: runs the whole test, records nothing
+  if(LECT.indexOf(sid)>=0){ // lecturer preview: runs the whole test, records nothing
     if(WA.mode==="el"){try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}}
     PREVIEW=true;st={sid:sid,ans:{},order:{},name:"Lecturer preview",grp:"-",log:[],away:0,awaySec:0,hardExits:0,trWarn:0};
     T.questions.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuffle(q.o)});
@@ -128,7 +132,7 @@ $("go").addEventListener("click",function(){
   }
   // unlock audio inside the tap
   if(WA.mode==="el"){try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}}
-  rpc("start_test",{p_test:testId,p_student:sid}).then(function(r){
+  rpc("start_test",{p_test:testId,p_student:sid,p_name:$("nm").value.trim()}).then(function(r){
     if(!r.ok){err(START[r.reason]||REASONS[r.reason]||"Error. Try again.");$("go").disabled=false;return}
     var prev=load();
     if(prev&&prev.sid===sid){st=prev}else{st={sid:sid,ans:{},order:{},log:[],away:0,awaySec:0,hardExits:0,trWarn:0};T.questions.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuffle(q.o)})}
