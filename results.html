@@ -33,6 +33,7 @@ th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em
 td.m{text-align:right;white-space:nowrap;font-weight:700}
 tr.sub td{font-size:13px;color:var(--mut);padding:3px 6px 3px 22px;border:0}tr.sub td.m{font-weight:500}
 tr.last td{border-bottom:1px solid var(--line);padding-bottom:9px}
+tr.final td{font-size:17px;color:var(--acc);border-bottom:2px solid var(--acc)}
 .pend{color:var(--warn);font-weight:600}
 h2{font-size:17px;margin:0 0 6px}
 #pages canvas{width:100%;height:auto;display:block;border:1px solid var(--line);margin:10px 0;background:#fff}
@@ -72,12 +73,14 @@ a.dl{display:inline-block;margin-top:6px;font-weight:600;color:var(--acc)}
 </div>
 <script>
 var COURSE="taj-ge103";
-var PLAN=[["mid","Midterm exam",20],["l1","Listening Test 1",5],["l2","Listening Test 2 (online)",5],["voc","Vocabulary tests",10]];
+var PLAN=[["mid","Midterm exam",20],["l1","Listening Test 1",5],["l2","Listening Test 2 (online)",5],["voc","Coursework and participation (vocabulary tests and homework)",10]];
 function $(i){return document.getElementById(i)}
 function tok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k));if(v&&v.access_token&&v.expires_at*1000>Date.now())return v.access_token}}}catch(e){}return null}
 var LECT=tok();
 if(LECT){document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.className="card";b.style.cssText="background:#fff8e6;border-color:#e0b04a";b.innerHTML="<b>Lecturer view.</b> You are signed in, so any student number opens without a name, even while the page is closed to students.";document.getElementById("login").before(b)})}
 function fmt(x){return (Math.round(x*100)/100).toString()}
+// lecturer rule: a half or more goes up to the next whole mark (3.5 -> 4, 4.25 -> 4, 4.75 -> 5)
+function rnd(x){return Math.floor(Number(x)+0.5)}
 $("go").onclick=async function(){
   var id=$("id").value.trim(), nm=$("nm").value.trim();
   $("err").textContent="";
@@ -101,14 +104,16 @@ function show(d){
     var p=by[pl[0]],tr=document.createElement("tr");
     var lab=p&&p.label?p.label:pl[1], mx=p&&p.max?p.max:pl[2], mark;
     if(!p||p.mark===null||p.mark===undefined){mark='<span class="pend">'+(p&&p.status?p.status:"Not added yet")+'</span>';pend++}
-    else{tot+=Number(p.mark);mark=fmt(p.mark)+" / "+mx+(p.status?'<div style="font-weight:500;font-size:12px;color:var(--mut)">'+p.status+'</div>':"")}
+    else{var rm=rnd(p.mark);tot+=rm;mark=rm+" / "+mx+(p.status?'<div style="font-weight:500;font-size:12px;color:var(--mut)">'+p.status+'</div>':"")}
     tr.innerHTML="<td>"+lab+"</td><td class='m'>"+mark+"</td>";
     var det=(p&&p.detail)||[];if(!det.length)tr.className="last";
     tb.appendChild(tr);
     det.forEach(function(x,i){var s=document.createElement("tr");s.className="sub"+(i===det.length-1?" last":"");
       s.innerHTML="<td>"+x[0]+"</td><td class='m'>"+fmt(x[1])+" / "+x[2]+"</td>";tb.appendChild(s)});
   });
-  $("tot").textContent=fmt(tot);
+  var fr=document.createElement("tr");fr.className="last final";
+  fr.innerHTML="<td><b>Final mark (coursework)</b></td><td class='m'>"+tot+" / 40</td>";tb.insertBefore(fr,tb.firstChild);
+  $("tot").textContent=tot;
   $("totnote").textContent=pend?"Total so far. Marks still to be added: "+pend+".":"";
   $("note").textContent=d.note||"";
   if(!d.pdf){$("papers").innerHTML="<h2>My marked midterm papers</h2><div class='hint'>No midterm paper for this student.</div>";return}
