@@ -37,6 +37,12 @@ th{background:#f8f9fb;position:sticky;top:0}.pill{display:inline-block;padding:2
       <h2>Tests</h2>
       <div class="scroll"><table id="tTests"><thead><tr><th>Test</th><th>Course</th><th>Status</th><th>Submitted</th><th>Student link</th><th></th></tr></thead><tbody></tbody></table></div>
     </div>
+    <div class="card">
+      <h2>Student results page (GE103 · marks /40 + marked midterm papers)</h2>
+      <p class="sub">Status: <span id="rStat">…</span></p>
+      <div class="row"><button id="rTog">…</button><button class="alt" id="rCopy">Copy student link</button><button class="alt" id="rView">Open the page (lecturer view)</button></div>
+      <p class="sub">While it is closed, students see "Results are not open yet". You can still open any student's page because you are signed in.</p>
+    </div>
     <div class="card" id="detail" style="display:none">
       <div class="row" style="justify-content:space-between"><h2 id="dTitle"></h2>
         <div class="row"><button class="alt" id="bCsv">Download Excel (CSV)</button><button class="alt" id="bRef">Refresh</button></div></div>
@@ -68,7 +74,18 @@ $("bIn").onclick=async function(){$("lmsg").textContent="…";var {error}=await 
 $("bUp").onclick=async function(){$("lmsg").textContent="…";var {error}=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value});$("lmsg").textContent=error?("Error: "+error.message):"Account created. Check your email and click the confirmation link, then come back and press Sign in."};
 $("bOut").onclick=async function(){await sb.auth.signOut();init()};
 
+async function loadRel(){
+  var {data}=await sb.from("results_release").select("is_open").eq("course_id","taj-ge103").maybeSingle();
+  var open=!!(data&&data.is_open);
+  $("rStat").innerHTML="<span class='pill "+(open?"open'>OPEN to students":"closed'>CLOSED to students")+"</span>";
+  $("rTog").textContent=open?"Close to students":"Open to students";$("rTog").className=open?"red":"green";
+  $("rTog").onclick=async function(){if(!open&&!confirm("Open the results page to all GE103 students now?"))return;
+    var {error}=await sb.from("results_release").update({is_open:!open,updated_at:new Date().toISOString()}).eq("course_id","taj-ge103");if(error)alert(error.message);loadRel()};
+}
+$("rCopy").onclick=function(){var l=base()+"results.html";navigator.clipboard.writeText(l).then(function(){alert("Copied:\n"+l)},function(){prompt("Copy this link:",l)})};
+$("rView").onclick=function(){window.open(base()+"results.html","_blank")};
 async function loadTests(){
+  loadRel();
   var {data:tests,error}=await sb.from("tests").select("id,title,course_id,is_open,created_at,player,max_mark").order("created_at",{ascending:false});
   var tb=$("tTests").tBodies[0];tb.innerHTML="";
   if(error){tb.innerHTML="<tr><td class=err colspan=6>"+esc(error.message)+"</td></tr>";return}

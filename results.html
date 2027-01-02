@@ -74,23 +74,26 @@ a.dl{display:inline-block;margin-top:6px;font-weight:600;color:var(--acc)}
 var COURSE="taj-ge103";
 var PLAN=[["mid","Midterm exam",20],["l1","Listening Test 1",5],["l2","Listening Test 2 (online)",5],["voc","Vocabulary tests",10]];
 function $(i){return document.getElementById(i)}
+function tok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k));if(v&&v.access_token&&v.expires_at*1000>Date.now())return v.access_token}}}catch(e){}return null}
+var LECT=tok();
+if(LECT){document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.className="card";b.style.cssText="background:#fff8e6;border-color:#e0b04a";b.innerHTML="<b>Lecturer view.</b> You are signed in, so any student number opens without a name, even while the page is closed to students.";document.getElementById("login").before(b)})}
 function fmt(x){return (Math.round(x*100)/100).toString()}
 $("go").onclick=async function(){
   var id=$("id").value.trim(), nm=$("nm").value.trim();
   $("err").textContent="";
   if(!/^\d{6,8}$/.test(id)){$("err").textContent="Check your student number.";return}
-  if(nm.length<5){$("err").textContent="Write your first name and family name in Arabic.";return}
+  if(!LECT&&nm.length<5){$("err").textContent="Write your first name and family name in Arabic.";return}
   this.disabled=true;this.textContent="Loading…";
   try{
-    var r=await fetch(APP.SUPABASE_URL+"/rest/v1/rpc/get_results",{method:"POST",headers:{"apikey":APP.SUPABASE_KEY,"Authorization":"Bearer "+APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_course:COURSE,p_student:id,p_name:nm})});
+    var r=await fetch(APP.SUPABASE_URL+"/rest/v1/rpc/get_results",{method:"POST",headers:{"apikey":APP.SUPABASE_KEY,"Authorization":"Bearer "+(LECT||APP.SUPABASE_KEY),"Content-Type":"application/json"},body:JSON.stringify({p_course:COURSE,p_student:id,p_name:nm})});
     var d=await r.json();
-    if(!d||!d.ok){$("err").innerHTML=d&&d.reason==="number"?"This student number is not on the GE103 list.":"The name does not match this student number. Write your name as it is in the university list.<div class='ar'>الاسم لا يطابق رقم القيد. اكتبه كما في كشف الجامعة.</div>";return}
+    if(!d||!d.ok){$("err").innerHTML=d&&d.reason==="closed"?"Results are not open yet. Your teacher will tell you when.<div class='ar'>النتائج لم تُفتح بعد. ستخبركم الأستاذة عند فتحها.</div>":d&&d.reason==="number"?"This student number is not on the GE103 list.":"The name does not match this student number. Write your name as it is in the university list.<div class='ar'>الاسم لا يطابق رقم القيد. اكتبه كما في كشف الجامعة.</div>";return}
     show(d);
   }catch(e){$("err").textContent="Connection problem. Try again."}
   finally{this.disabled=false;this.textContent="Show my results"}
 };
 function show(d){
-  $("login").style.display="none";$("out").style.display="block";
+  if(!LECT)$("login").style.display="none";$("out").style.display="block";
   $("who").textContent=d.name;$("sid").textContent="Student number "+d.id;
   var by={};(d.parts||[]).forEach(function(p){by[p.k]=p});
   var tb=$("tb").tBodies[0],tot=0,pend=0;tb.innerHTML="";
