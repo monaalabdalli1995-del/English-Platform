@@ -144,6 +144,10 @@ $("go").addEventListener("click",function(){
   rpc("start_test",{p_test:testId,p_student:sid,p_name:$("nm").value.trim(),p_device:deviceId()}).then(function(r){
     if(!r.ok){err(START[r.reason]||REASONS[r.reason]||"Error. Try again.");$("go").disabled=false;return}
     var prev=load();
+    if(r.late){ // the time is over: only send the answers already saved on this phone
+      if(prev&&prev.sid===sid&&prev.ans&&Object.keys(prev.ans).length){st=prev;save();finished=true;send()}
+      else{err("The test time is over. Your answers are not saved on this phone. Open this link on the same phone you used to start the test.");$("go").disabled=false}
+      return}
     if(prev&&prev.sid===sid){st=prev}else{st={sid:sid,ans:{},order:{},log:[],away:0,awaySec:0,hardExits:0,trWarn:0};T.questions.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuffle(q.o)})}
     st.name=r.name;st.grp=r.grp;st.startedAt=Date.now()-Math.round((r.elapsed||0)*1000);save();
     begin(Math.min(r.elapsed||0,T.end-1));
