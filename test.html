@@ -96,13 +96,22 @@ function rpc(fn,body){
   return fetch(APP.SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})
    .then(function(r){if(!r.ok)throw new Error("net");return r.json()});
 }
+function deviceId(){ // a random code kept in this browser: one device, one student number (tests.one_device)
+  var k="ep_device",d=null;
+  try{d=localStorage.getItem(k)}catch(e){}
+  if(!d){var m=document.cookie.match(/(?:^|; )ep_device=([^;]+)/);if(m)d=m[1]}
+  if(!d){d="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+  try{localStorage.setItem(k,d)}catch(e){}
+  try{document.cookie="ep_device="+d+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}
+  return d;
+}
 function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
 function show(id){["s-start","s-wait","s-part","s-send","s-done"].forEach(function(s){$(s).style.display=s===id?"block":"none"})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function err(m){var e=$("err1");e.textContent=m;e.style.display="block"}
 
-var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",already_submitted:"You have already submitted this test. You cannot take it again.",already_started:"You already started this test on another device or earlier. You cannot start it again.",closed:"This test is not open now.",too_early:"The recording has not finished yet. Wait until the end",no_test:"This test does not exist.",bad_id:"Write your student number (numbers only).",name_required:"Write your FULL name (first name and family name).",name_used:"This name has already entered the test with another student number. You cannot enter twice.",id_used:"This student number has already entered the test with another name. You cannot enter twice."};
+var REASONS={not_on_list:"This student ID is not on the class list. Check your ID and try again.",already_submitted:"You have already submitted this test. You cannot take it again.",already_started:"You already started this test on another device or earlier. You cannot start it again.",closed:"This test is not open now.",too_early:"The recording has not finished yet. Wait until the end",no_test:"This test does not exist.",bad_id:"Write your student number (numbers only).",name_required:"Write your FULL name (first name and family name).",name_used:"This name has already entered the test with another student number. You cannot enter twice.",id_used:"This student number has already entered the test with another name. You cannot enter twice.",device_used:"This phone or computer has already been used by another student number in this test. Each student must use his or her own device."};
 
 var START={too_early:"The test has not started yet. Try again at the start time.",too_late:"Entry is closed. Students could join only until the stated time."};
 fetch("tests/"+encodeURIComponent(testId)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
@@ -132,7 +141,7 @@ $("go").addEventListener("click",function(){
   }
   // unlock audio inside the tap
   if(WA.mode==="el"){try{au.play().then(function(){au.pause()}).catch(function(){})}catch(e){}}
-  rpc("start_test",{p_test:testId,p_student:sid,p_name:$("nm").value.trim()}).then(function(r){
+  rpc("start_test",{p_test:testId,p_student:sid,p_name:$("nm").value.trim(),p_device:deviceId()}).then(function(r){
     if(!r.ok){err(START[r.reason]||REASONS[r.reason]||"Error. Try again.");$("go").disabled=false;return}
     var prev=load();
     if(prev&&prev.sid===sid){st=prev}else{st={sid:sid,ans:{},order:{},log:[],away:0,awaySec:0,hardExits:0,trWarn:0};T.questions.forEach(function(q){if(q.t==="mc")st.order[q.n]=shuffle(q.o)})}
