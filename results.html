@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<title>English Language I – My Results</title>
+<meta name="description" content="Taj University · GE103 English Language I · Dr. Mona Alabdalli · coursework marks out of 40 and marked midterm papers">
+<meta property="og:title" content="English Language I – My Results">
+<meta property="og:description" content="Taj University · GE103 · Dr. Mona Alabdalli · coursework marks out of 40 and marked midterm papers">
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--ink:#1b1f24;--mut:#5d6670;--line:#d9dee3;--bg:#f4f5f7;--acc:#1f3a5f;--ok:#1d6b3a;--warn:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+header{border-bottom:3px solid var(--acc);padding-bottom:10px;margin-bottom:18px}
+header .u{font-size:13px;color:var(--mut);letter-spacing:.02em}header h1{margin:4px 0 0;font-size:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:12px;font-size:17px;border:1px solid #b9c0c7;border-radius:8px}
+input#nm{direction:rtl}
+button{margin-top:16px;width:100%;padding:13px;font-size:17px;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:8px}
+button:disabled{opacity:.6}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}.ar{direction:rtl;text-align:right}
+.err{color:#a01c1c;font-weight:600;margin-top:12px}
+.who{font-size:15px}.who b{font-size:18px}
+.total{display:flex;align-items:baseline;gap:10px;margin-top:10px}.total .n{font-size:44px;font-weight:700;color:var(--acc)}.total .d{font-size:18px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);font-size:15px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+td.m{text-align:right;white-space:nowrap;font-weight:700}
+tr.sub td{font-size:13px;color:var(--mut);padding:3px 6px 3px 22px;border:0}tr.sub td.m{font-weight:500}
+tr.last td{border-bottom:1px solid var(--line);padding-bottom:9px}
+.pend{color:var(--warn);font-weight:600}
+h2{font-size:17px;margin:0 0 6px}
+#pages canvas{width:100%;height:auto;display:block;border:1px solid var(--line);margin:10px 0;background:#fff}
+a.dl{display:inline-block;margin-top:6px;font-weight:600;color:var(--acc)}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:24px}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="u">Taj University · GE103 English Language I · Dr. Mona Alabdalli</div><h1>My coursework results</h1></header>
+
+<div class="card" id="login">
+  <div class="ar hint" style="font-size:14px;color:var(--ink)">اكتب رقم القيد واسمك كما هو في كشف الجامعة (الاسم الأول واللقب على الأقل، بالعربي).</div>
+  <label for="id">Student number</label>
+  <input id="id" inputmode="numeric" autocomplete="off" placeholder="e.g. 1260001">
+  <label for="nm">Full name (Arabic) · الاسم الكامل</label>
+  <input id="nm" autocomplete="off" placeholder="الاسم الأول ... اللقب">
+  <button id="go">Show my results</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="out" style="display:none">
+  <div class="card">
+    <div class="who">Student: <b id="who"></b><br><span id="sid" style="color:var(--mut)"></span></div>
+    <div class="total"><span class="n" id="tot"></span><span class="d">/ 40</span></div>
+    <div class="hint" id="totnote"></div>
+    <table id="tb"><thead><tr><th>Assessment</th><th style="text-align:right">Mark</th></tr></thead><tbody></tbody></table>
+    <div class="hint" id="note"></div>
+  </div>
+  <div class="card" id="papers">
+    <h2>My marked midterm papers</h2>
+    <div class="hint">Read the ticks, crosses and the teacher's comments on your writing.</div>
+    <a class="dl" id="dl" download>Download as PDF</a>
+    <div id="pages"></div>
+  </div>
+</div>
+<div class="foot">These marks are coursework only (40). The final exam is marked out of 60.</div>
+</div>
+<script>
+var COURSE="taj-ge103";
+var PLAN=[["mid","Midterm exam",20],["l1","Listening Test 1",5],["l2","Listening Test 2 (online)",5],["voc","Vocabulary tests",10]];
+function $(i){return document.getElementById(i)}
+function fmt(x){return (Math.round(x*100)/100).toString()}
+$("go").onclick=async function(){
+  var id=$("id").value.trim(), nm=$("nm").value.trim();
+  $("err").textContent="";
+  if(!/^\d{6,8}$/.test(id)){$("err").textContent="Check your student number.";return}
+  if(nm.length<5){$("err").textContent="Write your first name and family name in Arabic.";return}
+  this.disabled=true;this.textContent="Loading…";
+  try{
+    var r=await fetch(APP.SUPABASE_URL+"/rest/v1/rpc/get_results",{method:"POST",headers:{"apikey":APP.SUPABASE_KEY,"Authorization":"Bearer "+APP.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_course:COURSE,p_student:id,p_name:nm})});
+    var d=await r.json();
+    if(!d||!d.ok){$("err").innerHTML=d&&d.reason==="number"?"This student number is not on the GE103 list.":"The name does not match this student number. Write your name as it is in the university list.<div class='ar'>الاسم لا يطابق رقم القيد. اكتبه كما في كشف الجامعة.</div>";return}
+    show(d);
+  }catch(e){$("err").textContent="Connection problem. Try again."}
+  finally{this.disabled=false;this.textContent="Show my results"}
+};
+function show(d){
+  $("login").style.display="none";$("out").style.display="block";
+  $("who").textContent=d.name;$("sid").textContent="Student number "+d.id;
+  var by={};(d.parts||[]).forEach(function(p){by[p.k]=p});
+  var tb=$("tb").tBodies[0],tot=0,pend=0;tb.innerHTML="";
+  PLAN.forEach(function(pl){
+    var p=by[pl[0]],tr=document.createElement("tr");
+    var lab=p&&p.label?p.label:pl[1], mx=p&&p.max?p.max:pl[2], mark;
+    if(!p||p.mark===null||p.mark===undefined){mark='<span class="pend">'+(p&&p.status?p.status:"Not added yet")+'</span>';pend++}
+    else{tot+=Number(p.mark);mark=fmt(p.mark)+" / "+mx+(p.status?'<div style="font-weight:500;font-size:12px;color:var(--mut)">'+p.status+'</div>':"")}
+    tr.innerHTML="<td>"+lab+"</td><td class='m'>"+mark+"</td>";
+    var det=(p&&p.detail)||[];if(!det.length)tr.className="last";
+    tb.appendChild(tr);
+    det.forEach(function(x,i){var s=document.createElement("tr");s.className="sub"+(i===det.length-1?" last":"");
+      s.innerHTML="<td>"+x[0]+"</td><td class='m'>"+fmt(x[1])+" / "+x[2]+"</td>";tb.appendChild(s)});
+  });
+  $("tot").textContent=fmt(tot);
+  $("totnote").textContent=pend?"Total so far. Marks still to be added: "+pend+".":"";
+  $("note").textContent=d.note||"";
+  if(!d.pdf){$("papers").innerHTML="<h2>My marked midterm papers</h2><div class='hint'>No midterm paper for this student.</div>";return}
+  var bin=atob(d.pdf),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  var blob=new Blob([u],{type:"application/pdf"});$("dl").href=URL.createObjectURL(blob);$("dl").download="GE103_Midterm_"+d.id+".pdf";
+  if(!window.pdfjsLib){$("pages").innerHTML="<div class='hint'>Use the download link to open your papers.</div>";return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  pdfjsLib.getDocument({data:u}).promise.then(async function(doc){
+    for(var n=1;n<=doc.numPages;n++){var pg=await doc.getPage(n),vp=pg.getViewport({scale:1.6}),c=document.createElement("canvas");
+      c.width=vp.width;c.height=vp.height;$("pages").appendChild(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}
+  });
+}
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&$("login").style.display!=="none")$("go").click()});
+</script>
+</body></html>
