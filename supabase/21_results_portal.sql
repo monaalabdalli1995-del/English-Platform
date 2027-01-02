@@ -33,3 +33,6 @@ end $$;
 grant execute on function get_results(text,text,text) to anon, authenticated;
 
 -- files were uploaded once with a temporary token-checked helper, dropped afterwards
+
+-- lecturer switch: results_release(course_id, is_open); get_results returns reason 'closed' to students while closed,
+-- and skips the name check for a signed-in lecturer (is_lecturer()). See the live function for the full body.
