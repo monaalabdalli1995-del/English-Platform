@@ -41,6 +41,7 @@ th{background:#f8f9fb;position:sticky;top:0}.pill{display:inline-block;padding:2
       <div class="row" style="justify-content:space-between"><h2 id="dTitle"></h2>
         <div class="row"><button class="alt" id="bCsv">Download Excel (CSV)</button><button class="alt" id="bRef">Refresh</button></div></div>
       <p class="sub" id="dStats"></p>
+      <div id="dBlocks" style="display:none;border:2px solid #c00;background:#fff3f3;border-radius:8px;padding:10px 12px;margin:8px 0"></div>
       <div class="scroll"><table id="tSubs"><thead><tr><th>#</th><th>Name</th><th>ID</th><th>Group</th><th>Mark</th><th>Correct</th><th>Stayed on page?</th><th>Sent at</th></tr></thead><tbody></tbody></table></div>
       <h2 style="margin-top:16px">Not submitted yet</h2>
       <div class="scroll"><table id="tMiss"><thead><tr><th>#</th><th>Name</th><th>ID</th><th>Group</th><th>Status</th></tr></thead><tbody></tbody></table></div>
@@ -187,6 +188,9 @@ async function showTest(t,quiet){
   miss.forEach(function(s,i){mb.insertAdjacentHTML("beforeend","<tr><td>"+(i+1)+"</td><td>"+esc(s.full_name)+"</td><td>"+esc(s.student_id)+"</td><td>"+esc(s.grp)+"</td><td>"+(st[s.student_id]?"Started, not submitted"+(strict?" · card "+Math.min(20,(CP[s.student_id]||0)+1):""):"Not started")+exitLines(X[s.student_id],QS)+"</td></tr>")});
   var avg=subs.length?(subs.reduce(function(a,s){return a+Number(s.mark)},0)/subs.length).toFixed(2):"–";
   $("dStats").textContent=subs.length+" of "+studs.length+" students submitted · average mark "+avg+" / "+(t.max_mark||5);
+  var db=await sb.from("device_blocks").select("*").eq("test_id",t.id).order("at");var B=(db&&db.data)||[],bx=$("dBlocks");
+  if(B.length){bx.style.display="block";bx.innerHTML="<b>⚠ Same device, another student number ("+B.length+")</b><br>"+B.map(function(b){return new Date(b.at).toLocaleTimeString()+" · <b>"+esc(b.tried_student)+"</b> "+esc(b.tried_name||"")+" tried to enter from the device of <b>"+esc(b.first_student)+"</b> "+esc(b.first_name||"")+(b.first_submitted?" (who had already submitted)":" (test in progress)")}).join("<br>")}
+  else{bx.style.display="none";bx.innerHTML=""}
   if(!quiet)$("detail").scrollIntoView({behavior:"smooth"});
   clearTimeout(live);if(strict&&t.is_open)live=setTimeout(function again(){if(curTest!==t)return;if(document.hidden){live=setTimeout(again,20000);return}showTest(t,true)},20000);
 }

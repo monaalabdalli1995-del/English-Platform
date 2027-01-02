@@ -58,3 +58,12 @@ grant execute on function public.start_test(text, text, text, text) to anon, aut
 update tests set one_device = true where id = 'taj-ge103-listening-2';
 notify pgrst, 'reload schema';
 -- test.html sends p_device (a random code kept in localStorage and a cookie); message for reason device_used.
+-- Blocked tries are logged in device_blocks (lecturer only) and shown in red on the admin page.
+create table if not exists device_blocks (
+  id bigserial primary key, test_id text not null, device text, tried_student text, tried_name text,
+  first_student text, first_name text, first_submitted boolean, at timestamptz not null default now());
+alter table device_blocks enable row level security;
+drop policy if exists lecturer_all on device_blocks;
+create policy lecturer_all on device_blocks for all to authenticated using (is_lecturer()) with check (is_lecturer());
+grant select, delete on device_blocks to authenticated;
+-- (start_test inserts a row into device_blocks just before it returns reason 'device_used'.)
